@@ -1,0 +1,119 @@
+[
+  {
+    "id": "e43ad0a3-0adc-5e53-aaf3-3c61e1b0aa02",
+    "data": [
+      {
+        "text": "what will it cost each month",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "412d2328-166a-52ef-ac4e-ddcfa05cd50d",
+    "data": [
+      {
+        "text": "monthly cost",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "faa6c860-dc04-501b-ae20-895e478564aa",
+    "data": [
+      {
+        "text": "how much per month",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "a8b50b95-2da9-5dd3-af11-4f6294ebb3cb",
+    "data": [
+      {
+        "text": "total cost per month",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "1865dec7-fcba-5ce4-a9ac-5be30ded1ce4",
+    "data": [
+      {
+        "text": "what is the monthly payment",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "01f07027-9f83-5cdf-aede-1e12719eac5e",
+    "data": [
+      {
+        "text": "how much will a Tesla cost me a month",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "c01f59d6-8145-515c-a601-2054033baf30",
+    "data": [
+      {
+        "text": "all in cost",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "ad067cc6-be18-597b-a7cc-ff9a4bae5f83",
+    "data": [
+      {
+        "text": "cost per month with insurance",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "c8c93d91-5321-5664-adb9-e4556624831a",
+    "data": [
+      {
+        "text": "monthly budget",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  }
+]

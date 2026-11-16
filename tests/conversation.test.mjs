@@ -10,111 +10,118 @@ let n = 0;
 const session = () => `t${++n}`;
 const say = (s, text) => mockDetectIntent(text, s);
 
-test('every FAQ / menu button lands on a real intent from a fresh chat', () => {
-  const quizChips = new Set(['I can charge at home', 'Only campus or public chargers', 'Under $35,000, used is fine', '$35,000 or more, new', 'Mostly around campus', 'Long trips home']);
+const QUIZ_CHIPS = new Set(['I can plug in at home', 'No plug where I live', 'Yes, a Supercharger is close', 'No Supercharger nearby',
+  'Mostly just me', 'Family, friends or gear', 'Used, lower payment', 'New, higher payment']);
+
+test('every menu, topic and glossary button lands on a real intent from a fresh chat', () => {
   const sandbox = { window: {} };
   vm.runInNewContext(fs.readFileSync(new URL('../public/config.js', import.meta.url), 'utf8'), sandbox);
-  const chips = new Set([...sandbox.window.FIT_CHECK.suggestions, ...INTENTS.flatMap((i) => i.suggestions)]);
+  const cfg = sandbox.window.FIT_CHECK;
+  const chips = new Set([...cfg.suggestions, ...cfg.nav.map((x) => x.ask), ...INTENTS.flatMap((i) => i.suggestions)]);
   for (const chip of chips) {
-    if (quizChips.has(chip)) continue;
+    if (QUIZ_CHIPS.has(chip)) continue;
     const r = say(session(), chip);
     assert.equal(r.isFallback, false, `"${chip}" fell back`);
   }
 });
 
+test('the chat opens with the three buttons from the concept', () => {
+  const r = say(session(), 'hi');
+  assert.deepEqual(r.payload.suggestions, ['Start the Fit Check', 'Learn the EV basics first', 'Talk to a person']);
+  assert.match(r.text, /student prototype \(not Tesla\)/);
+});
+
 const PATHS = [
-  ['I can charge at home', 'Under $35,000, used is fine', 'Mostly around campus', 'quiz.result.home-used-local', 'GREAT FIT'],
-  ['I can charge at home', 'Under $35,000, used is fine', 'Long trips home', 'quiz.result.home-used-trips', 'GREAT FIT'],
-  ['I can charge at home', '$35,000 or more, new', 'Mostly around campus', 'quiz.result.home-new-local', 'GREAT FIT'],
-  ['I can charge at home', '$35,000 or more, new', 'Long trips home', 'quiz.result.home-new-trips', 'GREAT FIT'],
-  ['Only campus or public chargers', 'Under $35,000, used is fine', 'Mostly around campus', 'quiz.result.public-used-local', 'GOOD FIT'],
-  ['Only campus or public chargers', 'Under $35,000, used is fine', 'Long trips home', 'quiz.result.public-used-trips', 'RISKY FIT'],
-  ['Only campus or public chargers', '$35,000 or more, new', 'Mostly around campus', 'quiz.result.public-new-local', 'GOOD FIT'],
-  ['Only campus or public chargers', '$35,000 or more, new', 'Long trips home', 'quiz.result.public-new-trips', 'RISKY FIT'],
+  // [answers..., expected intent, verdict, model words]
+  [['I can plug in at home', 'Mostly just me', 'Used, lower payment'], 'quiz.result.home.m3-used', 'GOOD FIT\n', 'Model 3, used'],
+  [['I can plug in at home', 'Mostly just me', 'New, higher payment'], 'quiz.result.home.m3-new', 'GOOD FIT\n', 'Model 3 Standard, new'],
+  [['I can plug in at home', 'Family, friends or gear', 'Used, lower payment'], 'quiz.result.home.my-used', 'GOOD FIT\n', 'Model Y, used'],
+  [['I can plug in at home', 'Family, friends or gear', 'New, higher payment'], 'quiz.result.home.my-new', 'GOOD FIT\n', 'Model Y Standard, new'],
+  [['No plug where I live', 'Yes, a Supercharger is close', 'Mostly just me', 'Used, lower payment'], 'quiz.result.fast.m3-used', 'GOOD FIT IF', 'Model 3, used'],
+  [['No plug where I live', 'Yes, a Supercharger is close', 'Mostly just me', 'New, higher payment'], 'quiz.result.fast.m3-new', 'GOOD FIT IF', 'Model 3 Standard, new'],
+  [['No plug where I live', 'Yes, a Supercharger is close', 'Family, friends or gear', 'Used, lower payment'], 'quiz.result.fast.my-used', 'GOOD FIT IF', 'Model Y, used'],
+  [['No plug where I live', 'Yes, a Supercharger is close', 'Family, friends or gear', 'New, higher payment'], 'quiz.result.fast.my-new', 'GOOD FIT IF', 'Model Y Standard, new'],
+  [['No plug where I live', 'No Supercharger nearby'], 'quiz.result.not_yet', 'NOT YET', 'What would change the answer'],
 ];
 
-for (const [a1, a2, a3, expected, label] of PATHS) {
-  test(`quiz path -> ${expected} (buttons)`, () => {
+for (const [answers, expected, verdict, words] of PATHS) {
+  test(`Fit Check path -> ${expected}`, () => {
     const s = session();
-    assert.equal(say(s, 'Take the Fit Check quiz').intent, 'quiz.start');
-    say(s, a1);
-    say(s, a2);
-    const r = say(s, a3);
+    assert.equal(say(s, 'Start the Fit Check').intent, 'quiz.start');
+    let r;
+    for (const a of answers) r = say(s, a);
     assert.equal(r.intent, expected);
-    assert.match(r.text, new RegExp(label));
+    assert.ok(r.text.includes(verdict), `missing verdict ${verdict}`);
+    assert.ok(r.text.includes(words), `missing ${words}`);
+    if (verdict !== 'NOT YET') assert.match(r.text, /a month, all in/);
   });
 }
 
-test('quiz works with typed letters A/B', () => {
+test('never more than four questions', () => {
   const s = session();
-  say(s, 'start the quiz');
-  assert.equal(say(s, 'B').intent, 'quiz.q1.public');
-  assert.equal(say(s, 'a').intent, 'quiz.q2.public.used');
-  assert.equal(say(s, 'b').intent, 'quiz.result.public-used-trips');
+  const start = say(s, 'Start the Fit Check');
+  let asked = 1;
+  let r = say(s, 'B');
+  if (/\?/.test(r.text)) asked++;
+  r = say(s, 'A');
+  if (/\?/.test(r.text)) asked++;
+  r = say(s, 'B');
+  if (/\?/.test(r.text)) asked++;
+  r = say(s, 'B');
+  assert.match(r.intent, /^quiz\.result\./);
+  assert.ok(asked <= 4 && start.intent === 'quiz.start');
 });
 
-test('quiz works with natural answers', () => {
+test('the Fit Check works with typed letters and natural answers', () => {
   const s = session();
-  say(s, 'is an EV right for me');
-  assert.equal(say(s, 'I live in a dorm').intent, 'quiz.q1.public');
-  assert.equal(say(s, "I'm on a budget").intent, 'quiz.q2.public.used');
-  assert.equal(say(s, 'I drive home on breaks').intent, 'quiz.result.public-used-trips');
+  say(s, 'will a Tesla fit my life');
+  assert.equal(say(s, 'I park on the street').intent, 'quiz.q1.none');
+  assert.equal(say(s, 'yes').intent, 'quiz.q1b.yes');
+  assert.equal(say(s, 'kids').intent, 'quiz.q2.fast.my');
+  assert.equal(say(s, 'a').intent, 'quiz.result.fast.my-used');
 });
 
 test('nonsense mid-quiz re-asks the same question and keeps your place', () => {
   const s = session();
-  say(s, 'quiz');
-  say(s, 'home');
+  say(s, 'Start the Fit Check');
+  say(s, 'garage');
   const r = say(s, 'purple elephant');
   assert.equal(r.intent, 'quiz.q2.home.fallback');
-  assert.match(r.text, /Question 2 of 3/);
-  assert.equal(say(s, 'new').intent, 'quiz.q2.home.new');
+  assert.match(r.text, /Who usually rides with you/);
+  assert.equal(say(s, 'just me').intent, 'quiz.q2.home.m3');
+});
+
+test('a side question mid-quiz does not lose your place', () => {
+  const s = session();
+  say(s, 'Start the Fit Check');
+  say(s, 'garage');
+  assert.equal(say(s, 'what is a kWh').intent, 'glossary.kwh');
+  assert.equal(say(s, 'family').intent, 'quiz.q2.home.my');
 });
 
 test('a quiz answer outside the quiz falls back', () => {
-  const r = say(session(), 'B');
-  assert.equal(r.intent, 'Default Fallback Intent');
-});
-
-test('you can ask a question mid-quiz and still finish', () => {
-  const s = session();
-  say(s, 'quiz');
-  say(s, 'home');
-  assert.equal(say(s, 'is a Tesla expensive to insure').intent, 'insurance.tips');
-  assert.equal(say(s, 'used').intent, 'quiz.q2.home.used');
-});
-
-test('restarting clears old answers', () => {
-  const s = session();
-  say(s, 'quiz'); say(s, 'home'); say(s, 'used');
-  say(s, 'retake the quiz');
-  assert.equal(say(s, 'A').intent, 'quiz.q1.home');
+  assert.equal(say(session(), 'B').intent, 'Default Fallback Intent');
 });
 
 test('common free-text questions match the right intent', () => {
   const cases = {
-    'hi': 'Default Welcome Intent',
     'is there a tax credit for EVs?': 'cost.tax_credit',
     'how old do I have to be to test drive': 'testdrive.book',
     'what happens to range in the cold': 'range.winter',
-    'can I charge at school': 'charging.campus',
+    'can I charge at work': 'charging.away_from_home',
     'I live in an apartment': 'charging.no_home',
     'I have no credit': 'financing.no_credit',
     'Model 3 or Model Y': 'models.compare',
-    'do EVs need oil changes': 'maintenance.basics',
-    'does a Tesla drive itself': 'fsd.autopilot',
+    'what should I check on a used Tesla': 'used.checklist',
+    'how much per month': 'cost.monthly',
+    'what does APR mean': 'glossary.apr',
+    'is FSD included': 'fsd.autopilot',
     'what is the weather on mars': 'Default Fallback Intent',
   };
   for (const [q, intent] of Object.entries(cases)) assert.equal(say(session(), q).intent, intent, q);
 });
 
-test('quiz steps carry buttons and are never AI-polished; results can be', () => {
-  const s = session();
-  const start = say(s, 'quiz');
-  assert.equal(start.payload.polish, false);
-  assert.ok(start.payload.suggestions.length === 2);
-  say(s, 'home'); say(s, 'used');
-  const result = say(s, 'local');
-  assert.equal(result.payload.polish, undefined);
+test('every quiz reply is protected from AI polish', () => {
+  for (const i of INTENTS.filter((x) => x.name.startsWith('quiz.'))) assert.equal(i.polish, false, i.name);
   resetMockSessions();
 });

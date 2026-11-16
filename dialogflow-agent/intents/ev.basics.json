@@ -1,0 +1,60 @@
+{
+  "id": "19a88edf-956e-564e-a2d1-4f81a8a0fd82",
+  "name": "ev.basics",
+  "auto": true,
+  "contexts": [],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "",
+      "affectedContexts": [],
+      "parameters": [],
+      "messages": [
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "Three things to know first:\n1. Charging: most owners charge at home overnight. A regular outlet adds about 2-5 miles of range per hour; a 240-volt charger adds about 10-20.\n2. Range: the 2026 Model 3 and Model Y Standard are EPA-rated at up to 321 miles, and cold weather can cut that by over a third.\n3. Cost: think monthly, with payment, charging and insurance together."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "If a word sounds like jargon, tap the glossary. When you are ready, start the Fit Check."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "4",
+          "title": "",
+          "payload": {
+            "suggestions": [
+              "Glossary",
+              "Start the Fit Check",
+              "Charging at home",
+              "Compare models"
+            ]
+          },
+          "textToSpeech": "",
+          "lang": "en",
+          "condition": ""
+        }
+      ],
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

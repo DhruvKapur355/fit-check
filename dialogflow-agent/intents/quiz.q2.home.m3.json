@@ -1,0 +1,94 @@
+{
+  "id": "5017664e-64bb-5146-aefa-891daf3c7ef3",
+  "name": "quiz.q2.home.m3",
+  "auto": true,
+  "contexts": [
+    "quiz-q2-home"
+  ],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "",
+      "affectedContexts": [
+        {
+          "name": "quiz-q3-home-m3",
+          "lifespan": 2
+        },
+        {
+          "name": "quiz-q1",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q1b",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q2-home",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q2-fast",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q3-home-my",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q3-fast-m3",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q3-fast-my",
+          "lifespan": 0
+        }
+      ],
+      "parameters": [],
+      "messages": [
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "Then the Model 3 sedan fits."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "Which monthly car payment fits your budget?\nA) About $520 a month: a used Model 3\nB) About $680 a month: a new Model 3 Standard\n(10% down, 60-month loan at 2026 average rates)"
+          ],
+          "condition": ""
+        },
+        {
+          "type": "4",
+          "title": "",
+          "payload": {
+            "suggestions": [
+              "Used, lower payment",
+              "New, higher payment"
+            ],
+            "polish": false
+          },
+          "textToSpeech": "",
+          "lang": "en",
+          "condition": ""
+        }
+      ],
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

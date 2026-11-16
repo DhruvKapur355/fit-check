@@ -1,0 +1,66 @@
+{
+  "id": "cce29bc0-1041-5a3e-a4ed-b84a7d1fd9b6",
+  "name": "quiz.q3.fast.my.fallback",
+  "auto": true,
+  "contexts": [
+    "quiz-q3-fast-my"
+  ],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "",
+      "affectedContexts": [
+        {
+          "name": "quiz-q3-fast-my",
+          "lifespan": 2
+        }
+      ],
+      "parameters": [],
+      "messages": [
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "I didn't catch that answer. Pick A or B, or type \"menu\" to leave the Fit Check."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "Which monthly car payment fits your budget?\nA) About $640 a month: a used Model Y\nB) About $730 a month: a new Model Y Standard\n(10% down, 60-month loan at 2026 average rates)"
+          ],
+          "condition": ""
+        },
+        {
+          "type": "4",
+          "title": "",
+          "payload": {
+            "suggestions": [
+              "Used, lower payment",
+              "New, higher payment"
+            ],
+            "polish": false
+          },
+          "textToSpeech": "",
+          "lang": "en",
+          "condition": ""
+        }
+      ],
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": true,
+  "events": [],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

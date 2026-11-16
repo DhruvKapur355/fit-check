@@ -26,10 +26,10 @@
     "updated": 0
   },
   {
-    "id": "f4448183-600e-5fdc-ab75-5c7394786d3c",
+    "id": "86f8872b-b09f-562b-a837-188d903a6d9b",
     "data": [
       {
-        "text": "can I drive home on breaks",
+        "text": "can I drive home on weekends",
         "userDefined": false
       }
     ],
@@ -43,45 +43,6 @@
     "data": [
       {
         "text": "long distance driving",
-        "userDefined": false
-      }
-    ],
-    "isTemplate": false,
-    "count": 0,
-    "lang": "en",
-    "updated": 0
-  },
-  {
-    "id": "1e103c11-df3f-5ecd-a41f-3fae060bef86",
-    "data": [
-      {
-        "text": "what is a Supercharger",
-        "userDefined": false
-      }
-    ],
-    "isTemplate": false,
-    "count": 0,
-    "lang": "en",
-    "updated": 0
-  },
-  {
-    "id": "af94bc97-ca86-5cb3-a070-9d96c2811362",
-    "data": [
-      {
-        "text": "fast charging",
-        "userDefined": false
-      }
-    ],
-    "isTemplate": false,
-    "count": 0,
-    "lang": "en",
-    "updated": 0
-  },
-  {
-    "id": "41581c33-b73a-51f0-afc3-da9a816831f1",
-    "data": [
-      {
-        "text": "Supercharger",
         "userDefined": false
       }
     ],
@@ -134,6 +95,32 @@
     "data": [
       {
         "text": "can I drive 300 miles",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "85158986-5a69-5248-ae77-da24c349825e",
+    "data": [
+      {
+        "text": "weekend trips",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "e91a8f38-7c77-5feb-a35a-98918e9ee28d",
+    "data": [
+      {
+        "text": "driving to the mountains",
         "userDefined": false
       }
     ],

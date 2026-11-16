@@ -1,0 +1,119 @@
+[
+  {
+    "id": "e45f2b98-61c4-593d-a85a-c8843d676412",
+    "data": [
+      {
+        "text": "B",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "2820973d-4543-58ae-a7c4-f2aa1bf7ed94",
+    "data": [
+      {
+        "text": "option B",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "ef156668-89d8-5f74-a6e0-31470534d4e2",
+    "data": [
+      {
+        "text": "no",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "4f4861f7-3295-5f86-ac83-9e2d1018774d",
+    "data": [
+      {
+        "text": "no Supercharger nearby",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "ceb0028a-1bc2-53e6-abb2-148ce3824704",
+    "data": [
+      {
+        "text": "none nearby",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "d551cc9e-71bd-5909-a312-de49a080fedd",
+    "data": [
+      {
+        "text": "nothing close",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "a94e2e0d-76f2-5bed-a797-38adae14ebec",
+    "data": [
+      {
+        "text": "not near me",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "2115a4b4-ca95-5497-aff7-853954aaaf3d",
+    "data": [
+      {
+        "text": "nope",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "95dcbd3d-804f-580f-a48f-8d26a4f85d06",
+    "data": [
+      {
+        "text": "there are none",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  }
+]

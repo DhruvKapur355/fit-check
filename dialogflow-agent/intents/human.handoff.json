@@ -16,7 +16,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "I'm an automated, rule-based assistant, so I can't connect you to a person directly. For questions about a specific car or order, reach a Tesla Advisor through tesla.com/support, or book a demo drive and ask an advisor in person."
+            "Fit Check is a student prototype, not Tesla, so I can't put you through to someone myself. For a real person, a Tesla Advisor can help through tesla.com/support, or you can book a demo drive and ask your questions in person."
           ],
           "condition": ""
         },
@@ -26,6 +26,7 @@
           "payload": {
             "suggestions": [
               "Book a test drive",
+              "Start the Fit Check",
               "menu"
             ]
           },

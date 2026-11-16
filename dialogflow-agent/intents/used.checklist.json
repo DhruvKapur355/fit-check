@@ -1,0 +1,59 @@
+{
+  "id": "6fe97af6-fa2e-5119-a554-1e9f021b43b6",
+  "name": "used.checklist",
+  "auto": true,
+  "contexts": [],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "",
+      "affectedContexts": [],
+      "parameters": [],
+      "messages": [
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "Used-Tesla checklist:\n1. Battery warranty left: 8 years, up to 100,000 or 120,000 miles depending on trim.\n2. Battery health: compare the range shown at full charge with the original rating.\n3. History report: check accidents, title problems and odometer records.\n4. Tires and suspension: look for uneven wear or curb damage.\n5. Test drive it, and try a fast charge if you can."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "Fit Check gives a checklist only. It cannot judge one specific car, so for a big purchase consider an independent inspection."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "4",
+          "title": "",
+          "payload": {
+            "suggestions": [
+              "Battery warranty",
+              "Buying a used Tesla",
+              "Talk to a person"
+            ]
+          },
+          "textToSpeech": "",
+          "lang": "en",
+          "condition": ""
+        }
+      ],
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

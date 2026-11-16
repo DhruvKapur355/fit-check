@@ -1,0 +1,48 @@
+{
+  "id": "856e37ab-4f00-5906-af93-7f9ea89fbc6f",
+  "name": "glossary.level2",
+  "auto": true,
+  "contexts": [],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "",
+      "affectedContexts": [],
+      "parameters": [],
+      "messages": [
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "A Level 2 charger runs on 240 volts, like a dryer outlet, and adds about 10-20 miles of range per hour. A regular 120-volt outlet (Level 1) adds about 2-5. A home Level 2 unit usually costs about $400 to $1,000 plus installation."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "4",
+          "title": "",
+          "payload": {
+            "suggestions": [
+              "Glossary",
+              "Charging at home"
+            ]
+          },
+          "textToSpeech": "",
+          "lang": "en",
+          "condition": ""
+        }
+      ],
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

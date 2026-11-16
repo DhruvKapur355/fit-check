@@ -1,0 +1,59 @@
+{
+  "id": "48d58f1b-87a6-5db0-a6b7-deebe87de239",
+  "name": "cost.monthly",
+  "auto": true,
+  "contexts": [],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "",
+      "affectedContexts": [],
+      "parameters": [],
+      "messages": [
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "Fit Check turns a Tesla into one monthly figure: payment, charging and insurance. Examples for 1,000 miles a month with home charging: a new Model 3 Standard is about $1,045-1,085 a month, and a used Model 3 about $885-925. A 30-mpg gas car uses about $135 a month in gas alone."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "These assume 10% down and a 60-month loan at 2026 average rates, before sales tax. Take the Fit Check to get the card for your own situation."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "4",
+          "title": "",
+          "payload": {
+            "suggestions": [
+              "Start the Fit Check",
+              "Insurance tips",
+              "Glossary"
+            ]
+          },
+          "textToSpeech": "",
+          "lang": "en",
+          "condition": ""
+        }
+      ],
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

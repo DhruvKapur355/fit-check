@@ -1,0 +1,94 @@
+{
+  "id": "322ec0a4-a188-57df-a977-59af6926b9c9",
+  "name": "quiz.q1.none",
+  "auto": true,
+  "contexts": [
+    "quiz-q1"
+  ],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "",
+      "affectedContexts": [
+        {
+          "name": "quiz-q1b",
+          "lifespan": 2
+        },
+        {
+          "name": "quiz-q1",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q2-home",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q2-fast",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q3-home-m3",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q3-home-my",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q3-fast-m3",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q3-fast-my",
+          "lifespan": 0
+        }
+      ],
+      "parameters": [],
+      "messages": [
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "Got it. Then it depends on fast charging near you."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "Is there a Tesla Supercharger within about 10 minutes of your home or work?\nA) Yes\nB) No\nNot sure? Check the map in the Tesla app or at tesla.com/findus."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "4",
+          "title": "",
+          "payload": {
+            "suggestions": [
+              "Yes, a Supercharger is close",
+              "No Supercharger nearby"
+            ],
+            "polish": false
+          },
+          "textToSpeech": "",
+          "lang": "en",
+          "condition": ""
+        }
+      ],
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

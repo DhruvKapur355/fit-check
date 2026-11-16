@@ -23,7 +23,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "I didn't catch that answer. Pick A or B, or type \"menu\" to leave the quiz."
+            "I didn't catch that answer. Pick A or B, or type \"menu\" to leave the Fit Check."
           ],
           "condition": ""
         },
@@ -33,7 +33,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "Question 1 of 3: Where would you charge most nights?\nA) At home or my apartment, where I can plug in\nB) Only campus or public chargers"
+            "Where does the car sleep at night?\nA) Somewhere I can plug in (a garage, driveway or spot with an outlet)\nB) No plug where I live"
           ],
           "condition": ""
         },
@@ -42,8 +42,8 @@
           "title": "",
           "payload": {
             "suggestions": [
-              "I can charge at home",
-              "Only campus or public chargers"
+              "I can plug in at home",
+              "No plug where I live"
             ],
             "polish": false
           },

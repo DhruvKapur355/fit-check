@@ -1,0 +1,145 @@
+[
+  {
+    "id": "4bf51094-9012-5533-a541-07c98cf6e0b0",
+    "data": [
+      {
+        "text": "B",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "60d803b3-dca6-5fe6-a465-f72c40feea34",
+    "data": [
+      {
+        "text": "option B",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "4785c61d-3717-5071-af71-4a38a662bf39",
+    "data": [
+      {
+        "text": "family, friends or gear",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "7f4f4b62-1ca3-531b-a9d1-d7fa09fcff98",
+    "data": [
+      {
+        "text": "family",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "97418ed8-5513-5b14-a9c0-f8aab081928b",
+    "data": [
+      {
+        "text": "my friends",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "317ea43c-754e-5824-ae33-65866375d61b",
+    "data": [
+      {
+        "text": "lots of gear",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "cf04e4c7-b7db-5465-a95e-e0cec0262f01",
+    "data": [
+      {
+        "text": "kids",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "1c54c833-f1de-5e1f-ad74-10739ae90027",
+    "data": [
+      {
+        "text": "I carry a lot of stuff",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "9af5ff75-baa9-52fe-a05b-aeb81f06e7b9",
+    "data": [
+      {
+        "text": "roommates",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "aad7a55d-00dd-51af-a7e9-f7bef4d5bcbf",
+    "data": [
+      {
+        "text": "road trips with friends",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "14fd7fdf-b783-5b6c-a390-9e15ddd7f2ee",
+    "data": [
+      {
+        "text": "my dog",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  }
+]

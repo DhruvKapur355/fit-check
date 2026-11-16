@@ -13,27 +13,31 @@
           "lifespan": 0
         },
         {
+          "name": "quiz-q1b",
+          "lifespan": 0
+        },
+        {
           "name": "quiz-q2-home",
           "lifespan": 0
         },
         {
-          "name": "quiz-q2-public",
+          "name": "quiz-q2-fast",
           "lifespan": 0
         },
         {
-          "name": "quiz-q3-home-used",
+          "name": "quiz-q3-home-m3",
           "lifespan": 0
         },
         {
-          "name": "quiz-q3-home-new",
+          "name": "quiz-q3-home-my",
           "lifespan": 0
         },
         {
-          "name": "quiz-q3-public-used",
+          "name": "quiz-q3-fast-m3",
           "lifespan": 0
         },
         {
-          "name": "quiz-q3-public-new",
+          "name": "quiz-q3-fast-my",
           "lifespan": 0
         }
       ],
@@ -45,7 +49,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "Hey! I'm Fit Check. I help college students figure out if an electric car fits their life and budget, with a focus on Tesla's Model 3 and Model Y."
+            "Hi! I'm Fit Check, a student prototype (not Tesla). I help first-time buyers find out, honestly, whether a Tesla fits their life, which one, and what it would cost each month."
           ],
           "condition": ""
         },
@@ -55,7 +59,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "You can take the 3-question Fit Check quiz, or ask me about costs, charging, range, insurance, financing, used Teslas, or booking a test drive. What sounds good?"
+            "How do you want to start?"
           ],
           "condition": ""
         },
@@ -64,10 +68,9 @@
           "title": "",
           "payload": {
             "suggestions": [
-              "Take the Fit Check quiz",
-              "How much does a Tesla cost?",
-              "Where would I charge?",
-              "Book a test drive"
+              "Start the Fit Check",
+              "Learn the EV basics first",
+              "Talk to a person"
             ],
             "polish": false
           },

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "0491c00d-b1ff-5647-ab20-b013f11690d0",
+    "data": [
+      {
+        "text": "glossary",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "dee6b733-0243-527d-a75f-47561c8c4fb3",
+    "data": [
+      {
+        "text": "what does that word mean",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "3e8aa5dd-4966-50cb-aa2f-ba96d29d9d94",
+    "data": [
+      {
+        "text": "explain a word",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "4e3a95f6-9a84-5569-ade2-770b0bab3733",
+    "data": [
+      {
+        "text": "jargon",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "ac15b66c-1e53-507f-acf9-37889003b6cf",
+    "data": [
+      {
+        "text": "I do not understand the terms",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "ec16a381-4d5d-5297-a0cb-43cfaec1e1cc",
+    "data": [
+      {
+        "text": "define a term",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "0287b2a3-f84c-54f9-a3a4-df7cbe4b3442",
+    "data": [
+      {
+        "text": "word list",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "3f78a8a2-347b-5bff-a595-2c24d29c951b",
+    "data": [
+      {
+        "text": "what do these words mean",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  }
+]

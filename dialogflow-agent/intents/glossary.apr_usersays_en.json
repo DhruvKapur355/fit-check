@@ -1,0 +1,80 @@
+[
+  {
+    "id": "f6952e03-1b13-5701-a796-9428a74bfe8a",
+    "data": [
+      {
+        "text": "APR",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "8606b02a-31b4-5e74-af15-348bb4c87156",
+    "data": [
+      {
+        "text": "what is APR",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "eeb17d5b-3c0c-5eb5-a574-17462ffaddd9",
+    "data": [
+      {
+        "text": "what does APR mean",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "36b9e6e8-26c6-5625-aac1-fb8cd50ec049",
+    "data": [
+      {
+        "text": "interest rate",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "907017d4-8366-5214-afac-1381a31c898a",
+    "data": [
+      {
+        "text": "what interest rate will I get",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "851fe495-11f3-5269-a744-2eb835ea703c",
+    "data": [
+      {
+        "text": "annual percentage rate",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  }
+]

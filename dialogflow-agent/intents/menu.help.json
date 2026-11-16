@@ -16,7 +16,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "Here is what I can help with:\n- The Fit Check quiz (3 questions, personalized pick)\n- Costs, tax credits, and charging vs. gas\n- Charging at home, in an apartment or dorm, or on campus\n- Range, road trips, and winter driving"
+            "Here is what I can help with:\n- The Fit Check: up to four questions, one honest answer and a monthly cost\n- EV basics and a plain-English glossary\n- Monthly cost, charging at home and away, range and winter driving"
           ],
           "condition": ""
         },
@@ -26,7 +26,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "- Model 3 vs. Model Y, buying used, and the battery warranty\n- Insurance, financing with little credit, and maintenance\n- Booking a demo drive and how ordering works\nWhat do you want to start with?"
+            "- Model 3 vs. Model Y, buying used and a used-Tesla checklist\n- Insurance, financing, maintenance, test drives and ordering\n- A real person whenever you want one\nWhat do you want to start with?"
           ],
           "condition": ""
         },
@@ -35,10 +35,9 @@
           "title": "",
           "payload": {
             "suggestions": [
-              "Take the Fit Check quiz",
-              "How much does a Tesla cost?",
-              "Where would I charge?",
-              "Book a test drive"
+              "Start the Fit Check",
+              "Learn the EV basics first",
+              "Talk to a person"
             ]
           },
           "textToSpeech": "",

@@ -16,7 +16,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "There are three ways to charge (U.S. DOT figures):\n- Level 1, a regular 120V outlet: about 2-5 miles of range per hour. Slow, but overnight it covers a lot of campus driving.\n- Level 2, a 240V charger (like a dryer outlet): about 10-20 miles per hour. Found at homes, workplaces, and public lots."
+            "There are three ways to charge (U.S. DOT figures):\n- Level 1, a regular 120V outlet: about 2-5 miles of range per hour. Slow, but overnight it covers a normal commute.\n- Level 2, a 240V charger (like a dryer outlet): about 10-20 miles per hour.\n- DC fast charging, like Tesla Superchargers: about 180-240 miles per hour, for trips."
           ],
           "condition": ""
         },
@@ -26,7 +26,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "- DC fast charging, like Tesla Superchargers: about 180-240 miles per hour, for road trips.\nA home Level 2 unit usually costs about $400 to $1,000 plus installation. Where do you live: a house, an apartment, or a dorm?"
+            "A home Level 2 unit usually costs about $400 to $1,000 plus installation. Do you have a place to plug in where you park at night?"
           ],
           "condition": ""
         },
@@ -35,9 +35,9 @@
           "title": "",
           "payload": {
             "suggestions": [
-              "I live in an apartment or dorm",
-              "Charging on campus",
-              "Road trips"
+              "No plug where I live",
+              "Charging away from home",
+              "Start the Fit Check"
             ]
           },
           "textToSpeech": "",

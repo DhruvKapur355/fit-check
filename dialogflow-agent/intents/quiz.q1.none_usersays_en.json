@@ -1,0 +1,158 @@
+[
+  {
+    "id": "309571e6-79f0-5e7f-a246-2c1f81e19017",
+    "data": [
+      {
+        "text": "B",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "9c05ed8d-17a8-50a1-a413-883b5b261ea5",
+    "data": [
+      {
+        "text": "option B",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "6151ba0e-0e6e-523f-a372-4061ae508fb5",
+    "data": [
+      {
+        "text": "no plug where I live",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "b2ed688e-9389-5a9b-afd0-cd0f27d47cd1",
+    "data": [
+      {
+        "text": "no plug",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "72e21ef5-2d3d-5869-a0cb-f935394c6fc5",
+    "data": [
+      {
+        "text": "no parking",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "6b2f4944-9b95-53a9-a04a-7d5182aa3a23",
+    "data": [
+      {
+        "text": "I rent with no parking",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "90d819bb-7d24-5e73-ab9c-ff15cd9d682d",
+    "data": [
+      {
+        "text": "street parking",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "3548841a-6637-5389-a0f8-1b8ce59fae0c",
+    "data": [
+      {
+        "text": "I park on the street",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "7ad85f2a-e3ae-5445-aa37-f9a3c45d61aa",
+    "data": [
+      {
+        "text": "no garage",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "f413def3-050c-52dd-ac43-eb360a4be01a",
+    "data": [
+      {
+        "text": "apartment with no charger",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "6eeeebba-3753-5a32-a699-e8d3cc99dac9",
+    "data": [
+      {
+        "text": "I can't charge at home",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "2eb0586e-94c4-5400-ab81-59fdc8e333e7",
+    "data": [
+      {
+        "text": "no home charging",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  }
+]

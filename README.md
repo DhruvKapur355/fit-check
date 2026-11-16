@@ -1,49 +1,43 @@
-# Fit Check: a rule-based EV chatbot for college students
+# Fit Check: an honest, rule-based Tesla chatbot for first-time buyers
 
-Fit Check helps **college students buying their first car** decide whether an electric car fits their life and budget, with a focus on Tesla's Model 3 and Model Y. It walks the automaker customer journey: awareness (why EV, costs), consideration (charging, range, models, used, insurance, financing), and purchase (test drive, ordering).
+Fit Check is a two-minute chat that tells first-time car buyers, honestly, whether a Tesla fits their life, which one, and what it would cost each month. It is a student prototype for a Kelley School of Business class project, not affiliated with Tesla.
 
-**It is rule-based.** Every reply is hard-coded in a Dialogflow ES agent. The website only shows what Dialogflow returns. An optional "AI polish" switch can reword answers using a model on our own PC. It is **off by default**, and the bot works fully without it.
-
-```
-User message ──► Dialogflow ES agent (intents + contexts, hard-coded responses) ──► reply shown
-                                  │
-                                  └─ only if "AI polish" is switched on, and only for non-quiz, matched intents:
-                                     local LLM rewords the reply and checks it against listed sources;
-                                     code guardrails throw the rewrite out if it adds anything.
-```
-
----
+**It is rule-based.** Every reply is hard-coded in a Dialogflow ES agent; the website only shows what Dialogflow returns. An optional "AI polish" switch (off by default, never used on the Fit Check itself) can reword topic answers using a model on our own PC.
 
 ## What's in the agent (`FitCheck-Dialogflow-ES.zip`)
 
-46 intents and 430 training phrases, all with fixed text responses:
+59 intents, 506 training phrases, all with fixed text responses:
 
-| Journey stage | Intents |
+| Area | Intents |
 |---|---|
-| Start / navigation | Default Welcome, Default Fallback, `menu.help`, `smalltalk.thanks_bye`, `human.handoff` |
-| Awareness | `ev.why`, `cost.overview`, `cost.tax_credit`, `cost.charging_vs_gas` |
-| Consideration | `charging.basics`, `charging.no_home`, `charging.campus`, `charging.road_trip`, `range.basics`, `range.winter`, `models.compare`, `buy.used`, `battery.warranty`, `insurance.tips`, `financing.no_credit`, `maintenance.basics`, `fsd.autopilot` |
-| Purchase | `testdrive.book`, `buy.process` |
-| **Fit Check quiz** | `quiz.start`, 6 answer intents, 7 context fallbacks, 8 results |
+| Start / navigation | Default Welcome (3 buttons: Start the Fit Check, Learn the EV basics first, Talk to a person), Default Fallback, menu.help, smalltalk.thanks_bye, human.handoff |
+| EV basics and glossary | ev.basics, glossary.menu, glossary.kwh / range / level2 / supercharger / apr / lease |
+| Cost | ev.why, cost.monthly, cost.overview, cost.tax_credit, cost.charging_vs_gas |
+| Charging and range | charging.basics, charging.no_home, charging.away_from_home, charging.road_trip, range.basics, range.winter |
+| Models, used, money | models.compare, buy.used, used.checklist, battery.warranty, insurance.tips, financing.no_credit, fsd.autopilot |
+| Purchase and ownership | testdrive.book, buy.process, maintenance.basics |
+| **The Fit Check** | quiz.start, 7 answer intents, 8 context fallbacks, 9 results |
 
-### The quiz is a hard-coded decision tree
+### The Fit Check: up to four questions, three honest verdicts
 
-Three questions, each answered A or B. Dialogflow **contexts** track where you are (`quiz-q1` → `quiz-q2-home` / `quiz-q2-public` → `quiz-q3-…`). If the answer doesn't match, a context-specific fallback asks the same question again.
+1. Where does the car sleep at night? (plug at home / no plug)
+2. Only if no plug: is a Supercharger within about 10 minutes of home or work? (no = **Not yet**)
+3. Who usually rides with you? (mostly me = Model 3 / family, friends or gear = Model Y)
+4. Which monthly payment fits? (used = lower / new = higher)
 
-| Charge at home? | Budget | Driving | Result | Pick |
+| Charging | Rider | Budget | Verdict | Match card (all-in monthly estimate) |
 |---|---|---|---|---|
-| Yes | Used | Local | GREAT FIT | Used Model 3 |
-| Yes | Used | Long trips | GREAT FIT | Used Model 3 Long Range (now "Premium") |
-| Yes | New | Local | GREAT FIT | New Model 3 Standard |
-| Yes | New | Long trips | GREAT FIT | Model 3 Premium, or Model Y for cargo |
-| No | Used | Local | GOOD FIT, WITH PLANNING | Used Model 3 + campus/public charging plan |
-| No | Used | Long trips | RISKY FIT RIGHT NOW | Wait, or a used Long Range near a Supercharger |
-| No | New | Local | GOOD FIT, WITH PLANNING | Model 3 Standard + charging plan |
-| No | New | Long trips | RISKY FIT RIGHT NOW | Model 3 Premium only if a Supercharger is close |
+| Plug at home | Me | Used | Good fit | Model 3, used: about $885-925 |
+| Plug at home | Me | New | Good fit | Model 3 Standard, new: about $1,045-1,085 |
+| Plug at home | Family/gear | Used | Good fit | Model Y, used: about $1,010-1,050 |
+| Plug at home | Family/gear | New | Good fit | Model Y Standard, new: about $1,100-1,140 |
+| Supercharger nearby | Me | Used | Good fit if... | Model 3, used: about $940-1,020 |
+| Supercharger nearby | Me | New | Good fit if... | Model 3 Standard, new: about $1,100-1,180 |
+| Supercharger nearby | Family/gear | Used | Good fit if... | Model Y, used: about $1,070-1,155 |
+| Supercharger nearby | Family/gear | New | Good fit if... | Model Y Standard, new: about $1,160-1,245 |
+| Neither | - | - | Not yet | What would change the answer |
 
-The rule: **charging access matters most, then driving pattern, then budget.**
-
-Facts were checked in November 2026 against Tesla, U.S. DOT, DOE, AAA, KBB, and IU Parking pages. Every source is listed in `agent/fitcheck-agent.mjs`. Prices are 2026 model-year **launch** prices and change often, so the bot tells users to check tesla.com.
+Each card splits payment, charging and insurance, and compares with about $135 a month of gas for a 30-mpg car. Estimates assume 1,000 miles a month, 10% down and a 60-month loan at Experian's 2026 average rates, before sales tax. Sources are listed in `agent/fitcheck-agent.mjs` (checked November 2026).
 
 ---
 

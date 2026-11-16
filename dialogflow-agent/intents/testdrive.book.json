@@ -16,7 +16,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "Book a demo drive at tesla.com/drive. Good to know for college students:\n- A regular demo drive of a Model 3 or Model Y requires you to be 18 or older with a valid driver's license.\n- Overnight and self-serve demo drives require you to be 21 or older."
+            "Book a demo drive at tesla.com/drive. Good to know for younger buyers:\n- A regular demo drive of a Model 3 or Model Y requires you to be 18 or older with a valid driver's license.\n- Overnight and self-serve demo drives require you to be 21 or older."
           ],
           "condition": ""
         },
@@ -26,7 +26,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "- Arrive about 10 minutes early, and book with the same email as your Tesla app login.\nTip: ask the advisor how charging would work at your apartment or campus."
+            "- Arrive about 10 minutes early, and book with the same email as your Tesla app login.\nTip: ask the advisor how charging would work at your home or work."
           ],
           "condition": ""
         },

@@ -26,7 +26,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "Some states, cities, and electric utilities still offer their own rebates, so check with your electric utility and the Department of Energy's incentive search at afdc.energy.gov/laws before you buy."
+            "Some states, cities and electric utilities still offer their own rebates, so check with your utility and the Department of Energy's incentive search at afdc.energy.gov/laws before you buy."
           ],
           "condition": ""
         },
@@ -35,7 +35,7 @@
           "title": "",
           "payload": {
             "suggestions": [
-              "How much does a Tesla cost?",
+              "What will it cost each month?",
               "Charging vs. gas cost"
             ]
           },

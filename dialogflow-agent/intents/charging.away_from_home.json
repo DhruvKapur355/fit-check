@@ -1,0 +1,58 @@
+{
+  "id": "541fc18d-b221-5b7c-a608-695ec3e47d59",
+  "name": "charging.away_from_home",
+  "auto": true,
+  "contexts": [],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "",
+      "affectedContexts": [],
+      "parameters": [],
+      "messages": [
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "Away from home you have three options:\n- Work or campus chargers: often Level 2, sometimes free or cheap. Ask your employer or parking office.\n- Public Level 2 chargers at stores and garages: good while you shop or work.\n- Superchargers: fastest, but about 40 to 57 cents per kWh on average in 2026, two to three times the home average of about 18 cents."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "To see what is near you, use the station locator at afdc.energy.gov/stations or the map in the Tesla app."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "4",
+          "title": "",
+          "payload": {
+            "suggestions": [
+              "Road trips",
+              "Start the Fit Check"
+            ]
+          },
+          "textToSpeech": "",
+          "lang": "en",
+          "condition": ""
+        }
+      ],
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

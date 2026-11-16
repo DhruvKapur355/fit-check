@@ -1,0 +1,145 @@
+[
+  {
+    "id": "7f32ed1a-c850-59bb-a588-64557a33738f",
+    "data": [
+      {
+        "text": "B",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "401c84c4-7efa-5283-a2e4-7c517468f5a3",
+    "data": [
+      {
+        "text": "option B",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "44e8c0cd-f96e-594f-afb3-1b24b1e32f24",
+    "data": [
+      {
+        "text": "new",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "07cf78f6-2021-50fc-ab69-e4fa1c5218eb",
+    "data": [
+      {
+        "text": "new, higher payment",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "833af72c-1084-58e6-a741-771b68370a87",
+    "data": [
+      {
+        "text": "brand new",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "46d8f96c-1ed7-5ccd-aa97-00dadb218074",
+    "data": [
+      {
+        "text": "I want new",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "c8048dd2-bfa8-5167-ab2d-f3739c765323",
+    "data": [
+      {
+        "text": "the higher payment",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "e78ad735-d0c2-5c56-ac00-d9e155c4266b",
+    "data": [
+      {
+        "text": "I can afford new",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "16946643-e714-5a87-afbb-eacb8ed0f01f",
+    "data": [
+      {
+        "text": "the second one",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "b9b945eb-936c-55c0-ad72-76d1c5b1ff33",
+    "data": [
+      {
+        "text": "about $680 a month",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "f5b2db26-4cf5-5314-af55-e0ee2c5ffeff",
+    "data": [
+      {
+        "text": "about $730 a month",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  }
+]

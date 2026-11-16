@@ -1,0 +1,48 @@
+{
+  "id": "8d233ae1-93a6-55b9-ab57-cdc7d5a1f1cd",
+  "name": "glossary.kwh",
+  "auto": true,
+  "contexts": [],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "",
+      "affectedContexts": [],
+      "parameters": [],
+      "messages": [
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "A kWh (kilowatt-hour) is a unit of energy, like a gallon for electricity. A 2026 Model 3 or Model Y Standard uses about 24 kWh to drive 100 miles. At the 2026 average home price of about 18 cents per kWh, 100 miles costs about $4.30."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "4",
+          "title": "",
+          "payload": {
+            "suggestions": [
+              "Glossary",
+              "What will it cost each month?"
+            ]
+          },
+          "textToSpeech": "",
+          "lang": "en",
+          "condition": ""
+        }
+      ],
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

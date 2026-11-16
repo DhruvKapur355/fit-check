@@ -26,7 +26,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "Tips: warm the car up while it is still plugged in, use seat heaters instead of blasting cabin heat, and keep a bigger buffer on winter road trips."
+            "Tips: warm the car up while it is still plugged in, use seat heaters instead of blasting cabin heat, and keep a bigger buffer on winter trips."
           ],
           "condition": ""
         },
@@ -36,7 +36,7 @@
           "payload": {
             "suggestions": [
               "Road trips",
-              "Take the Fit Check quiz"
+              "Start the Fit Check"
             ]
           },
           "textToSpeech": "",

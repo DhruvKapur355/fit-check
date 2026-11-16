@@ -1,0 +1,93 @@
+[
+  {
+    "id": "8b266f48-4452-53b4-aac4-a55c3df4a36a",
+    "data": [
+      {
+        "text": "kWh",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "eb9cf063-919b-5e5b-a0a4-b010aee158bc",
+    "data": [
+      {
+        "text": "what is a kWh",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "8f3c79ad-2c5a-5876-aafe-03baa095cd40",
+    "data": [
+      {
+        "text": "what does kWh mean",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "6ccf0c3c-6214-5ba2-ab1f-2ec2a3e8fdc8",
+    "data": [
+      {
+        "text": "kilowatt hour",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "41f6e93a-0d5e-5503-ace5-7b16cdbba1df",
+    "data": [
+      {
+        "text": "kilowatt-hour",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "80eb13f7-6572-5ccc-ab29-f0c07e1e2594",
+    "data": [
+      {
+        "text": "what is a kilowatt hour",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "75d347ec-b84f-5311-a93e-faf816bd61a8",
+    "data": [
+      {
+        "text": "kWh per 100 miles",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  }
+]

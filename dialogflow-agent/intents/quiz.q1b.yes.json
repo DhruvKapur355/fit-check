@@ -1,0 +1,94 @@
+{
+  "id": "1bb21d79-debe-5ad6-a92d-a39126b7f1e4",
+  "name": "quiz.q1b.yes",
+  "auto": true,
+  "contexts": [
+    "quiz-q1b"
+  ],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "",
+      "affectedContexts": [
+        {
+          "name": "quiz-q2-fast",
+          "lifespan": 2
+        },
+        {
+          "name": "quiz-q1",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q1b",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q2-home",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q3-home-m3",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q3-home-my",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q3-fast-m3",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q3-fast-my",
+          "lifespan": 0
+        }
+      ],
+      "parameters": [],
+      "messages": [
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "Good, that gives you a weekly charging stop."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "Who usually rides with you?\nA) Mostly just me\nB) Family, friends or lots of gear"
+          ],
+          "condition": ""
+        },
+        {
+          "type": "4",
+          "title": "",
+          "payload": {
+            "suggestions": [
+              "Mostly just me",
+              "Family, friends or gear"
+            ],
+            "polish": false
+          },
+          "textToSpeech": "",
+          "lang": "en",
+          "condition": ""
+        }
+      ],
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

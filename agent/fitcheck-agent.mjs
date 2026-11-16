@@ -2,18 +2,20 @@
 //  FIT CHECK - Dialogflow ES agent definition (the rule-based brain)
 // =====================================================================
 // Every reply below is hard-coded. Dialogflow only decides WHICH intent
-// matches; the words come from this file. The quiz is a decision tree
-// built with Dialogflow input/output contexts (2 x 2 x 2 = 8 outcomes).
+// matches; the words come from this file. The Fit Check is a decision tree
+// built with Dialogflow input/output contexts: up to four questions
+// (where the car sleeps, a Supercharger nearby, who rides along, monthly
+// budget) leading to Good fit, Good fit if..., or Not yet.
 //
 //   npm run build:agent   -> writes dialogflow-agent/ and FitCheck-Dialogflow-ES.zip
 //
-// Facts checked November 2026. Sources are listed at the bottom and are
-// also used by the optional AI polish to verify answers.
+// Facts checked November 2026. Sources are listed below and are also used
+// by the optional AI polish to verify answers.
 // =====================================================================
 
 export const AGENT = {
   displayName: 'FitCheck',
-  description: 'Fit Check: a rule-based assistant that helps college students decide whether an EV (Tesla Model 3 / Model Y) fits their life and budget.',
+  description: 'Fit Check: a rule-based assistant (student prototype, not Tesla) that tells first-time car buyers honestly whether a Tesla fits their life, which one, and what it would cost each month.',
   timezone: 'America/Indiana/Indianapolis',
 };
 
@@ -89,11 +91,6 @@ export const SOURCES = {
     url: 'https://www.tesla.com/support/test-drive',
     excerpt: 'Schedule a demo drive online. Standard demo drives of Model 3 and Model Y require age 18 and a valid license; overnight and self-serve demo drives require age 21. Arrive about 10 minutes early, and the email used to book must match your Tesla app login. When using FSD (Supervised), drivers must remain attentive.',
   },
-  iu: {
-    title: 'Electric Vehicle Charging - IU Parking Operations',
-    url: 'https://parking.indiana.edu/facilities/electrc-vehicle-charging.html',
-    excerpt: 'University parking permit holders with an EV can buy a supplemental EVC permit at the permit office. Visitors may charge at garage stations and pay the hourly parking rate. Vehicles must be actively charging to park in an EVC space, and charging is limited to 4 hours a day. Stations include the Atwater, East (upper level), Fee Lane, Henderson and Forrest Avenue garages.',
-  },
   insurance: {
     title: 'EV Insurance Discounts - AutoInsurance.com',
     url: 'https://www.autoinsurance.com/articles/ev-insurance-discounts',
@@ -106,13 +103,63 @@ export const SOURCES = {
   },
 };
 
+// New sources added in the November 2026 rebuild (monthly cost cards, glossary, charging away from home)
+Object.assign(SOURCES, {
+  usedM3: {
+    title: 'Used Tesla Model 3 prices, November 2026 - CarWhere',
+    url: 'https://www.carwhere.com/used-car-prices/tesla/model-3',
+    excerpt: 'The median asking price for a used Tesla Model 3 is $26,495, and the middle half of listings sit between $21,858 and $31,280 (US dealer listings, November 2026).',
+  },
+  usedMY: {
+    title: 'Tesla Model Y market, August 2026 - CarWhere',
+    url: 'https://www.carwhere.com/market/tesla/model-y',
+    excerpt: 'As of August 2026, the median advertised asking price for a used Tesla Model Y is $32,588 across 7,321 U.S. dealer listings.',
+  },
+  loanRates: {
+    title: 'Auto Loan Rates and Financing for 2026 - Experian',
+    url: 'https://www.experian.com/blogs/ask-experian/auto-loan-rates-financing/',
+    excerpt: 'The average car loan interest rate is 6.35% for new cars and 11.19% for used cars (Experian, Q2 2026). The average monthly payment for a new vehicle lease was $148 less than the average new vehicle loan payment in Q2 2026.',
+  },
+  insuranceAvg: {
+    title: 'Tesla Car Insurance Quotes in 2026 - Compare.com',
+    url: 'https://www.compare.com/electric-cars/guides/tesla-roadside-assistance',
+    excerpt: 'Average Tesla Model 3 full-coverage premium: $357 per month. Average Tesla Model Y full-coverage premium: $332 per month.',
+  },
+  insuranceCom: {
+    title: 'Best car insurance for a Tesla - Insurance.com',
+    url: 'https://www.insurance.com/auto-insurance/tesla-insurance/best-car-insurance-for-tesla/',
+    excerpt: 'Tesla Model 3 insurance costs an average of $323 per month; Tesla Model Y insurance averages $320 per month.',
+  },
+  electricity: {
+    title: 'Customers should not expect electric bill relief in 2026 - Utility Dive (EIA)',
+    url: 'https://www.utilitydive.com/news/customers-should-not-expect-electric-bill-relief-in-2026-the-cake-is-bake/810450/',
+    excerpt: 'The Energy Information Administration puts the national average residential price per kilowatt hour in 2026 at 18 cents.',
+  },
+  gas: {
+    title: 'AAA national average gas price, November 2026 - AAA',
+    url: 'https://gasprices.aaa.com/',
+    excerpt: 'The AAA national average for a gallon of regular gasoline was about $4.02 on November 8, 2026.',
+  },
+  superchargerPrice: {
+    title: 'Tesla Supercharging prices have jumped 15% in a year - InsideEVs',
+    url: 'https://insideevs.com/news/811797/tesla-supercharging-prices-increase-2026/',
+    excerpt: 'Tesla charges non-members an average of $0.569 per kWh at Superchargers; members pay an average of $0.396 per kWh (Paren data, Q3 2026).',
+  },
+  efficiency: {
+    title: 'Top 10 most efficient electric cars - Cars.com',
+    url: 'https://www.cars.com/articles/top-10-most-efficient-electric-cars-447501',
+    excerpt: 'The 2026 Tesla Model 3 Rear-Wheel Drive and 2026 Tesla Model Y Rear-Wheel Drive with 18-inch wheels both use 24 kWh per 100 miles; range for the Model 3 version is 321 miles.',
+  },
+});
+
 // ---------------------------------------------------------------- helpers
-const MENU_CHIPS = ['Take the Fit Check quiz', 'How much does a Tesla cost?', 'Where would I charge?', 'Book a test drive'];
-const AFTER_QUIZ_CHIPS = ['Book a test drive', 'Insurance tips', 'Financing with no credit', 'Retake the quiz'];
+const START = 'Start the Fit Check';
+const MENU_CHIPS = [START, 'Learn the EV basics first', 'Talk to a person'];
+const MORE_CHIPS = [START, 'What will it cost each month?', 'Compare models', 'Talk to a person'];
 
 const QUIZ_CONTEXTS = [
-  'quiz-q1', 'quiz-q2-home', 'quiz-q2-public',
-  'quiz-q3-home-used', 'quiz-q3-home-new', 'quiz-q3-public-used', 'quiz-q3-public-new',
+  'quiz-q1', 'quiz-q1b', 'quiz-q2-home', 'quiz-q2-fast',
+  'quiz-q3-home-m3', 'quiz-q3-home-my', 'quiz-q3-fast-m3', 'quiz-q3-fast-my',
 ];
 const clearOthers = (keep = []) => QUIZ_CONTEXTS.filter((c) => !keep.includes(c)).map((name) => ({ name, lifespan: 0 }));
 
@@ -128,8 +175,8 @@ const general = [
     events: ['WELCOME'],
     phrases: ['hi', 'hello', 'hey', 'hey there', 'hi fit check', 'good morning', 'good evening', "what's up", 'yo', 'start', 'get started', 'hello, I need help buying a car', 'hi, I want an electric car'],
     messages: [
-      "Hey! I'm Fit Check. I help college students figure out if an electric car fits their life and budget, with a focus on Tesla's Model 3 and Model Y.",
-      'You can take the 3-question Fit Check quiz, or ask me about costs, charging, range, insurance, financing, used Teslas, or booking a test drive. What sounds good?',
+      "Hi! I'm Fit Check, a student prototype (not Tesla). I help first-time buyers find out, honestly, whether a Tesla fits their life, which one, and what it would cost each month.",
+      'How do you want to start?',
     ],
     suggestions: MENU_CHIPS,
     polish: false,
@@ -142,150 +189,194 @@ const general = [
     fallback: true,
     phrases: [],
     messages: [
-      "Sorry, I didn't catch that. I work best with these topics: the Fit Check quiz, costs, charging, range, insurance, financing, used Teslas, or test drives. Try one of those, or type \"menu\".",
+      "Sorry, I didn't catch that. I'm a rule-based bot, so I work best with buttons or short questions about cost, charging, range, models, buying used, insurance or test drives. You can also tap a word in the glossary.",
     ],
-    suggestions: MENU_CHIPS,
+    suggestions: [START, 'Learn the EV basics first', 'Glossary', 'Talk to a person'],
+    polish: false,
     inputContexts: [],
     outputContexts: [],
   },
-  faq('menu.help', ['menu', 'help', 'main menu', 'what can you do', 'what can I ask you', 'options', 'show me the options', 'what do you know about', 'topics', 'how does this work', 'what are you', 'list topics'], [
-    'Here is what I can help with:\n- The Fit Check quiz (3 questions, personalized pick)\n- Costs, tax credits, and charging vs. gas\n- Charging at home, in an apartment or dorm, or on campus\n- Range, road trips, and winter driving',
-    '- Model 3 vs. Model Y, buying used, and the battery warranty\n- Insurance, financing with little credit, and maintenance\n- Booking a demo drive and how ordering works\nWhat do you want to start with?',
+  faq('menu.help', ['menu', 'help', 'main menu', 'what can you do', 'what can I ask you', 'options', 'show me the options', 'topics', 'how does this work', 'what are you', 'list topics'], [
+    'Here is what I can help with:\n- The Fit Check: up to four questions, one honest answer and a monthly cost\n- EV basics and a plain-English glossary\n- Monthly cost, charging at home and away, range and winter driving',
+    '- Model 3 vs. Model Y, buying used and a used-Tesla checklist\n- Insurance, financing, maintenance, test drives and ordering\n- A real person whenever you want one\nWhat do you want to start with?',
   ], { suggestions: MENU_CHIPS }),
   faq('smalltalk.thanks_bye', ['thanks', 'thank you', 'thanks so much', 'that helps', 'bye', 'goodbye', 'see you', "that's all", "I'm done", 'cool thanks', 'appreciate it', 'perfect, thanks'], [
-    'Anytime! Good luck with your first EV. Type "menu" whenever you want to pick things back up.',
+    'Anytime! Good luck with your first car. Type "menu" whenever you want to pick things back up.',
   ]),
-  faq('human.handoff', ['talk to a person', 'talk to a human', 'real person', 'can I speak to someone', 'customer service', 'contact Tesla', 'I want to talk to an agent', 'speak to a representative', 'call someone', 'are you a bot'], [
-    "I'm an automated, rule-based assistant, so I can't connect you to a person directly. For questions about a specific car or order, reach a Tesla Advisor through tesla.com/support, or book a demo drive and ask an advisor in person.",
-  ], { suggestions: ['Book a test drive', 'menu'] }),
+  faq('human.handoff', ['talk to a person', 'talk to a human', 'real person', 'can I speak to someone', 'customer service', 'contact Tesla', 'I want to talk to an agent', 'speak to a representative', 'call someone', 'are you a bot', 'talk to an advisor'], [
+    "Fit Check is a student prototype, not Tesla, so I can't put you through to someone myself. For a real person, a Tesla Advisor can help through tesla.com/support, or you can book a demo drive and ask your questions in person.",
+  ], { suggestions: ['Book a test drive', START, 'menu'] }),
+];
+
+// ---------------------------------------------------------------- EV basics and glossary
+const GLOSSARY_CHIPS = ['kWh', 'Range (EPA)', 'Level 2 charger', 'Supercharger', 'APR', 'Lease'];
+const basics = [
+  faq('ev.basics', ['learn the EV basics first', 'EV basics', 'teach me about electric cars', 'how do electric cars work', "I'm new to EVs", 'explain EVs to me', 'beginner guide', 'what should I know about EVs', 'basics'], [
+    'Three things to know first:\n1. Charging: most owners charge at home overnight. A regular outlet adds about 2-5 miles of range per hour; a 240-volt charger adds about 10-20.\n2. Range: the 2026 Model 3 and Model Y Standard are EPA-rated at up to 321 miles, and cold weather can cut that by over a third.\n3. Cost: think monthly, with payment, charging and insurance together.',
+    'If a word sounds like jargon, tap the glossary. When you are ready, start the Fit Check.',
+  ], { suggestions: ['Glossary', START, 'Charging at home', 'Compare models'], sources: ['dot', 'range', 'aaa'] }),
+  faq('glossary.menu', ['glossary', 'what does that word mean', 'explain a word', 'jargon', 'I do not understand the terms', 'define a term', 'word list', 'what do these words mean'], [
+    'Tap a word and I will explain it in plain English.',
+  ], { suggestions: GLOSSARY_CHIPS }),
+  faq('glossary.kwh', ['kWh', 'what is a kWh', 'what does kWh mean', 'kilowatt hour', 'kilowatt-hour', 'what is a kilowatt hour', 'kWh per 100 miles'], [
+    'A kWh (kilowatt-hour) is a unit of energy, like a gallon for electricity. A 2026 Model 3 or Model Y Standard uses about 24 kWh to drive 100 miles. At the 2026 average home price of about 18 cents per kWh, 100 miles costs about $4.30.',
+  ], { suggestions: ['Glossary', 'What will it cost each month?'], sources: ['efficiency', 'electricity'] }),
+  faq('glossary.range', ['Range (EPA)', 'what is EPA range', 'what does range mean', 'EPA rating', 'what is range', 'is the EPA range real', 'WLTP'], [
+    'Range is how far a full battery goes. The EPA rating is the official U.S. test number: up to 321 miles for the 2026 Model 3 and Model Y Standard. Real range is lower at highway speeds and in the cold.',
+  ], { suggestions: ['Glossary', 'Winter range'], sources: ['range', 'aaa'] }),
+  faq('glossary.level2', ['Level 2 charger', 'what is Level 2', 'what is Level 1', 'what is a Level 2 charger', 'difference between Level 1 and Level 2', '240 volt charger', 'wall charger'], [
+    'A Level 2 charger runs on 240 volts, like a dryer outlet, and adds about 10-20 miles of range per hour. A regular 120-volt outlet (Level 1) adds about 2-5. A home Level 2 unit usually costs about $400 to $1,000 plus installation.',
+  ], { suggestions: ['Glossary', 'Charging at home'], sources: ['dot', 'feg'] }),
+  faq('glossary.supercharger', ['Supercharger', 'what is a Supercharger', 'what does Supercharger mean', 'fast charger', 'DC fast charging', 'how much does a Supercharger cost'], [
+    "A Supercharger is Tesla's fast charger. DC fast charging adds roughly 180-240 miles of range per hour. It costs more than charging at home: about 40 to 57 cents per kWh on average in 2026, depending on the rate plan, versus about 18 cents at home.",
+  ], { suggestions: ['Glossary', 'Road trips'], sources: ['dot', 'superchargerPrice', 'electricity'] }),
+  faq('glossary.apr', ['APR', 'what is APR', 'what does APR mean', 'interest rate', 'what interest rate will I get', 'annual percentage rate'], [
+    'APR (annual percentage rate) is the yearly cost of a loan, including fees. In 2026 the average was about 6.35% for new-car loans and 11.19% for used, and a lower credit score means a higher APR.',
+  ], { suggestions: ['Glossary', 'Financing with no credit'], sources: ['loanRates'] }),
+  faq('glossary.lease', ['Lease', 'what is a lease', 'what does leasing mean', 'how does leasing work', 'lease vs buy', 'leasing'], [
+    "A lease is a long rental: you pay each month to use a new car for a set time and mileage, then give it back. In 2026 the average new-car lease payment was $148 a month below the average new-car loan payment, but you don't own the car and extra miles cost money.",
+  ], { suggestions: ['Glossary', 'Financing with no credit'], sources: ['loanRates'] }),
 ];
 
 // ---------------------------------------------------------------- customer-journey FAQ
 const journey = [
-  // ---- Awareness
-  faq('ev.why', ['should I get an EV', 'why buy an electric car', 'is an electric car worth it', 'pros and cons of EVs', 'are EVs good for college students', 'why should I go electric', 'is a Tesla worth it for a student', 'benefits of an electric car', 'downsides of electric cars', 'EV vs gas car', 'should I buy electric or gas'], [
-    "Here's the honest version for students.\nPros: charging at home costs far less per mile than gas, there are no oil changes, and EVs are quick and quiet.\nCons: the upfront price is higher than a cheap used gas car, insurance often costs more, and cold weather cuts range.",
-    'The biggest deciding factor is whether you can plug in where you live. Want to take the Fit Check quiz to see if an EV works for you?',
-  ], { suggestions: ['Take the Fit Check quiz', 'How much does a Tesla cost?'], sources: ['afdcHome', 'insuranceTesla', 'aaa'] }),
+  faq('ev.why', ['should I get an EV', 'why buy an electric car', 'is an electric car worth it', 'pros and cons of EVs', 'does an electric car make sense for me', 'why should I go electric', 'is a Tesla worth it', 'benefits of an electric car', 'downsides of electric cars', 'EV vs gas car', 'should I buy electric or gas'], [
+    "Here's the honest version.\nPros: charging at home costs far less per mile than gas, there are no oil changes, and EVs are quick and quiet.\nCons: the upfront price is higher than a cheap used gas car, insurance often costs more, and cold weather cuts range.",
+    'The biggest deciding factor is whether you can plug in where you live. The Fit Check tells you in up to four questions.',
+  ], { suggestions: [START, 'What will it cost each month?'], sources: ['afdcHome', 'insuranceTesla', 'aaa'] }),
+
+  faq('cost.monthly', ['what will it cost each month', 'monthly cost', 'how much per month', 'total cost per month', 'what is the monthly payment', 'how much will a Tesla cost me a month', 'all in cost', 'cost per month with insurance', 'monthly budget'], [
+    'Fit Check turns a Tesla into one monthly figure: payment, charging and insurance. Examples for 1,000 miles a month with home charging: a new Model 3 Standard is about $1,045-1,085 a month, and a used Model 3 about $885-925. A 30-mpg gas car uses about $135 a month in gas alone.',
+    'These assume 10% down and a 60-month loan at 2026 average rates, before sales tax. Take the Fit Check to get the card for your own situation.',
+  ], { suggestions: [START, 'Insurance tips', 'Glossary'], sources: ['pricesWithFees', 'usedM3', 'loanRates', 'insuranceAvg', 'electricity', 'gas', 'efficiency'] }),
 
   faq('cost.overview', ['how much does a Tesla cost', 'how much is a Tesla', 'price of a Model 3', 'how expensive is an EV', 'what is the cheapest Tesla', 'can I afford a Tesla', 'Tesla price', 'cost of an electric car', 'how much is a Model Y', 'cheapest electric car', 'is a Tesla affordable', 'what does an EV cost'], [
     "For the 2026 model year, Tesla's cheapest new cars are the Standard trims. The Model 3 Standard launched at $36,990 and the Model Y Standard at $39,990, before fees. With fees, the Model 3 Standard came to about $38,630. Prices change often, so check tesla.com for today's number.",
-    'The federal EV tax credit has ended, so on a tighter budget a used Model 3 is usually the best value. Want tips on buying used or on financing?',
-  ], { suggestions: ['Buying a used Tesla', 'Financing with no credit', 'Is there a tax credit?'], sources: ['prices', 'pricesWithFees', 'taxCredit'] }),
+    'Used is cheaper: the median used Model 3 listing was $26,495 in November 2026. Want to see it as a monthly cost?',
+  ], { suggestions: ['What will it cost each month?', 'Buying a used Tesla', 'Is there a tax credit?'], sources: ['prices', 'pricesWithFees', 'usedM3'] }),
 
   faq('cost.tax_credit', ['is there a tax credit', 'EV tax credit', 'can I get $7,500 back', 'federal tax credit for electric cars', 'are there any rebates', 'EV incentives', 'used EV tax credit', 'government incentive for EVs', 'do I get money back for buying an EV', 'tax credit for home charger'], [
     "Unfortunately, no. The federal EV tax credit (up to $7,500 new, $4,000 used) ended for cars bought after September 30, 2025, and the federal credit for home chargers ran only through June 30, 2026.",
-    "Some states, cities, and electric utilities still offer their own rebates, so check with your electric utility and the Department of Energy's incentive search at afdc.energy.gov/laws before you buy.",
-  ], { suggestions: ['How much does a Tesla cost?', 'Charging vs. gas cost'], sources: ['taxCredit', 'chargerCredit'] }),
+    "Some states, cities and electric utilities still offer their own rebates, so check with your utility and the Department of Energy's incentive search at afdc.energy.gov/laws before you buy.",
+  ], { suggestions: ['What will it cost each month?', 'Charging vs. gas cost'], sources: ['taxCredit', 'chargerCredit'] }),
 
   faq('cost.charging_vs_gas', ['is charging cheaper than gas', 'how much does it cost to charge', 'charging vs gas cost', 'how much will I save on gas', 'cost per mile of an EV', 'electricity cost to charge a Tesla', 'is it cheaper to run an EV', 'how much does charging add to my electric bill', 'fuel savings', 'how much does a full charge cost'], [
-    "Charging at home is usually the cheapest way to fuel any car. The Department of Energy's example: at 10.7 cents per kWh and 27 kWh per 100 miles, an EV costs about 3 cents per mile. Your electric rate may be higher, so plug in your own rate.",
-    "AAA's 2026 testing found home-charged EVs cost about $56 per 1,000 miles in mild weather and about $88 at 20°F. Public fast charging costs more than charging at home, so where you charge matters most.",
-  ], { suggestions: ['Where would I charge?', 'Winter range'], sources: ['afdcHome', 'aaa', 'feg'] }),
+    'At home, yes. At the 2026 average of about 18 cents per kWh, 1,000 miles in a Model 3 costs about $45. The same miles in a 30-mpg gas car cost about $135 at early-November 2026 gas prices.',
+    'Superchargers cost about 40 to 57 cents per kWh, so charging only there costs about as much as gas. Where you charge decides the savings.',
+  ], { suggestions: ['Charging at home', 'Charging away from home', START], sources: ['electricity', 'gas', 'superchargerPrice', 'efficiency'] }),
 
-  // ---- Consideration: charging
-  faq('charging.basics', ['where would I charge', 'how does charging work', 'how do I charge an EV', 'what are Level 1 and Level 2', 'how long does it take to charge', 'charging speeds', 'can I plug into a normal outlet', 'do I need a special charger', 'how fast does a Tesla charge', 'what is a Level 2 charger', 'charging options'], [
-    'There are three ways to charge (U.S. DOT figures):\n- Level 1, a regular 120V outlet: about 2-5 miles of range per hour. Slow, but overnight it covers a lot of campus driving.\n- Level 2, a 240V charger (like a dryer outlet): about 10-20 miles per hour. Found at homes, workplaces, and public lots.',
-    "- DC fast charging, like Tesla Superchargers: about 180-240 miles per hour, for road trips.\nA home Level 2 unit usually costs about $400 to $1,000 plus installation. Where do you live: a house, an apartment, or a dorm?",
-  ], { suggestions: ['I live in an apartment or dorm', 'Charging on campus', 'Road trips'], sources: ['dot', 'feg'] }),
+  faq('charging.basics', ['charging at home', 'where would I charge', 'how does charging work', 'how do I charge an EV', 'what are Level 1 and Level 2', 'how long does it take to charge', 'charging speeds', 'can I plug into a normal outlet', 'do I need a special charger', 'how fast does a Tesla charge', 'charging options'], [
+    'There are three ways to charge (U.S. DOT figures):\n- Level 1, a regular 120V outlet: about 2-5 miles of range per hour. Slow, but overnight it covers a normal commute.\n- Level 2, a 240V charger (like a dryer outlet): about 10-20 miles per hour.\n- DC fast charging, like Tesla Superchargers: about 180-240 miles per hour, for trips.',
+    'A home Level 2 unit usually costs about $400 to $1,000 plus installation. Do you have a place to plug in where you park at night?',
+  ], { suggestions: ['No plug where I live', 'Charging away from home', START], sources: ['dot', 'feg'] }),
 
-  faq('charging.no_home', ['I live in an apartment', 'I live in a dorm', 'I live in an apartment or dorm', "I don't have a garage", 'can I own an EV without home charging', 'no place to charge at home', 'apartment charging', 'how do I charge if I rent', 'street parking only', 'my landlord does not have chargers', 'can I charge in a dorm'], [
-    "You can still own an EV without a garage, it just takes planning:\n1. Ask your landlord or complex if there's an outlet or charger you can use. Even a regular 120V outlet helps.\n2. Check your campus parking office for EV charging spaces.",
-    '3. Use public Level 2 chargers while you are in class, at the gym, or shopping.\n4. Use Superchargers for quick top-ups, but they cost more than charging at home.\nWant info on charging on campus?',
-  ], { suggestions: ['Charging on campus', 'Charging vs. gas cost', 'Take the Fit Check quiz'], sources: ['dot', 'feg'] }),
+  faq('charging.no_home', ['no plug where I live', 'I live in an apartment', "I don't have a garage", 'can I own an EV without home charging', 'no place to charge at home', 'apartment charging', 'how do I charge if I rent', 'street parking only', 'my landlord does not have chargers', 'I rent with no parking'], [
+    "You can own an EV without a garage, but it takes planning:\n1. Ask your landlord if there's an outlet or charger you can use. Even a regular 120V outlet helps.\n2. Look for chargers at work or school.\n3. Use public Level 2 chargers while you shop or work out.\n4. Use Superchargers for quick top-ups, but they cost about as much as gas.",
+    'The Fit Check asks about this first, because it decides most of the answer.',
+  ], { suggestions: [START, 'Charging away from home'], sources: ['dot', 'superchargerPrice'] }),
 
-  faq('charging.campus', ['charging on campus', 'can I charge at school', 'does IU have chargers', 'campus EV charging', 'where can I charge at Indiana University', 'are there chargers in the parking garage', 'EV parking permit', 'charging at college', 'IU charging stations', 'can students charge on campus'], [
-    'Most campuses have some EV charging, usually in parking garages and tied to a parking permit. At IU Bloomington, for example, chargers are in the Atwater, East (upper level), Fee Lane, Henderson, and Forrest Avenue garages.',
-    "IU's rules: university permit holders can buy a supplemental EV charging permit at the parking office, visitors pay the hourly garage rate, cars must be actively charging, and charging is limited to 4 hours a day. At other schools, check your parking services website for the same details.",
-  ], { suggestions: ['Road trips', 'Take the Fit Check quiz'], sources: ['iu'] }),
+  faq('charging.away_from_home', ['charging away from home', 'can I charge at work', 'public chargers', 'where can I charge besides home', 'charging stations near me', 'workplace charging', 'public charging cost', 'charging on campus', 'does my office have chargers', 'where are the chargers'], [
+    'Away from home you have three options:\n- Work or campus chargers: often Level 2, sometimes free or cheap. Ask your employer or parking office.\n- Public Level 2 chargers at stores and garages: good while you shop or work.\n- Superchargers: fastest, but about 40 to 57 cents per kWh on average in 2026, two to three times the home average of about 18 cents.',
+    'To see what is near you, use the station locator at afdc.energy.gov/stations or the map in the Tesla app.',
+  ], { suggestions: ['Road trips', START], sources: ['superchargerPrice', 'electricity', 'dot'] }),
 
-  faq('charging.road_trip', ['road trips', 'road trip', 'can I drive home on breaks', 'long distance driving', 'what is a Supercharger', 'fast charging', 'Supercharger', 'how do road trips work in a Tesla', 'driving to another state', 'charging on the highway', 'can I drive 300 miles'], [
+  faq('charging.road_trip', ['road trips', 'road trip', 'can I drive home on weekends', 'long distance driving', 'how do road trips work in a Tesla', 'driving to another state', 'charging on the highway', 'can I drive 300 miles', 'weekend trips', 'driving to the mountains'], [
     "Road trips are where Tesla's Supercharger network helps. DC fast charging adds roughly 180-240 miles of range per hour, and the U.S. DOT puts a fast charge to 80% at about 20 minutes to an hour. Tesla's navigation can plan charging stops along your route.",
-    'Tips: leave with a full charge from home, plan an extra stop in winter, and expect to pay more per mile than charging at home.',
-  ], { suggestions: ['How far can I drive?', 'Winter range'], sources: ['dot', 'feg'] }),
+    'Tips: leave with a full charge from home, plan an extra stop in winter, and expect to pay more per mile than at home.',
+  ], { suggestions: ['How far can I drive?', 'Winter range'], sources: ['dot', 'superchargerPrice'] }),
 
-  // ---- Consideration: range
-  faq('range.basics', ['how far can I drive', 'how far can I drive on one charge', 'what is the range', 'range of a Model 3', 'how many miles per charge', 'range of a Model Y', 'will I run out of battery', 'range anxiety', 'how long does the battery last per charge', 'miles on a full charge'], [
+  faq('range.basics', ['range and battery', 'how far can I drive', 'how far can I drive on one charge', 'what is the range', 'range of a Model 3', 'how many miles per charge', 'range of a Model Y', 'will I run out of battery', 'range anxiety', 'miles on a full charge'], [
     'For the 2026 model year, the Model 3 Standard and Model Y Standard are EPA-rated at up to 321 miles. The Premium versions go further: up to 363 miles for the Model 3 and 357 for the Model Y.',
-    'Most students drive far less than that in a day, so range mostly matters for road trips and cold weather. Want to know how winter affects range?',
-  ], { suggestions: ['Winter range', 'Road trips', 'Model 3 vs Model Y'], sources: ['range'] }),
+    'Most people drive far less than that in a day, so range mostly matters for road trips and cold weather.',
+  ], { suggestions: ['Winter range', 'Battery warranty', 'Compare models'], sources: ['range'] }),
 
-  faq('range.winter', ['winter range', 'does cold weather affect range', 'how do EVs do in winter', 'Indiana winters', 'snow and electric cars', 'range in the cold', 'does the battery drain in winter', 'cold weather', 'EVs in snow', 'winter driving tips'], [
+  faq('range.winter', ['winter range', 'does cold weather affect range', 'how do EVs do in winter', 'snow and electric cars', 'range in the cold', 'does the battery drain in winter', 'cold weather', 'EVs in snow', 'winter driving tips'], [
     "Cold weather is the biggest range hit. In AAA's 2026 testing at 20°F with the heat set to 72°F, the EVs tested lost about 39% of their range on average. A car rated for 321 miles might go roughly 200 in a deep freeze.",
-    'Tips: warm the car up while it is still plugged in, use seat heaters instead of blasting cabin heat, and keep a bigger buffer on winter road trips.',
-  ], { suggestions: ['Road trips', 'Take the Fit Check quiz'], sources: ['aaa', 'range'] }),
+    'Tips: warm the car up while it is still plugged in, use seat heaters instead of blasting cabin heat, and keep a bigger buffer on winter trips.',
+  ], { suggestions: ['Road trips', START], sources: ['aaa', 'range'] }),
 
-  // ---- Consideration: models, used, warranty
-  faq('models.compare', ['Model 3 vs Model Y', 'which Tesla should I get', 'difference between Model 3 and Model Y', 'Model 3 or Model Y', 'which model is best for a student', 'compare Tesla models', 'what is the Standard trim', 'Standard vs Premium', 'tell me about the Model 3', 'tell me about the Model Y', 'which Tesla is cheapest'], [
-    'Quick comparison (2026 model year, launch prices before fees):\n- Model 3 Standard: sedan, $36,990, up to 321 miles. The cheapest new Tesla.\n- Model Y Standard: small SUV, $39,990, up to 321 miles. More cargo room for moving in and out of dorms.',
-    '- Premium trims cost $5,000 to $5,500 more and add range and features.\nFor most students, the Model 3 Standard is the best new value, and a used Model 3 is cheaper still.',
-  ], { suggestions: ['Buying a used Tesla', 'Take the Fit Check quiz', 'Book a test drive'], sources: ['prices', 'range'] }),
+  faq('models.compare', ['compare models', 'Model 3 vs Model Y', 'which Tesla should I get', 'difference between Model 3 and Model Y', 'Model 3 or Model Y', 'which model is best for me', 'compare Tesla models', 'what is the Standard trim', 'Standard vs Premium', 'tell me about the Model 3', 'tell me about the Model Y'], [
+    'Model 3 vs. Model Y (2026 model year, launch prices before fees):\n- Model 3 Standard: sedan, $36,990, up to 321 miles. The cheapest new Tesla.\n- Model Y Standard: small SUV, $39,990, up to 321 miles. More room for friends, family or gear.\n- Premium trims cost $5,000 to $5,500 more and add range and features.',
+    'The Fit Check picks between them by asking who usually rides with you.',
+  ], { suggestions: [START, 'Buying a used Tesla', 'What will it cost each month?'], sources: ['prices', 'range'] }),
 
-  faq('buy.used', ['buying a used Tesla', 'should I buy used', 'used Tesla', 'used Model 3', 'is a used EV a good idea', 'where can I buy a used Tesla', 'certified pre-owned Tesla', 'used electric car', 'what to check on a used EV', 'used Tesla warranty'], [
-    'Buying used is the best value for most students, and Tesla sells used cars on tesla.com. Buy from Tesla and you get whatever is left of the original 4-year/50,000-mile basic warranty, then a 1-year/10,000-mile used vehicle warranty. The 8-year battery and drive unit warranty also stays with the car.',
-    'Before you buy, check how much battery warranty is left, look at the vehicle history, and test drive it. Want details on the battery warranty?',
-  ], { suggestions: ['Battery warranty', 'Financing with no credit', 'Book a test drive'], sources: ['usedWarranty', 'warranty'] }),
+  faq('buy.used', ['buying a used Tesla', 'should I buy used', 'used Tesla', 'used Model 3', 'is a used EV a good idea', 'where can I buy a used Tesla', 'certified pre-owned Tesla', 'used electric car', 'used Tesla warranty', 'used Model Y'], [
+    'Used is the best value for many first-time buyers. In 2026 the median used listing was $26,495 for a Model 3 (November) and $32,588 for a Model Y (August). Tesla also sells used cars on tesla.com.',
+    'Buy from Tesla and you get what is left of the original 4-year/50,000-mile basic warranty, then a 1-year/10,000-mile used vehicle warranty. The 8-year battery and drive unit warranty stays with the car.',
+  ], { suggestions: ['Used-Tesla checklist', 'Battery warranty', 'What will it cost each month?'], sources: ['usedM3', 'usedMY', 'usedWarranty', 'warranty'] }),
+
+  faq('used.checklist', ['used-Tesla checklist', 'used Tesla checklist', 'what should I check on a used Tesla', 'what to inspect on a used EV', 'how do I check a used Tesla', 'hidden defects', 'tampered odometer', 'checklist for buying used', 'what to look for in a used Tesla'], [
+    'Used-Tesla checklist:\n1. Battery warranty left: 8 years, up to 100,000 or 120,000 miles depending on trim.\n2. Battery health: compare the range shown at full charge with the original rating.\n3. History report: check accidents, title problems and odometer records.\n4. Tires and suspension: look for uneven wear or curb damage.\n5. Test drive it, and try a fast charge if you can.',
+    'Fit Check gives a checklist only. It cannot judge one specific car, so for a big purchase consider an independent inspection.',
+  ], { suggestions: ['Battery warranty', 'Buying a used Tesla', 'Talk to a person'], sources: ['warranty', 'usedWarranty'] }),
 
   faq('battery.warranty', ['battery warranty', 'how long does the battery last', 'battery degradation', 'what if the battery dies', 'Tesla warranty', 'is the battery covered', 'battery replacement', 'how many years is the battery warranty', 'does the battery wear out', 'drive unit warranty'], [
     "Tesla's battery and drive unit warranty lasts 8 years. The mileage limit is 100,000 miles for the Model 3 RWD (including the Standard) and the Model Y RWD and AWD, and 120,000 miles for Premium and Performance trims.",
     'Tesla guarantees at least 70% of battery capacity over that period, and the coverage stays with the car if you buy used.',
-  ], { suggestions: ['Buying a used Tesla', 'Maintenance'], sources: ['warranty'] }),
+  ], { suggestions: ['Used-Tesla checklist', 'Maintenance'], sources: ['warranty'] }),
 
-  // ---- Consideration: money
-  faq('insurance.tips', ['insurance tips', 'how much is insurance for a Tesla', 'is EV insurance expensive', 'insurance for college students', 'how do I lower my insurance', 'car insurance', 'student insurance discount', 'is a Tesla expensive to insure', 'insurance for young drivers', 'good student discount'], [
-    'EVs, and Teslas especially, often cost more to insure than comparable gas cars, and young drivers already pay more. Ways to keep it down:\n- Get quotes for the exact model and trim before you buy.\n- Ask about a good-student discount (usually for a B average or better).',
-    "- See if you can stay on a parent's policy.\n- Ask about safe-driving (telematics) programs and bundling.\n- Compare a higher deductible against the savings.",
-  ], { suggestions: ['Financing with no credit', 'How much does a Tesla cost?'], sources: ['insurance', 'insuranceTesla'] }),
+  faq('insurance.tips', ['insurance tips', 'how much is insurance for a Tesla', 'is EV insurance expensive', 'insurance for young drivers', 'how do I lower my insurance', 'car insurance', 'student insurance discount', 'is a Tesla expensive to insure', 'good student discount', 'insurance cost'], [
+    'Full coverage on a Tesla averaged about $320-360 a month in 2026, and drivers under 25 often pay more. Ways to keep it down:\n- Get quotes for the exact model and trim before you buy.\n- Ask about a good-student discount if you are in school (usually a B average or better).\n- See if you can stay on a family policy.',
+    '- Ask about safe-driving (telematics) programs and bundling.\n- Compare a higher deductible against the savings.',
+  ], { suggestions: ['What will it cost each month?', 'Financing with no credit'], sources: ['insuranceAvg', 'insuranceCom', 'insurance', 'insuranceTesla'] }),
 
-  faq('financing.no_credit', ['financing with no credit', 'can I get a car loan as a student', 'I have no credit', 'how do I finance a Tesla', 'should I lease or buy', 'car loan', 'leasing a Tesla', 'monthly payment', 'do I need a cosigner', 'how to pay for a car in college', 'low credit score car loan'], [
-    'Thin credit is normal in college. Your options:\n- Get pre-approved at a credit union first so you have a rate to compare.\n- Apply with a co-signer, like a parent, to qualify for a better rate.\n- Tesla lets you apply for a loan or lease when you order, so compare its offer with your pre-approval.',
-    "- Leasing usually means a lower monthly payment, but you don't own the car and there are mileage limits.\nTip: budget for insurance and charging, not just the monthly payment.",
-  ], { suggestions: ['Insurance tips', 'How does ordering work?'] }),
+  faq('financing.no_credit', ['financing with no credit', 'can I get a car loan', 'I have no credit', 'how do I finance a Tesla', 'should I lease or buy', 'car loan', 'leasing a Tesla', 'monthly payment', 'do I need a cosigner', 'low credit score car loan', 'first car loan'], [
+    'Thin credit is common for first-time buyers. Your options:\n- Get pre-approved at a credit union first so you have a rate to compare.\n- Apply with a co-signer to qualify for a better rate.\n- Tesla lets you apply for a loan or lease when you order, so compare its offer with your pre-approval.',
+    "- Leasing usually means a lower monthly payment, but you don't own the car and there are mileage limits.\nTip: budget for insurance and charging, not just the payment.",
+  ], { suggestions: ['APR', 'Lease', 'What will it cost each month?'], sources: ['loanRates'] }),
 
-  faq('maintenance.basics', ['maintenance', 'what maintenance does a Tesla need', 'do EVs need oil changes', 'how often do I service a Tesla', 'maintenance cost', 'tire rotation', 'where do I get it serviced', 'Tesla service', 'is an EV cheaper to maintain', 'repairs'], [
-    'EVs need a lot less maintenance: no oil changes, spark plugs, or transmission fluid. For the Model 3 and Model Y, the recommended schedule includes tire rotations every 6,250 miles, a new cabin air filter every 2 years, and a brake fluid check every 4 years.',
+  faq('maintenance.basics', ['maintenance', 'what maintenance does a Tesla need', 'do EVs need oil changes', 'how often do I service a Tesla', 'maintenance cost', 'tire rotation', 'where do I get it serviced', 'Tesla service', 'is an EV cheaper to maintain', 'repairs', 'reliability'], [
+    'EVs need a lot less maintenance: no oil changes, spark plugs or transmission fluid. For the Model 3 and Model Y, the recommended schedule includes tire rotations every 6,250 miles, a new cabin air filter every 2 years, and a brake fluid check every 4 years.',
     "You schedule service in the Tesla app, and Tesla's mobile service can do many jobs wherever your car is parked.",
   ], { suggestions: ['Battery warranty', 'Book a test drive'], sources: ['maintenance'] }),
 
-  // ---- Purchase
   faq('testdrive.book', ['book a test drive', 'test drive', 'demo drive', 'can I test drive a Tesla', 'schedule a test drive', 'how old do I have to be to test drive', 'where can I drive a Tesla', 'I want to try one', 'self-serve demo drive', 'test drive age requirement'], [
-    "Book a demo drive at tesla.com/drive. Good to know for college students:\n- A regular demo drive of a Model 3 or Model Y requires you to be 18 or older with a valid driver's license.\n- Overnight and self-serve demo drives require you to be 21 or older.",
-    '- Arrive about 10 minutes early, and book with the same email as your Tesla app login.\nTip: ask the advisor how charging would work at your apartment or campus.',
+    "Book a demo drive at tesla.com/drive. Good to know for younger buyers:\n- A regular demo drive of a Model 3 or Model Y requires you to be 18 or older with a valid driver's license.\n- Overnight and self-serve demo drives require you to be 21 or older.",
+    '- Arrive about 10 minutes early, and book with the same email as your Tesla app login.\nTip: ask the advisor how charging would work at your home or work.',
   ], { suggestions: ['How does ordering work?', 'Insurance tips'], sources: ['demoDrive'] }),
 
-  faq('buy.process', ['how does ordering work', 'how do I buy a Tesla', 'how to order a Tesla', 'buying process', 'what happens after I order', 'delivery', 'are there extra fees', 'how do I purchase', 'do I go to a dealership', 'next steps to buy'], [
-    'Buying a Tesla happens online:\n1. Pick a model and trim on tesla.com and place your order.\n2. Choose cash, a loan, or a lease. You can also bring your own lender.\n3. Set up insurance before delivery.\n4. Take delivery and finish setup in the Tesla app.',
+  faq('buy.process', ['buying and ownership', 'how does ordering work', 'how do I buy a Tesla', 'how to order a Tesla', 'buying process', 'what happens after I order', 'delivery', 'are there extra fees', 'how do I purchase', 'do I go to a dealership', 'next steps to buy'], [
+    'Buying a Tesla happens online:\n1. Pick a model and trim on tesla.com and place your order.\n2. Choose cash, a loan or a lease. You can also bring your own lender.\n3. Set up insurance before delivery.\n4. Take delivery and finish setup in the Tesla app.',
     'The advertised price does not include fees. At launch, the Model 3 Standard went from $36,990 to about $38,630 with fees.',
   ], { suggestions: ['Financing with no credit', 'Insurance tips', 'Book a test drive'], sources: ['prices', 'pricesWithFees'] }),
 
-  faq('fsd.autopilot', ['does a Tesla drive itself', 'self driving', 'Full Self-Driving', 'what is FSD', 'Autopilot', 'is Autopilot included', 'can the car drive for me', 'is FSD worth it', 'autonomous driving', 'does the Standard have Autosteer'], [
-    "Teslas offer driver-assistance features, but none of them drive themselves. Full Self-Driving (Supervised) is an optional extra and still requires you to pay attention and be ready to take over at all times.",
-    'Note that the 2026 Standard trims dropped Autosteer, so check exactly what a trim includes before you buy. On a student budget, this is an easy thing to skip.',
-  ], { suggestions: ['Model 3 vs Model Y', 'How much does a Tesla cost?'], sources: ['demoDrive', 'standardCuts'] }),
+  faq('fsd.autopilot', ['does a Tesla drive itself', 'self driving', 'Full Self-Driving', 'what is FSD', 'Autopilot', 'is Autopilot included', 'is FSD included', 'can the car drive for me', 'is FSD worth it', 'does the Standard have Autosteer'], [
+    'Teslas offer driver-assistance features, but none of them drive themselves. Full Self-Driving (Supervised) is an optional extra and still requires you to pay attention and be ready to take over at all times.',
+    'The 2026 Standard trims dropped Autosteer, so check exactly what a trim includes before you buy. On a first-car budget, this is an easy extra to skip.',
+  ], { suggestions: ['Compare models', 'What will it cost each month?'], sources: ['demoDrive', 'standardCuts'] }),
 ];
 
-// ---------------------------------------------------------------- the Fit Check quiz (decision tree)
-const Q1 = 'Question 1 of 3: Where would you charge most nights?\nA) At home or my apartment, where I can plug in\nB) Only campus or public chargers';
-const Q2 = "Question 2 of 3: What's your budget?\nA) Under $35,000, used is fine\nB) $35,000 or more for a new car";
-const Q3 = 'Question 3 of 3: How do you usually drive?\nA) Mostly around campus and town\nB) Regular long trips, like driving home on breaks';
-const Q1_CHIPS = ['I can charge at home', 'Only campus or public chargers'];
-const Q2_CHIPS = ['Under $35,000, used is fine', '$35,000 or more, new'];
-const Q3_CHIPS = ['Mostly around campus', 'Long trips home'];
+// ---------------------------------------------------------------- the Fit Check (decision tree)
+const Q1 = 'Where does the car sleep at night?\nA) Somewhere I can plug in (a garage, driveway or spot with an outlet)\nB) No plug where I live';
+const Q1B = 'Is there a Tesla Supercharger within about 10 minutes of your home or work?\nA) Yes\nB) No\nNot sure? Check the map in the Tesla app or at tesla.com/findus.';
+const Q2 = 'Who usually rides with you?\nA) Mostly just me\nB) Family, friends or lots of gear';
+const Q3 = {
+  m3: 'Which monthly car payment fits your budget?\nA) About $520 a month: a used Model 3\nB) About $680 a month: a new Model 3 Standard\n(10% down, 60-month loan at 2026 average rates)',
+  my: 'Which monthly car payment fits your budget?\nA) About $640 a month: a used Model Y\nB) About $730 a month: a new Model Y Standard\n(10% down, 60-month loan at 2026 average rates)',
+};
+const CH = {
+  q1: ['I can plug in at home', 'No plug where I live'],
+  q1b: ['Yes, a Supercharger is close', 'No Supercharger nearby'],
+  q2: ['Mostly just me', 'Family, friends or gear'],
+  q3: ['Used, lower payment', 'New, higher payment'],
+};
 
 const P = {
-  q1home: ['A', 'option A', 'I can charge at home', 'at home', 'home', 'I have a garage', 'I have a driveway', 'my apartment has a charger', "there's an outlet I can use", 'I can plug in where I live', 'my parking spot has an outlet', 'I live in a house', 'yes I can plug in at home'],
-  q1public: ['B', 'option B', 'only campus or public chargers', 'public chargers', 'campus chargers', "I can't charge at home", 'no garage', 'no outlet', 'I live in a dorm', 'my apartment does not have charging', 'street parking', "no I can't plug in", 'only public'],
-  used: ['A', 'option A', 'under $35,000, used is fine', 'under 35k', 'used is fine', 'used', 'a used car', 'cheap', 'tight budget', 'less than 30k', 'around 25 thousand', 'as cheap as possible', "I'm on a budget"],
-  new: ['B', 'option B', '$35,000 or more, new', '35k or more', 'new', 'a new car', 'brand new', '40k', 'I can afford a new one', 'more than 35 thousand', 'I want a new car', "budget isn't a problem"],
-  local: ['A', 'option A', 'mostly around campus', 'around town', 'short trips', 'local', "I don't drive far", 'just around campus', 'driving to class', 'a few miles a day', 'mostly local driving', 'not much'],
-  trips: ['B', 'option B', 'long trips home', 'long trips', 'road trips', 'I drive home on breaks', 'regular long trips', 'I drive a lot', 'highway driving', 'weekend trips', 'I go home every few weeks', 'more than 2 hours'],
+  home: ['A', 'option A', 'I can plug in at home', 'somewhere I can plug in', 'garage', 'driveway', 'I have a garage', 'I have a driveway', "there's an outlet where I park", 'my spot has a charger', 'yes I can plug in', 'I live in a house', 'home charging'],
+  none: ['B', 'option B', 'no plug where I live', 'no plug', 'no parking', 'I rent with no parking', 'street parking', 'I park on the street', 'no garage', 'apartment with no charger', "I can't charge at home", 'no home charging'],
+  fastYes: ['A', 'option A', 'yes', 'yes, a Supercharger is close', "there's a Supercharger nearby", "yes there's one near work", 'close by', 'yeah', 'yep', 'there is one near me'],
+  fastNo: ['B', 'option B', 'no', 'no Supercharger nearby', 'none nearby', 'nothing close', 'not near me', 'nope', 'there are none'],
+  m3: ['A', 'option A', 'mostly just me', 'just me', 'me alone', 'me and maybe one friend', 'I commute alone', 'solo', 'only me'],
+  my: ['B', 'option B', 'family, friends or gear', 'family', 'my friends', 'lots of gear', 'kids', 'I carry a lot of stuff', 'roommates', 'road trips with friends', 'my dog'],
+  used: ['A', 'option A', 'used', 'used, lower payment', 'used is fine', 'the lower payment', 'cheaper', 'tight budget', 'the first one', 'about $520 a month', 'about $640 a month'],
+  new: ['B', 'option B', 'new', 'new, higher payment', 'brand new', 'I want new', 'the higher payment', 'I can afford new', 'the second one', 'about $680 a month', 'about $730 a month'],
 };
 
 const quizStart = {
   name: 'quiz.start',
-  phrases: ['take the Fit Check quiz', 'start the quiz', 'quiz', 'fit check', 'is an EV right for me', 'is a Tesla right for me', 'which Tesla fits me', 'help me decide', 'retake the quiz', 'restart the quiz', 'start over', 'give me a recommendation', 'what should I buy'],
-  messages: ["Let's do it: 3 quick questions, and I'll give you a Fit Check result.", Q1],
-  suggestions: Q1_CHIPS,
+  phrases: [START, 'start the Fit Check', 'take the Fit Check quiz', 'start the quiz', 'quiz', 'fit check', 'is an EV right for me', 'is a Tesla right for me', 'which Tesla fits me', 'help me decide', 'retake the Fit Check', 'retake the quiz', 'restart the quiz', 'start over', 'give me a recommendation', 'will a Tesla fit my life'],
+  messages: ["Let's do it: up to four quick questions, then one honest answer with a monthly cost.", Q1],
+  suggestions: CH.q1,
   polish: false,
   inputContexts: [],
   outputContexts: [{ name: 'quiz-q1', lifespan: 2 }, ...clearOthers(['quiz-q1'])],
@@ -293,11 +384,7 @@ const quizStart = {
 
 function step(name, input, phrases, messages, next, chips) {
   return {
-    name,
-    phrases,
-    messages,
-    suggestions: chips,
-    polish: false,
+    name, phrases, messages, suggestions: chips, polish: false,
     inputContexts: [input],
     outputContexts: [{ name: next, lifespan: 2 }, ...clearOthers([next])],
   };
@@ -305,89 +392,89 @@ function step(name, input, phrases, messages, next, chips) {
 
 function reask(name, input, question, chips) {
   return {
-    name,
-    fallback: true,
-    phrases: [],
-    messages: ["I didn't catch that answer. Pick A or B, or type \"menu\" to leave the quiz.", question],
+    name, fallback: true, phrases: [], polish: false,
+    messages: ["I didn't catch that answer. Pick A or B, or type \"menu\" to leave the Fit Check.", question],
     suggestions: chips,
-    polish: false,
     inputContexts: [input],
     outputContexts: [{ name: input, lifespan: 2 }],
   };
 }
 
-// Leaf results: the rules. Charging access matters most, then driving pattern, then budget.
-const RESULTS = {
-  'home-used-local': [
-    'Your Fit Check result: GREAT FIT.\nMy pick: a used Model 3 from Tesla\'s used inventory.',
-    "Why: you can plug in at home and you mostly drive locally, so even a regular 120V outlet (about 2-5 miles of range per hour) can refill a normal day of campus driving overnight. Buying used keeps the price down, and the 8-year battery warranty stays with the car.\nNext steps: check how much battery warranty is left, get an insurance quote, and book a demo drive.",
-  ],
-  'home-used-trips': [
-    'Your Fit Check result: GREAT FIT.\nMy pick: a used Model 3 Long Range (the trim Tesla now calls Premium), for extra range on trips home.',
-    'Why: you can charge cheaply at home during the week and use Superchargers on the highway, which add roughly 180-240 miles of range per hour. Cold weather can cut range a lot, so plan an extra stop on winter trips.\nNext steps: compare used listings by remaining battery warranty, get an insurance quote, and book a demo drive.',
-  ],
-  'home-new-local': [
-    'Your Fit Check result: GREAT FIT.\nMy pick: a new Model 3 Standard, the cheapest new Tesla (launched at $36,990 before fees, EPA-rated up to 321 miles for 2026).',
-    "Why: you can plug in at home and you drive locally, so a regular outlet is enough to start and a Level 2 charger is optional. A new car comes with Tesla's full warranty.\nNext steps: get an insurance quote, compare financing with a credit union, and book a demo drive.",
-  ],
-  'home-new-trips': [
-    'Your Fit Check result: GREAT FIT.\nMy pick: a new Model 3 Premium for the most range (up to 363 miles for 2026), or a Model Y if you need SUV cargo space for moving in and out.',
-    "Why: home charging covers the week, and Superchargers make trips home easy. If you can install a Level 2 charger (about 10-20 miles of range per hour), you'll leave every trip with a full battery.\nNext steps: get an insurance quote, compare financing, and book a demo drive.",
-  ],
-  'public-used-local': [
-    'Your Fit Check result: GOOD FIT, WITH PLANNING.\nMy pick: a used Model 3.',
-    'Why: local driving uses little energy, so a couple of charging sessions a week at campus garages or public Level 2 chargers may cover you. Public charging costs more than home charging and comes with rules (IU garages, for example, limit charging to 4 hours a day). First, ask your landlord about an outlet, because it changes everything.\nNext steps: map the chargers near you, then book a demo drive.',
-  ],
-  'public-used-trips': [
-    'Your Fit Check result: RISKY FIT RIGHT NOW.\nLong trips plus no home charging means paying for fast charging often and planning your life around chargers.',
-    "My advice: consider waiting until you live somewhere you can plug in. If you still want a Tesla now, look at a used Model 3 Long Range (now called Premium) and make sure there's a Supercharger close to campus.\nNext steps: check chargers near you and get an insurance quote before you commit.",
-  ],
-  'public-new-local': [
-    'Your Fit Check result: GOOD FIT, WITH PLANNING.\nMy pick: a new Model 3 Standard (launched at $36,990 before fees).',
-    "Why: local driving is easy to cover with a couple of charging sessions a week on campus or at public chargers, but you'll pay public rates and follow time limits. Since you're paying new-car prices, ask your landlord about an outlet before you buy.\nNext steps: map the chargers near you, get an insurance quote, and book a demo drive.",
-  ],
-  'public-new-trips': [
-    'Your Fit Check result: RISKY FIT RIGHT NOW.\nA new car with no home charging and frequent long trips means a lot of paid fast charging.',
-    "My advice: if you buy anyway, the Model 3 Premium gives you the most range (up to 363 miles for 2026). Make sure there's a Supercharger near you, and budget extra for charging. Otherwise, waiting until you can charge at home makes an EV much easier.\nNext steps: check chargers near you and get an insurance quote.",
-  ],
+// Monthly cost inputs (see Sources): payment = 10% down, 60 months, Experian 2026 average APR
+// (6.35% new / 11.19% used) on $38,630 / $41,630 new (with fees) and $26,495 / $32,588 used (median listings).
+// Charging = 1,000 miles a month at 25 (Model 3) or 27 (Model Y) kWh per 100 miles, 18 cents at home,
+// 39.6-56.9 cents at Superchargers. Insurance = 2026 full-coverage averages. Gas = 1,000 miles / 30 mpg x $4.02.
+const CARDS = {
+  'm3-new': { label: 'Model 3 Standard, new', pay: '$680', home: '$45', fast: '$100-140', totalHome: '$1,045-1,085', totalFast: '$1,100-1,180', why: 'it is mostly just you and your budget fits a new car, so the smaller, more efficient Model 3 makes sense' },
+  'm3-used': { label: 'Model 3, used', pay: '$520', home: '$45', fast: '$100-140', totalHome: '$885-925', totalFast: '$940-1,020', why: 'it is mostly just you and a used Model 3 keeps the payment lowest' },
+  'my-new': { label: 'Model Y Standard, new', pay: '$730', home: '$50', fast: '$110-155', totalHome: '$1,100-1,140', totalFast: '$1,160-1,245', why: 'you carry people or gear, and the Model Y adds seats and cargo space' },
+  'my-used': { label: 'Model Y, used', pay: '$640', home: '$50', fast: '$110-155', totalHome: '$1,010-1,050', totalFast: '$1,070-1,155', why: 'you carry people or gear, and a used Model Y gives you the space for less' },
 };
-const RESULT_SOURCES = {
-  'home-used-local': ['dot', 'warranty', 'usedWarranty'],
-  'home-used-trips': ['dot', 'aaa', 'standardCuts'],
-  'home-new-local': ['prices', 'range', 'dot'],
-  'home-new-trips': ['range', 'dot'],
-  'public-used-local': ['iu', 'feg'],
-  'public-used-trips': ['dot', 'feg', 'standardCuts'],
-  'public-new-local': ['prices', 'feg'],
-  'public-new-trips': ['range', 'feg'],
-};
+const ASSUME = 'Estimates assume 1,000 miles a month, 10% down and a 60-month loan at 2026 average rates, before sales tax. Insurance is the 2026 full-coverage average; drivers under 25 often pay more.';
+
+function card(where, key) {
+  const c = CARDS[key];
+  const used = key.endsWith('used');
+  if (where === 'home') {
+    return [
+      `Your Fit Check: GOOD FIT\nYour match: ${c.label}\nAbout ${c.totalHome} a month, all in:\n- Payment about ${c.pay}\n- Charging at home about ${c.home}\n- Insurance about $320-360\nThe same miles in a 30-mpg gas car cost about $135 a month in gas alone.`,
+      `Why: you can plug in at home, and ${c.why}. ${ASSUME}`,
+      used
+        ? 'Next: run through the used-Tesla checklist, get an insurance quote, and book a test drive.'
+        : "Next: check today's price on tesla.com, get an insurance quote, and book a test drive.",
+    ];
+  }
+  return [
+    `Your Fit Check: GOOD FIT IF you are OK charging at a Supercharger\nYour match: ${c.label}\nAbout ${c.totalFast} a month, all in:\n- Payment about ${c.pay}\n- Supercharging about ${c.fast}\n- Insurance about $320-360\nSupercharger-only charging costs about as much as gas (about $135 a month for a 30-mpg car).`,
+    `Why: there is no plug where you live, but a Supercharger is close, so it works if you charge there about once a week. A charger at work or a home with a plug would cut charging to about ${c.home}. ${ASSUME}`,
+    used
+      ? 'Next: run through the used-Tesla checklist, get an insurance quote, and book a test drive.'
+      : "Next: check today's price on tesla.com, get an insurance quote, and book a test drive.",
+  ];
+}
+
+const RESULT_SOURCES = ['pricesWithFees', 'prices', 'usedM3', 'usedMY', 'loanRates', 'insuranceAvg', 'insuranceCom', 'electricity', 'superchargerPrice', 'gas', 'efficiency'];
+const AFTER = (used) => (used
+  ? ['Used-Tesla checklist', 'Book a test drive', 'Talk to a person', 'Retake the Fit Check']
+  : ['Book a test drive', 'Insurance tips', 'Talk to a person', 'Retake the Fit Check']);
 
 const quiz = [quizStart];
-quiz.push(reask('quiz.q1.fallback', 'quiz-q1', Q1, Q1_CHIPS));
-quiz.push(step('quiz.q1.home', 'quiz-q1', P.q1home,
-  ['Nice. Being able to plug in at home is the single biggest thing that makes an EV easy.', Q2], 'quiz-q2-home', Q2_CHIPS));
-quiz.push(step('quiz.q1.public', 'quiz-q1', P.q1public,
-  ["Got it. Without home charging you'll plan charging the way you plan gas stops, and pay public rates. It's still doable for a lot of students.", Q2], 'quiz-q2-public', Q2_CHIPS));
+quiz.push(reask('quiz.q1.fallback', 'quiz-q1', Q1, CH.q1));
+quiz.push(step('quiz.q1.home', 'quiz-q1', P.home, ['Great: a plug where you park is the single biggest thing that makes an EV easy.', Q2], 'quiz-q2-home', CH.q2));
+quiz.push(step('quiz.q1.none', 'quiz-q1', P.none, ['Got it. Then it depends on fast charging near you.', Q1B], 'quiz-q1b', CH.q1b));
+quiz.push(reask('quiz.q1b.fallback', 'quiz-q1b', Q1B, CH.q1b));
+quiz.push(step('quiz.q1b.yes', 'quiz-q1b', P.fastYes, ['Good, that gives you a weekly charging stop.', Q2], 'quiz-q2-fast', CH.q2));
+quiz.push({
+  name: 'quiz.result.not_yet',
+  phrases: P.fastNo,
+  messages: [
+    'Your Fit Check: NOT YET\nWith no plug where you live and no Supercharger nearby, every charge becomes an errand, and public fast charging costs about as much as gas. A Tesla would be hard to live with right now.',
+    'What would change the answer: a charger at work, a home where you can plug in, or a Supercharger opening near you. If any of those changes, retake the Fit Check. Until then, a used gas or hybrid car may be the more honest choice.',
+  ],
+  suggestions: ['Learn the EV basics first', 'Talk to a person', 'Retake the Fit Check'],
+  sources: ['superchargerPrice', 'gas'],
+  polish: false,
+  inputContexts: ['quiz-q1b'],
+  outputContexts: clearOthers(),
+});
 
-for (const where of ['home', 'public']) {
-  const ctx = `quiz-q2-${where}`;
-  quiz.push(reask(`quiz.q2.${where}.fallback`, ctx, Q2, Q2_CHIPS));
-  quiz.push(step(`quiz.q2.${where}.used`, ctx, P.used,
-    ["Used is the smart money move for most students, and buying from Tesla adds extra warranty coverage.", Q3], `quiz-q3-${where}-used`, Q3_CHIPS));
-  quiz.push(step(`quiz.q2.${where}.new`, ctx, P.new,
-    ['New gets you the full warranty and the latest features.', Q3], `quiz-q3-${where}-new`, Q3_CHIPS));
-
-  for (const budget of ['used', 'new']) {
-    const ctx3 = `quiz-q3-${where}-${budget}`;
-    quiz.push(reask(`quiz.q3.${where}.${budget}.fallback`, ctx3, Q3, Q3_CHIPS));
-    for (const drive of ['local', 'trips']) {
-      const key = `${where}-${budget}-${drive}`;
+for (const where of ['home', 'fast']) {
+  const ctx2 = `quiz-q2-${where}`;
+  quiz.push(reask(`quiz.q2.${where}.fallback`, ctx2, Q2, CH.q2));
+  quiz.push(step(`quiz.q2.${where}.m3`, ctx2, P.m3, ['Then the Model 3 sedan fits.', Q3.m3], `quiz-q3-${where}-m3`, CH.q3));
+  quiz.push(step(`quiz.q2.${where}.my`, ctx2, P.my, ['Then the Model Y, with more seats and cargo space, fits.', Q3.my], `quiz-q3-${where}-my`, CH.q3));
+  for (const model of ['m3', 'my']) {
+    const ctx3 = `quiz-q3-${where}-${model}`;
+    quiz.push(reask(`quiz.q3.${where}.${model}.fallback`, ctx3, Q3[model], CH.q3));
+    for (const budget of ['used', 'new']) {
+      const key = `${model}-${budget}`;
       quiz.push({
-        name: `quiz.result.${key}`,
-        phrases: P[drive],
-        messages: RESULTS[key],
-        suggestions: AFTER_QUIZ_CHIPS,
-        sources: RESULT_SOURCES[key],
+        name: `quiz.result.${where}.${key}`,
+        phrases: P[budget],
+        messages: card(where, key),
+        suggestions: AFTER(budget === 'used'),
+        sources: RESULT_SOURCES,
+        polish: false,
         inputContexts: [ctx3],
         outputContexts: clearOthers(),
       });
@@ -395,7 +482,7 @@ for (const where of ['home', 'public']) {
   }
 }
 
-export const INTENTS = [...general, ...journey, ...quiz].map((i) => ({
+export const INTENTS = [...general, ...basics, ...journey, ...quiz].map((i) => ({
   events: [], fallback: false, action: '', sources: [], suggestions: [], polish: true, ...i,
 }));
 

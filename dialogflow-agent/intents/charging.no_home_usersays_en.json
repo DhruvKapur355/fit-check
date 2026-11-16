@@ -1,35 +1,22 @@
 [
   {
+    "id": "f3c9b1d9-9c70-5a8e-aabe-a16e8b1f327f",
+    "data": [
+      {
+        "text": "no plug where I live",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
     "id": "b94dfcef-89b4-5379-a5aa-acecf1487af7",
     "data": [
       {
         "text": "I live in an apartment",
-        "userDefined": false
-      }
-    ],
-    "isTemplate": false,
-    "count": 0,
-    "lang": "en",
-    "updated": 0
-  },
-  {
-    "id": "3098f715-2b02-5478-a386-b9bcd35d0a76",
-    "data": [
-      {
-        "text": "I live in a dorm",
-        "userDefined": false
-      }
-    ],
-    "isTemplate": false,
-    "count": 0,
-    "lang": "en",
-    "updated": 0
-  },
-  {
-    "id": "951b6a46-b697-52b3-a5d5-3030526708f0",
-    "data": [
-      {
-        "text": "I live in an apartment or dorm",
         "userDefined": false
       }
     ],
@@ -130,10 +117,10 @@
     "updated": 0
   },
   {
-    "id": "08e6c2c3-b765-55db-af53-26a8b167c9c7",
+    "id": "49e29c22-e2c4-57b0-a38b-efd498f099ef",
     "data": [
       {
-        "text": "can I charge in a dorm",
+        "text": "I rent with no parking",
         "userDefined": false
       }
     ],

@@ -1,0 +1,106 @@
+{
+  "id": "4f758760-eb86-5862-a88b-6cc8d2a9d7f3",
+  "name": "quiz.result.home.my-used",
+  "auto": true,
+  "contexts": [
+    "quiz-q3-home-my"
+  ],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "",
+      "affectedContexts": [
+        {
+          "name": "quiz-q1",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q1b",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q2-home",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q2-fast",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q3-home-m3",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q3-home-my",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q3-fast-m3",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q3-fast-my",
+          "lifespan": 0
+        }
+      ],
+      "parameters": [],
+      "messages": [
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "Your Fit Check: GOOD FIT\nYour match: Model Y, used\nAbout $1,010-1,050 a month, all in:\n- Payment about $640\n- Charging at home about $50\n- Insurance about $320-360\nThe same miles in a 30-mpg gas car cost about $135 a month in gas alone."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "Why: you can plug in at home, and you carry people or gear, and a used Model Y gives you the space for less. Estimates assume 1,000 miles a month, 10% down and a 60-month loan at 2026 average rates, before sales tax. Insurance is the 2026 full-coverage average; drivers under 25 often pay more."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "Next: run through the used-Tesla checklist, get an insurance quote, and book a test drive."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "4",
+          "title": "",
+          "payload": {
+            "suggestions": [
+              "Used-Tesla checklist",
+              "Book a test drive",
+              "Talk to a person",
+              "Retake the Fit Check"
+            ],
+            "polish": false
+          },
+          "textToSpeech": "",
+          "lang": "en",
+          "condition": ""
+        }
+      ],
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

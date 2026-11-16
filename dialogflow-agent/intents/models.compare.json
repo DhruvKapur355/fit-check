@@ -16,7 +16,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "Quick comparison (2026 model year, launch prices before fees):\n- Model 3 Standard: sedan, $36,990, up to 321 miles. The cheapest new Tesla.\n- Model Y Standard: small SUV, $39,990, up to 321 miles. More cargo room for moving in and out of dorms."
+            "Model 3 vs. Model Y (2026 model year, launch prices before fees):\n- Model 3 Standard: sedan, $36,990, up to 321 miles. The cheapest new Tesla.\n- Model Y Standard: small SUV, $39,990, up to 321 miles. More room for friends, family or gear.\n- Premium trims cost $5,000 to $5,500 more and add range and features."
           ],
           "condition": ""
         },
@@ -26,7 +26,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "- Premium trims cost $5,000 to $5,500 more and add range and features.\nFor most students, the Model 3 Standard is the best new value, and a used Model 3 is cheaper still."
+            "The Fit Check picks between them by asking who usually rides with you."
           ],
           "condition": ""
         },
@@ -35,9 +35,9 @@
           "title": "",
           "payload": {
             "suggestions": [
+              "Start the Fit Check",
               "Buying a used Tesla",
-              "Take the Fit Check quiz",
-              "Book a test drive"
+              "What will it cost each month?"
             ]
           },
           "textToSpeech": "",

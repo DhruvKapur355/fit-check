@@ -16,7 +16,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "Charging at home is usually the cheapest way to fuel any car. The Department of Energy's example: at 10.7 cents per kWh and 27 kWh per 100 miles, an EV costs about 3 cents per mile. Your electric rate may be higher, so plug in your own rate."
+            "At home, yes. At the 2026 average of about 18 cents per kWh, 1,000 miles in a Model 3 costs about $45. The same miles in a 30-mpg gas car cost about $135 at early-November 2026 gas prices."
           ],
           "condition": ""
         },
@@ -26,7 +26,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "AAA's 2026 testing found home-charged EVs cost about $56 per 1,000 miles in mild weather and about $88 at 20°F. Public fast charging costs more than charging at home, so where you charge matters most."
+            "Superchargers cost about 40 to 57 cents per kWh, so charging only there costs about as much as gas. Where you charge decides the savings."
           ],
           "condition": ""
         },
@@ -35,8 +35,9 @@
           "title": "",
           "payload": {
             "suggestions": [
-              "Where would I charge?",
-              "Winter range"
+              "Charging at home",
+              "Charging away from home",
+              "Start the Fit Check"
             ]
           },
           "textToSpeech": "",

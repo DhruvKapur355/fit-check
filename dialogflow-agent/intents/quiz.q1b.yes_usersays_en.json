@@ -1,0 +1,132 @@
+[
+  {
+    "id": "45b838a9-75c4-541f-a749-94ffb2d05bbb",
+    "data": [
+      {
+        "text": "A",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "c2f84ac8-1dce-5b66-ae81-372dc7fd9f91",
+    "data": [
+      {
+        "text": "option A",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "e3c95b75-a81e-52cb-a6a4-e8340b7f0983",
+    "data": [
+      {
+        "text": "yes",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "9f44f32a-7274-5362-aecc-71564b51f3d2",
+    "data": [
+      {
+        "text": "yes, a Supercharger is close",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "46017141-1aaa-5893-aacd-6488241ac2e1",
+    "data": [
+      {
+        "text": "there's a Supercharger nearby",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "7babe4df-7e38-519f-a5fb-1d215ed8e349",
+    "data": [
+      {
+        "text": "yes there's one near work",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "9ac10ccf-c766-55c1-a0b0-332bdb6434bf",
+    "data": [
+      {
+        "text": "close by",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "3adadb46-4612-5056-a990-f77a67728c82",
+    "data": [
+      {
+        "text": "yeah",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "c40a70fe-498a-504c-acc9-fee4f8b9d8e9",
+    "data": [
+      {
+        "text": "yep",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "8141fab3-c632-5ca4-a17b-48388c711b11",
+    "data": [
+      {
+        "text": "there is one near me",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  }
+]

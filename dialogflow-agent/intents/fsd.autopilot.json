@@ -26,7 +26,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "Note that the 2026 Standard trims dropped Autosteer, so check exactly what a trim includes before you buy. On a student budget, this is an easy thing to skip."
+            "The 2026 Standard trims dropped Autosteer, so check exactly what a trim includes before you buy. On a first-car budget, this is an easy extra to skip."
           ],
           "condition": ""
         },
@@ -35,8 +35,8 @@
           "title": "",
           "payload": {
             "suggestions": [
-              "Model 3 vs Model Y",
-              "How much does a Tesla cost?"
+              "Compare models",
+              "What will it cost each month?"
             ]
           },
           "textToSpeech": "",

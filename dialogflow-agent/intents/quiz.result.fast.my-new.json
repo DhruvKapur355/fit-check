@@ -1,0 +1,106 @@
+{
+  "id": "978b2b71-a7e7-5d8e-a864-77d6daf48745",
+  "name": "quiz.result.fast.my-new",
+  "auto": true,
+  "contexts": [
+    "quiz-q3-fast-my"
+  ],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "",
+      "affectedContexts": [
+        {
+          "name": "quiz-q1",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q1b",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q2-home",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q2-fast",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q3-home-m3",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q3-home-my",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q3-fast-m3",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q3-fast-my",
+          "lifespan": 0
+        }
+      ],
+      "parameters": [],
+      "messages": [
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "Your Fit Check: GOOD FIT IF you are OK charging at a Supercharger\nYour match: Model Y Standard, new\nAbout $1,160-1,245 a month, all in:\n- Payment about $730\n- Supercharging about $110-155\n- Insurance about $320-360\nSupercharger-only charging costs about as much as gas (about $135 a month for a 30-mpg car)."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "Why: there is no plug where you live, but a Supercharger is close, so it works if you charge there about once a week. A charger at work or a home with a plug would cut charging to about $50. Estimates assume 1,000 miles a month, 10% down and a 60-month loan at 2026 average rates, before sales tax. Insurance is the 2026 full-coverage average; drivers under 25 often pay more."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "Next: check today's price on tesla.com, get an insurance quote, and book a test drive."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "4",
+          "title": "",
+          "payload": {
+            "suggestions": [
+              "Book a test drive",
+              "Insurance tips",
+              "Talk to a person",
+              "Retake the Fit Check"
+            ],
+            "polish": false
+          },
+          "textToSpeech": "",
+          "lang": "en",
+          "condition": ""
+        }
+      ],
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

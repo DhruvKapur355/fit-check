@@ -13,27 +13,31 @@
           "lifespan": 2
         },
         {
+          "name": "quiz-q1b",
+          "lifespan": 0
+        },
+        {
           "name": "quiz-q2-home",
           "lifespan": 0
         },
         {
-          "name": "quiz-q2-public",
+          "name": "quiz-q2-fast",
           "lifespan": 0
         },
         {
-          "name": "quiz-q3-home-used",
+          "name": "quiz-q3-home-m3",
           "lifespan": 0
         },
         {
-          "name": "quiz-q3-home-new",
+          "name": "quiz-q3-home-my",
           "lifespan": 0
         },
         {
-          "name": "quiz-q3-public-used",
+          "name": "quiz-q3-fast-m3",
           "lifespan": 0
         },
         {
-          "name": "quiz-q3-public-new",
+          "name": "quiz-q3-fast-my",
           "lifespan": 0
         }
       ],
@@ -45,7 +49,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "Let's do it: 3 quick questions, and I'll give you a Fit Check result."
+            "Let's do it: up to four quick questions, then one honest answer with a monthly cost."
           ],
           "condition": ""
         },
@@ -55,7 +59,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "Question 1 of 3: Where would you charge most nights?\nA) At home or my apartment, where I can plug in\nB) Only campus or public chargers"
+            "Where does the car sleep at night?\nA) Somewhere I can plug in (a garage, driveway or spot with an outlet)\nB) No plug where I live"
           ],
           "condition": ""
         },
@@ -64,8 +68,8 @@
           "title": "",
           "payload": {
             "suggestions": [
-              "I can charge at home",
-              "Only campus or public chargers"
+              "I can plug in at home",
+              "No plug where I live"
             ],
             "polish": false
           },

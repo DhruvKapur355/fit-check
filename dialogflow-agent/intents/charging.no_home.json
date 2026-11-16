@@ -16,7 +16,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "You can still own an EV without a garage, it just takes planning:\n1. Ask your landlord or complex if there's an outlet or charger you can use. Even a regular 120V outlet helps.\n2. Check your campus parking office for EV charging spaces."
+            "You can own an EV without a garage, but it takes planning:\n1. Ask your landlord if there's an outlet or charger you can use. Even a regular 120V outlet helps.\n2. Look for chargers at work or school.\n3. Use public Level 2 chargers while you shop or work out.\n4. Use Superchargers for quick top-ups, but they cost about as much as gas."
           ],
           "condition": ""
         },
@@ -26,7 +26,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "3. Use public Level 2 chargers while you are in class, at the gym, or shopping.\n4. Use Superchargers for quick top-ups, but they cost more than charging at home.\nWant info on charging on campus?"
+            "The Fit Check asks about this first, because it decides most of the answer."
           ],
           "condition": ""
         },
@@ -35,9 +35,8 @@
           "title": "",
           "payload": {
             "suggestions": [
-              "Charging on campus",
-              "Charging vs. gas cost",
-              "Take the Fit Check quiz"
+              "Start the Fit Check",
+              "Charging away from home"
             ]
           },
           "textToSpeech": "",

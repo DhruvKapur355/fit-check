@@ -26,7 +26,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "The federal EV tax credit has ended, so on a tighter budget a used Model 3 is usually the best value. Want tips on buying used or on financing?"
+            "Used is cheaper: the median used Model 3 listing was $26,495 in November 2026. Want to see it as a monthly cost?"
           ],
           "condition": ""
         },
@@ -35,8 +35,8 @@
           "title": "",
           "payload": {
             "suggestions": [
+              "What will it cost each month?",
               "Buying a used Tesla",
-              "Financing with no credit",
               "Is there a tax credit?"
             ]
           },

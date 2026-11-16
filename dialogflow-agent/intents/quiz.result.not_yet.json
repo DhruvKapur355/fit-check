@@ -1,0 +1,95 @@
+{
+  "id": "ff7d0287-c27e-501e-a2b4-bdd93e3ae6d7",
+  "name": "quiz.result.not_yet",
+  "auto": true,
+  "contexts": [
+    "quiz-q1b"
+  ],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "",
+      "affectedContexts": [
+        {
+          "name": "quiz-q1",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q1b",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q2-home",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q2-fast",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q3-home-m3",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q3-home-my",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q3-fast-m3",
+          "lifespan": 0
+        },
+        {
+          "name": "quiz-q3-fast-my",
+          "lifespan": 0
+        }
+      ],
+      "parameters": [],
+      "messages": [
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "Your Fit Check: NOT YET\nWith no plug where you live and no Supercharger nearby, every charge becomes an errand, and public fast charging costs about as much as gas. A Tesla would be hard to live with right now."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "What would change the answer: a charger at work, a home where you can plug in, or a Supercharger opening near you. If any of those changes, retake the Fit Check. Until then, a used gas or hybrid car may be the more honest choice."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "4",
+          "title": "",
+          "payload": {
+            "suggestions": [
+              "Learn the EV basics first",
+              "Talk to a person",
+              "Retake the Fit Check"
+            ],
+            "polish": false
+          },
+          "textToSpeech": "",
+          "lang": "en",
+          "condition": ""
+        }
+      ],
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

@@ -26,10 +26,10 @@
     "updated": 0
   },
   {
-    "id": "6b4c0db8-f081-5507-afaa-2073667cc73e",
+    "id": "92ff92fb-94c7-5c48-ae8a-40dce9a0ed5b",
     "data": [
       {
-        "text": "I can charge at home",
+        "text": "I can plug in at home",
         "userDefined": false
       }
     ],
@@ -39,10 +39,10 @@
     "updated": 0
   },
   {
-    "id": "ce29f59e-e105-5f6d-a0e1-6526590675bb",
+    "id": "2228eaa7-5225-532a-add7-1c765345b831",
     "data": [
       {
-        "text": "at home",
+        "text": "somewhere I can plug in",
         "userDefined": false
       }
     ],
@@ -52,10 +52,23 @@
     "updated": 0
   },
   {
-    "id": "fb6cd4bb-4445-5ea0-aa9b-dcc4fe293306",
+    "id": "b8c91275-b34d-5371-ae78-df379c056cc7",
     "data": [
       {
-        "text": "home",
+        "text": "garage",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "147320b9-481e-5acf-a595-0c7a7787fe0b",
+    "data": [
+      {
+        "text": "driveway",
         "userDefined": false
       }
     ],
@@ -91,10 +104,10 @@
     "updated": 0
   },
   {
-    "id": "4f356cd3-cea9-52e5-afbd-739074772674",
+    "id": "b4660ea9-3bdf-55a0-a716-52be4a5ce95f",
     "data": [
       {
-        "text": "my apartment has a charger",
+        "text": "there's an outlet where I park",
         "userDefined": false
       }
     ],
@@ -104,10 +117,10 @@
     "updated": 0
   },
   {
-    "id": "d1fc90fc-c9f8-5b12-a411-e8888e94829e",
+    "id": "b5876aba-a183-587d-a091-f55202d3b07e",
     "data": [
       {
-        "text": "there's an outlet I can use",
+        "text": "my spot has a charger",
         "userDefined": false
       }
     ],
@@ -117,23 +130,10 @@
     "updated": 0
   },
   {
-    "id": "7e631bea-98b7-5013-a8f6-70d7b7c9242c",
+    "id": "89fc28cc-cdda-5f66-a449-ba813c55d951",
     "data": [
       {
-        "text": "I can plug in where I live",
-        "userDefined": false
-      }
-    ],
-    "isTemplate": false,
-    "count": 0,
-    "lang": "en",
-    "updated": 0
-  },
-  {
-    "id": "b7b9a57e-1d21-54ad-a772-5a436ea27a32",
-    "data": [
-      {
-        "text": "my parking spot has an outlet",
+        "text": "yes I can plug in",
         "userDefined": false
       }
     ],
@@ -156,10 +156,10 @@
     "updated": 0
   },
   {
-    "id": "858fa782-39c9-51c1-a83d-98b9a0375da1",
+    "id": "d60a89cf-752d-5242-a9a4-3a26551feb74",
     "data": [
       {
-        "text": "yes I can plug in at home",
+        "text": "home charging",
         "userDefined": false
       }
     ],

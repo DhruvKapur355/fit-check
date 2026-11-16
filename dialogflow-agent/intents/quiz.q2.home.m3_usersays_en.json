@@ -1,0 +1,119 @@
+[
+  {
+    "id": "b006f54d-47aa-5215-a6fa-5fad9be33a66",
+    "data": [
+      {
+        "text": "A",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "a45c4c66-9cc7-597f-a515-390b02a20ce2",
+    "data": [
+      {
+        "text": "option A",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "bbe1cf34-e398-549e-a9ae-02fac0fa6262",
+    "data": [
+      {
+        "text": "mostly just me",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "60d8426d-d58e-543a-a580-c6e154ef6e24",
+    "data": [
+      {
+        "text": "just me",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "63164254-0fd7-55fa-aa8d-80652efcba05",
+    "data": [
+      {
+        "text": "me alone",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "ea4f8813-3bf3-5d89-a7ed-cb8d3b1c53c3",
+    "data": [
+      {
+        "text": "me and maybe one friend",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "80ec238e-0fca-5510-ac7f-0d3e9ac2c7ab",
+    "data": [
+      {
+        "text": "I commute alone",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "c3858ca3-d57d-5a35-abeb-208ffce52136",
+    "data": [
+      {
+        "text": "solo",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "1820830b-c23c-5424-a4d1-e72b1409559b",
+    "data": [
+      {
+        "text": "only me",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  }
+]

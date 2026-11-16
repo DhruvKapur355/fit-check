@@ -65,7 +65,7 @@ button { font: inherit; }
 .icon-btn:hover { background: rgba(23, 26, 32, 0.06); }
 .icon-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
 
-.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 22px 0 8px; }
+.chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 22px 0 8px; }
 .chip {
   border: 0; cursor: pointer; text-align: left;
   background: var(--chip); color: var(--ink-2);

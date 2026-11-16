@@ -26,7 +26,7 @@
           "textToSpeech": "",
           "lang": "en",
           "speech": [
-            "Most students drive far less than that in a day, so range mostly matters for road trips and cold weather. Want to know how winter affects range?"
+            "Most people drive far less than that in a day, so range mostly matters for road trips and cold weather."
           ],
           "condition": ""
         },
@@ -36,8 +36,8 @@
           "payload": {
             "suggestions": [
               "Winter range",
-              "Road trips",
-              "Model 3 vs Model Y"
+              "Battery warranty",
+              "Compare models"
             ]
           },
           "textToSpeech": "",
