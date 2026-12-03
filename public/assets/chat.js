@@ -28,7 +28,7 @@
         <button class="fc-hbtn" id="fcClose" type="button" title="Close" aria-label="Close chat">${SVG.close}</button>
       </div>
       <div class="fc-modebar">
-        <label class="fc-switch" title="On: the AI writes each answer from our checked sources. Off: the exact rule-based Dialogflow answer.">
+        <label class="fc-switch" id="fcSwitch" hidden title="On: the AI writes each answer from our checked sources. Off: the exact rule-based Dialogflow answer.">
           <input type="checkbox" id="fcAi" /><span class="fc-track"></span><span>AI answers</span>
         </label>
         <span id="fcModeText"></span>
@@ -46,10 +46,14 @@
   const panel = $('fcPanel'); const launch = $('fcLaunch'); const msgs = $('fcMsgs');
   const chips = $('fcChips'); const form = $('fcForm'); const input = $('fcInput'); const send = $('fcSend');
   const aiBox = $('fcAi'); const modeText = $('fcModeText');
-  let started = false; let busy = false;
+  let started = false; let busy = false; let engine = 'genai';
+  let history = []; let state = null; // last messages for follow-ups; Fit Check progress
 
   aiBox.checked = store.getL('fc-ai') !== 'off';
-  const setModeText = () => { modeText.textContent = aiBox.checked ? 'Written from checked sources' : 'Exact rule-based answers'; };
+  const setModeText = () => {
+    modeText.textContent = engine === 'genai' ? 'AI writes every answer from our checked sources'
+      : aiBox.checked ? 'Written from checked sources' : 'Exact rule-based answers';
+  };
   setModeText();
   aiBox.addEventListener('change', () => { store.setL('fc-ai', aiBox.checked ? 'on' : 'off'); setModeText(); });
 
@@ -97,7 +101,14 @@
     const used = data.answeredBy === 'ai-from-checked-sources' && Array.isArray(data.cited) && data.cited.length
       ? sources.filter((s) => data.cited.includes(s.id)) : sources;
     const isAI = data.answeredBy === 'ai-from-checked-sources';
-    const tag = isAI ? '<span class="fc-tag ai">AI · from checked sources</span>' : '<span class="fc-tag rule">Rule-based</span>';
+    const TAGS = {
+      'ai-from-checked-sources': '<span class="fc-tag ai">AI · from checked sources</span>',
+      guided: '<span class="fc-tag rule">Fit Check step</span>',
+      backup: `<span class="fc-tag rule">${data.ai?.status === 'rejected' ? 'Team answer (AI draft blocked)' : 'Team answer (AI offline)'}</span>`,
+      'rule-based': '<span class="fc-tag rule">Rule-based</span>',
+    };
+    const tag = TAGS[data.answeredBy] || TAGS['rule-based'];
+    const topicLabel = data.engine === 'dialogflow' ? 'Dialogflow (rule-based)' : 'Topic (found by our code)';
     el.innerHTML = `
       <div class="fc-bubble">${render(data.answer, sources)}</div>
       <div class="fc-meta">${tag}${used.length ? `<button type="button" class="fc-tag" data-t="src">${used.length} source${used.length > 1 ? 's' : ''}</button>` : ''}<button type="button" class="fc-tag" data-t="how">How was this answered?</button></div>
@@ -106,11 +117,11 @@
         <ol>${used.map((s) => `<li value="${s.id}">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title)}${s.excerpt ? `<div class="ex">${esc(s.excerpt)}</div>` : ''}</li>`).join('')}</ol>
       </div>
       <div class="fc-details" data-p="how" hidden>
-        <h6>Dialogflow (rule-based)</h6>
+        <h6>${topicLabel}</h6>
         <div>Intent: <b>${esc(data.ruleBased?.intent || 'none')}</b>${data.ruleBased?.isFallback ? ' (no match)' : ''}${typeof data.ruleBased?.confidence === 'number' ? ` · confidence ${data.ruleBased.confidence.toFixed(2)}` : ''}</div>
         <h6>AI</h6>
         <div>${esc(data.ai?.reason || '')}${data.ai?.model ? ` <span class="ex">(${esc(data.ai.model)})</span>` : ''}</div>
-        ${isAI ? `<h6>Team's rule-based answer</h6><pre>${esc(data.ruleBased?.text || '')}</pre>` : ''}
+        ${isAI ? `<h6>Team's written answer for this topic</h6><pre>${esc(data.ruleBased?.text || '')}</pre>` : ''}
         ${data.ai?.attempted ? `<h6>Blocked AI draft</h6><pre>${esc(data.ai.attempted)}</pre>` : ''}
       </div>`;
     el.querySelectorAll('[data-t]').forEach((b) => b.addEventListener('click', () => {
@@ -147,12 +158,19 @@
     try {
       const res = await fetch('/api/chat', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text, sessionId, ai: aiBox.checked }),
+        body: JSON.stringify({ message: text, sessionId, ai: engine === 'genai' || aiBox.checked, history, state }),
       });
       const data = await res.json().catch(() => ({}));
       typing.remove();
       if (!res.ok) { addError(data.error || 'Something went wrong.', data.hint); setChips(['Start the Fit Check', 'Talk to a person']); }
-      else { addBot(data); setChips(data.suggestions); }
+      else {
+        addBot(data); setChips(data.suggestions);
+        if (data.state && typeof data.state === 'object') state = data.state;
+        if (data.engine) setEngine(data.engine);
+        if (!silent) history.push({ role: 'user', content: text });
+        history.push({ role: 'assistant', content: String(data.answer || '').slice(0, 600) });
+        history = history.slice(-8);
+      }
     } catch {
       typing.remove();
       addError("Couldn't reach the server. Check your connection and try again.");
@@ -163,7 +181,7 @@
 
   function start() {
     if (started) return; started = true;
-    sendMessage('hi', { silent: true }); // the Dialogflow welcome intent introduces Fit Check
+    sendMessage('hi', { silent: true }); // the welcome step introduces Fit Check
   }
 
   function open() {
@@ -184,17 +202,24 @@
     if (Date.now() - healthAt < 60000) return; healthAt = Date.now();
     try {
       const h = await (await fetch('/api/health')).json();
+      if (h?.engine) setEngine(h.engine);
       const on = h?.llm?.online;
       $('fcDot').classList.toggle('on', !!on);
-      $('fcStatus').textContent = on ? 'AI online · student prototype, not Tesla' : 'Rule-based mode · student prototype, not Tesla';
+      $('fcStatus').textContent = on ? 'AI online · student prototype, not Tesla' : 'AI offline: team answers · student prototype, not Tesla';
     } catch { /* ignore */ }
+  }
+
+  function setEngine(e) {
+    engine = e === 'dialogflow' ? 'dialogflow' : 'genai';
+    $('fcSwitch').hidden = engine === 'genai';
+    setModeText();
   }
 
   launch.addEventListener('click', open);
   $('fcClose').addEventListener('click', close);
   $('fcReset').addEventListener('click', () => {
     sessionId = newId(); store.set('fc-session', sessionId);
-    msgs.innerHTML = ''; setChips([]); started = false; start();
+    msgs.innerHTML = ''; setChips([]); history = []; state = null; started = false; start();
   });
   input.addEventListener('input', () => {
     send.disabled = busy || !input.value.trim();

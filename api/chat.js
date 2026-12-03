@@ -34,6 +34,8 @@ export default async function handler(req, res) {
       message: body.message,
       sessionId: body.sessionId,
       ai: body.ai !== false && body.polish !== false,
+      history: body.history,
+      state: body.state,
     });
     res.setHeader('Cache-Control', 'no-store');
     return res.status(200).json(out);

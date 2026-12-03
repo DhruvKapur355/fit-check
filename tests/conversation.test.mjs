@@ -136,3 +136,13 @@ test('every quiz reply is protected from AI polish', () => {
   for (const i of INTENTS.filter((x) => x.name.startsWith('quiz.'))) assert.equal(i.polish, false, i.name);
   resetMockSessions();
 });
+
+test('the Fit Check keeps its place when the browser carries the state (serverless-safe)', () => {
+  let state = {};
+  const step = (text) => { const r = mockDetectIntent(text, `fresh-${Math.random()}`, state); state = r.contexts; return r; };
+  step('Start the Fit Check');
+  step('I can plug in at home');
+  step('Family, friends or gear');
+  const r = step('New, higher payment');
+  assert.equal(r.intent, 'quiz.result.home.my-new');
+});

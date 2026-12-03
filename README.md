@@ -1,8 +1,10 @@
-# Fit Check: an honest Tesla chatbot for first-time buyers (rule-based + AI from checked sources)
+# Fit Check: a GenAI Tesla chatbot for first-time buyers, limited to checked sources
 
 Fit Check is a two-minute chat that tells first-time car buyers, honestly, whether a Tesla fits their life, which one, and what it would cost each month. It is a student prototype for a Kelley School of Business class project, not affiliated with Tesla.
 
-**How it answers.** Every message goes to a rule-based Dialogflow ES agent first. Then, with **AI answers** on (the default), an AI model on our own PC (Open WebUI) writes the reply using **only our fixed library of checked sources** (`lib/knowledge.js` + the sources in the agent), citing each one. Code checks the answer (`lib/guard.js`): any number, link, car or money term that isn't in the sources gets it rejected, and the rule-based answer shows instead. The Fit Check questions and verdicts are never rewritten. Turn **AI answers** off in the chat to see the exact Dialogflow responses.
+**How it answers (GenAI mode, the default).** No Dialogflow and no Google account needed. Our code finds the topic of each message and the checked sources that cover it (`lib/knowledge.js` + the sources in `agent/fitcheck-agent.mjs`). A generative AI model on our own PC (Open WebUI) then writes the reply from those sources only, citing each one, and it sees the last few messages so follow-up questions work. Code checks every answer (`lib/guard.js`): any number, link, car or money term that isn't in the sources gets it rejected, and the team's written answer shows instead. If the PC is offline, the team's written answers show. The Fit Check questions and verdict cards are guided steps shown exactly as written, so the monthly costs never drift. The Fit Check's progress travels with each message, so it works on Vercel's serverless functions.
+
+**Dialogflow mode (optional).** Set `CHAT_ENGINE=dialogflow` plus the Google variables below to run the Project 1 setup: Dialogflow matches intents first, and an **AI answers** switch appears in the chat.
 
 **The website** (`public/`) is a showroom-style site: full-screen model sections, Vehicles/Charging/Discover menus, a compare page, a monthly-cost estimate page and a charging calculator. Every figure links to a checked source. There is no sign-in, no checkout and nothing can be ordered. The chatbot opens from the button in the bottom-right corner and introduces itself as Fit Check. Car pictures are original generic drawings, and the site says on every page that it is a student prototype, not Tesla.
 
@@ -43,6 +45,10 @@ Each card splits payment, charging and insurance, and compares with about $135 a
 
 ---
 
+## Only for Dialogflow mode (CHAT_ENGINE=dialogflow)
+
+Skip steps 1 and 2 in GenAI mode.
+
 ## Step 1: Put the agent into Dialogflow (about 5 minutes)
 
 1. Go to https://dialogflow.cloud.google.com and sign in with a **personal** Google account. School accounts often block the keys you need in step 2.
@@ -62,10 +68,10 @@ Each card splits payment, charging and insurance, and compares with about $135 a
 
 ```bash
 npm install
-cp .env.example .env     # fill in DIALOGFLOW_PROJECT_ID and paste the whole key JSON into GOOGLE_CREDENTIALS
-npm run dev              # http://localhost:3000, talking to your real Dialogflow agent
+cp .env.example .env     # fill in the LLM_* settings for your PC
+npm run dev              # http://localhost:3000
 ```
-To work without Google at all, run `npm run dev:mock`. It uses a local simulator that runs the same intents, responses, and contexts. `npm test` walks every quiz path and checks that every button matches an intent.
+`npm run dev` runs GenAI mode by default (set the `LLM_*` vars in `.env` to use your PC). `npm test` walks every quiz path and checks that every button matches an intent.
 
 ## Step 4: GitHub → Vercel (free `*.vercel.app` URL)
 
@@ -75,18 +81,18 @@ git push -u origin main
 ```
 1. Create an **empty** GitHub repo first. This folder is already a git repo with a commit.
 2. Go to https://vercel.com/new → import the repo → Framework: **Other**.
-3. **Environment Variables:** `DIALOGFLOW_AGENT_TYPE=es`, `DIALOGFLOW_PROJECT_ID`, and `GOOGLE_CREDENTIALS` (the whole JSON). Add the `LLM_*` vars for AI answers (below). Without them the site works in rule-based mode.
+3. **Environment Variables:** the `LLM_*` vars (below). Only for Dialogflow mode also add `CHAT_ENGINE=dialogflow`, `DIALOGFLOW_AGENT_TYPE=es`, `DIALOGFLOW_PROJECT_ID` and `GOOGLE_CREDENTIALS` (the whole JSON).
 4. Deploy. Your site is `https://<project-name>.vercel.app`. Rename the project under Settings → General for a nicer URL.
 
 ## AI answers from your PC (Open WebUI)
 
-The chat's **AI answers** switch is on by default. For each reply:
-1. Dialogflow matches the intent and gives the team's rule-based answer.
+For each reply:
+1. Our code (or Dialogflow, in Dialogflow mode) finds the topic and the team's written answer.
 2. Quiz questions, verdicts and the welcome are shown exactly as written (`"polish": false` in the agent).
-3. The site picks up to 5 checked sources: the intent's own sources, then the best matches from the library (`lib/knowledge.js`). If Dialogflow didn't recognise the question, the AI only answers when the library clearly covers it.
+3. The site picks up to 5 checked sources: the intent's own sources, then the best matches from the library (`lib/knowledge.js`). If no source covers the question (small talk, off-topic), the AI may only reply briefly with no facts.
 4. Your PC's model writes the answer from those sources only, citing them like [1].
-5. `lib/guard.js` rejects the answer if it adds a number, link, car or money term that isn't in the sources, cites a source that doesn't exist, has no citations, claims to be Tesla, or is too long. The rule-based answer then shows instead, and the "How was this answered?" panel shows why.
-If the PC is offline, the site falls back to rule-based answers automatically.
+5. `lib/guard.js` rejects the answer if it adds a number, link, car or money term that isn't in the sources, cites a source that doesn't exist, has no citations, claims to be Tesla, or is too long. The team's written answer then shows instead, and the "How was this answered?" panel shows why.
+If the PC is offline, the site shows the team's written answers automatically.
 
 Setup with **Open WebUI** (in Vercel → Settings → Environment Variables, then redeploy):
 - `LLM_CHAT_URL=https://<your-open-webui-host>/api/chat/completions`
@@ -108,10 +114,10 @@ Site figures and their sources are in `public/assets/data.js` (keep them in step
 
 ## Demo script
 1. Click **Ask Fit Check** (bottom right). It introduces itself → **Start the Fit Check** → answer up to 4 questions → show the verdict card.
-2. Open **How was this answered?** It shows the matched Dialogflow intent and the exact hard-coded response.
-3. Type something mid-quiz like "purple elephant". The quiz fallback asks the same question again (the context is kept).
-4. Ask an off-topic question. The Default Fallback answers.
-5. Ask "how much is a Cybertruck?" with AI answers on. Open **sources** and **How was this answered?** to show the intent, the checked sources and the team's rule-based answer. Turn AI answers off and ask again to show the exact Dialogflow reply.
+2. The Fit Check steps are tagged **Fit Check step**: guided questions and fixed verdict cards.
+3. Type something mid-quiz like "purple elephant". It asks the same question again and keeps your place.
+4. Ask an off-topic question. The AI replies briefly and steers back, with no made-up facts.
+5. Ask "how much is a Cybertruck?", then a follow-up like "and when does production end?". Open **sources** and **How was this answered?** to show the topic, the checked sources and the team's written answer the AI started from.
 
 ## File map
 ```

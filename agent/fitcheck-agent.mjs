@@ -214,7 +214,7 @@ const general = [
     fallback: true,
     phrases: [],
     messages: [
-      "Sorry, I didn't catch that. I'm a rule-based bot, so I work best with buttons or short questions about cost, charging, range, models, buying used, insurance or test drives. You can also tap a word in the glossary.",
+      "Sorry, I didn't catch that. I work best with buttons or short questions about cost, charging, range, models, buying used, insurance or test drives. You can also tap a word in the glossary.",
     ],
     suggestions: [START, 'Learn the EV basics first', 'Glossary', 'Talk to a person'],
     polish: false,
