@@ -1,0 +1,59 @@
+{
+  "id": "3a088fae-8b66-5d12-a7b8-cf3a1fbbd372",
+  "name": "models.cybertruck",
+  "auto": true,
+  "contexts": [],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "",
+      "affectedContexts": [],
+      "parameters": [],
+      "messages": [
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "Cybertruck (prices before fees, August 2026): Dual Motor All-Wheel Drive $74,990, Premium All-Wheel Drive $84,990 and Cyberbeast $99,990, with up to 325 miles of range."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "In November 2026 Tesla said it will wind down Cybertruck production around mid-2027, and many deposits will be refunded. For most first-time buyers a Model 3 or Model Y costs far less."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "4",
+          "title": "",
+          "payload": {
+            "suggestions": [
+              "Start the Fit Check",
+              "Compare models",
+              "What will it cost each month?"
+            ]
+          },
+          "textToSpeech": "",
+          "lang": "en",
+          "condition": ""
+        }
+      ],
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

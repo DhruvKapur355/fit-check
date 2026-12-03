@@ -1,12 +1,14 @@
-# Fit Check: an honest, rule-based Tesla chatbot for first-time buyers
+# Fit Check: an honest Tesla chatbot for first-time buyers (rule-based + AI from checked sources)
 
 Fit Check is a two-minute chat that tells first-time car buyers, honestly, whether a Tesla fits their life, which one, and what it would cost each month. It is a student prototype for a Kelley School of Business class project, not affiliated with Tesla.
 
-**It is rule-based.** Every reply is hard-coded in a Dialogflow ES agent; the website only shows what Dialogflow returns. An optional "AI polish" switch (off by default, never used on the Fit Check itself) can reword topic answers using a model on our own PC.
+**How it answers.** Every message goes to a rule-based Dialogflow ES agent first. Then, with **AI answers** on (the default), an AI model on our own PC (Open WebUI) writes the reply using **only our fixed library of checked sources** (`lib/knowledge.js` + the sources in the agent), citing each one. Code checks the answer (`lib/guard.js`): any number, link, car or money term that isn't in the sources gets it rejected, and the rule-based answer shows instead. The Fit Check questions and verdicts are never rewritten. Turn **AI answers** off in the chat to see the exact Dialogflow responses.
+
+**The website** (`public/`) is a showroom-style site: full-screen model sections, Vehicles/Charging/Discover menus, a compare page, a monthly-cost estimate page and a charging calculator. Every figure links to a checked source. There is no sign-in, no checkout and nothing can be ordered. The chatbot opens from the button in the bottom-right corner and introduces itself as Fit Check. Car pictures are original generic drawings, and the site says on every page that it is a student prototype, not Tesla.
 
 ## What's in the agent (`FitCheck-Dialogflow-ES.zip`)
 
-59 intents, 506 training phrases, all with fixed text responses:
+61 intents, 529 training phrases, all with fixed text responses:
 
 | Area | Intents |
 |---|---|
@@ -14,7 +16,7 @@ Fit Check is a two-minute chat that tells first-time car buyers, honestly, wheth
 | EV basics and glossary | ev.basics, glossary.menu, glossary.kwh / range / level2 / supercharger / apr / lease |
 | Cost | ev.why, cost.monthly, cost.overview, cost.tax_credit, cost.charging_vs_gas |
 | Charging and range | charging.basics, charging.no_home, charging.away_from_home, charging.road_trip, range.basics, range.winter |
-| Models, used, money | models.compare, buy.used, used.checklist, battery.warranty, insurance.tips, financing.no_credit, fsd.autopilot |
+| Models, used, money | models.compare, models.cybertruck, models.s_x, buy.used, used.checklist, battery.warranty, insurance.tips, financing.no_credit, fsd.autopilot |
 | Purchase and ownership | testdrive.book, buy.process, maintenance.basics |
 | **The Fit Check** | quiz.start, 7 answer intents, 8 context fallbacks, 9 results |
 
@@ -73,19 +75,27 @@ git push -u origin main
 ```
 1. Create an **empty** GitHub repo first. This folder is already a git repo with a commit.
 2. Go to https://vercel.com/new → import the repo → Framework: **Other**.
-3. **Environment Variables:** `DIALOGFLOW_AGENT_TYPE=es`, `DIALOGFLOW_PROJECT_ID`, and `GOOGLE_CREDENTIALS` (the whole JSON). Add the `LLM_*` vars only if you use AI polish.
+3. **Environment Variables:** `DIALOGFLOW_AGENT_TYPE=es`, `DIALOGFLOW_PROJECT_ID`, and `GOOGLE_CREDENTIALS` (the whole JSON). Add the `LLM_*` vars for AI answers (below). Without them the site works in rule-based mode.
 4. Deploy. Your site is `https://<project-name>.vercel.app`. Rename the project under Settings → General for a nicer URL.
 
-## Optional: AI polish from your PC
+## AI answers from your PC (Open WebUI)
 
-The switch is **off by default**, so a visitor (or a grader) sees pure Dialogflow output unless they turn it on. When it's on:
-- Quiz questions, the welcome message, and fallbacks are never rewritten (the agent marks them `"polish": false`).
-- For other replies, your PC's model rewords the answer and checks it against the sources for that intent.
-- `lib/guard.js` rejects the rewrite if it adds numbers, links, product or money terms, or drops the follow-up question. The original then shows instead.
+The chat's **AI answers** switch is on by default. For each reply:
+1. Dialogflow matches the intent and gives the team's rule-based answer.
+2. Quiz questions, verdicts and the welcome are shown exactly as written (`"polish": false` in the agent).
+3. The site picks up to 5 checked sources: the intent's own sources, then the best matches from the library (`lib/knowledge.js`). If Dialogflow didn't recognise the question, the AI only answers when the library clearly covers it.
+4. Your PC's model writes the answer from those sources only, citing them like [1].
+5. `lib/guard.js` rejects the answer if it adds a number, link, car or money term that isn't in the sources, cites a source that doesn't exist, has no citations, claims to be Tesla, or is too long. The rule-based answer then shows instead, and the "How was this answered?" panel shows why.
+If the PC is offline, the site falls back to rule-based answers automatically.
 
-Setup, either option:
-- **Open WebUI:** `LLM_CHAT_URL=https://<your-open-webui-host>/api/chat/completions`, `LLM_API_KEY=<Open WebUI API key>`, `LLM_MODEL=<model name>`.
-- **Gateway for Ollama:** run `GATEWAY_TOKEN=<long random string> npm run gateway` on the PC and expose port 8787 with Tailscale Funnel or a Cloudflare Tunnel. Then set `LLM_CHAT_URL=https://<tunnel-host>/v1/chat/completions` and `LLM_API_KEY=<GATEWAY_TOKEN>`.
+Setup with **Open WebUI** (in Vercel → Settings → Environment Variables, then redeploy):
+- `LLM_CHAT_URL=https://<your-open-webui-host>/api/chat/completions`
+- `LLM_API_KEY=<Open WebUI API key>` (Open WebUI → Settings → Account → API keys)
+- `LLM_MODEL=<model id exactly as Open WebUI shows it, e.g. llama3.1:8b>`
+
+Your Open WebUI must be reachable from the internet over HTTPS (Tailscale Funnel or a Cloudflare Tunnel). Or use the gateway for plain Ollama: run `GATEWAY_TOKEN=<long random string> npm run gateway` on the PC, expose port 8787, and set `LLM_CHAT_URL=https://<tunnel-host>/v1/chat/completions` and `LLM_API_KEY=<GATEWAY_TOKEN>`.
+
+To add a fact the AI may use, add a source with a short dated excerpt in `agent/fitcheck-agent.mjs` (or `lib/knowledge.js`), then run `npm run build:agent` and `npm test`.
 
 ## Changing the bot
 
@@ -94,14 +104,14 @@ Setup, either option:
 3. Run `npm test`.
 4. Restore the new ZIP in Dialogflow, or run `npm run push:agent`.
 
-Site text and the home-screen buttons are in `public/config.js`.
+Site figures and their sources are in `public/assets/data.js` (keep them in step with the agent's sources). Pages: `index.html`, `compare.html`, `estimate.html`, `charging.html`; the chat widget is `public/assets/chat.js`.
 
 ## Demo script
-1. Show the welcome message → click **Take the Fit Check quiz** → answer the 3 questions → show the result.
+1. Click **Ask Fit Check** (bottom right). It introduces itself → **Start the Fit Check** → answer up to 4 questions → show the verdict card.
 2. Open **How was this answered?** It shows the matched Dialogflow intent and the exact hard-coded response.
 3. Type something mid-quiz like "purple elephant". The quiz fallback asks the same question again (the context is kept).
 4. Ask an off-topic question. The Default Fallback answers.
-5. Optional: turn on AI polish and compare the reworded answer with the original in the details panel.
+5. Ask "how much is a Cybertruck?" with AI answers on. Open **sources** and **How was this answered?** to show the intent, the checked sources and the team's rule-based answer. Turn AI answers off and ask again to show the exact Dialogflow reply.
 
 ## File map
 ```
@@ -110,8 +120,8 @@ agent/build-agent.mjs      builds FitCheck-Dialogflow-ES.zip + data/sources.js
 agent/push-agent.mjs       backup uploader (Dialogflow API)
 FitCheck-Dialogflow-ES.zip import this into Dialogflow ES
 api/chat.js, api/health.js Vercel serverless functions
-lib/                       pipeline, Dialogflow client, local simulator, optional LLM + guardrails
-public/                    the website
+lib/                       pipeline, Dialogflow client, source library, local simulator, LLM + guardrails
+public/                    the website (pages + assets/: site, chat widget, data, car drawings)
 pc-gateway/                optional token-protected proxy for Ollama
 tests/                     npm test
 ```

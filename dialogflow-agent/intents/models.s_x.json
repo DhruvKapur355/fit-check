@@ -1,0 +1,59 @@
+{
+  "id": "c7af5609-d73c-59fb-ae2e-25bd8512d41b",
+  "name": "models.s_x",
+  "auto": true,
+  "contexts": [],
+  "responses": [
+    {
+      "resetContexts": false,
+      "action": "",
+      "affectedContexts": [],
+      "parameters": [],
+      "messages": [
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "The Model S and Model X have been discontinued, and the remaining cars cost $15,000 more. Prices including destination: Model S from $111,380 (410 miles) and Model X from $116,380 (352 miles, seats 7)."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "0",
+          "title": "",
+          "textToSpeech": "",
+          "lang": "en",
+          "speech": [
+            "For a first car, a Model 3 or Model Y costs far less each month. The Fit Check can tell you which one fits."
+          ],
+          "condition": ""
+        },
+        {
+          "type": "4",
+          "title": "",
+          "payload": {
+            "suggestions": [
+              "Start the Fit Check",
+              "Compare models",
+              "What will it cost each month?"
+            ]
+          },
+          "textToSpeech": "",
+          "lang": "en",
+          "condition": ""
+        }
+      ],
+      "speech": []
+    }
+  ],
+  "priority": 500000,
+  "webhookUsed": false,
+  "webhookForSlotFilling": false,
+  "fallbackIntent": false,
+  "events": [],
+  "conditionalResponses": [],
+  "condition": "",
+  "conditionalFollowupEvents": []
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Charging | Fit Check</title>
+  <meta name="description" content="What charging an electric car costs at home and on the road, with checked sources. Student prototype, not Tesla." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171a20'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/chat.css" />
+  <script src="/assets/cars.js"></script>
+  <script src="/assets/data.js"></script>
+</head>
+<body data-solid-nav>
+  <main class="page">
+    <div class="page-head">
+      <h1>Charging</h1>
+      <p>Where you sleep matters more than anything else. Here is what charging really costs, from our checked sources.</p>
+    </div>
+    <div class="charge-grid">
+      <div class="charge-card" id="home">
+        <svg class="ico" viewBox="0 0 48 48"><path d="M8 22L24 9l16 13v17H8z"/><path d="M20 39V28h8v11"/></svg>
+        <h3>Home charging</h3>
+        <div class="stat" id="homeStat"></div>
+        <p>per kWh, the 2026 U.S. average home rate<span data-cite="electricity"></span>.</p>
+        <p>A regular outlet (Level 1) adds about 2-5 miles of range per hour. A 240-volt Level 2 charger adds about 10-20<span data-cite="dot"></span>.</p>
+        <p>A Level 2 unit costs about $400-1,000 plus installation<span data-cite="feg"></span>.</p>
+        <button class="btn btn-outline btn-sm" data-ask="Charging at home">Ask about home charging</button>
+      </div>
+      <div class="charge-card" id="super">
+        <svg class="ico" viewBox="0 0 48 48"><path d="M27 5L11 27h12l-3 16 17-23H25z"/></svg>
+        <h3>Supercharging</h3>
+        <div class="stat" id="superStat"></div>
+        <p>per kWh on average in Q3 2026, for members and non-members<span data-cite="superchargerPrice"></span>.</p>
+        <p>DC fast charging adds about 180-240 miles per hour and reaches 80% in about 20 minutes to an hour<span data-cite="dot"></span>.</p>
+        <button class="btn btn-outline btn-sm" data-ask="Road trips">Ask about road trips</button>
+      </div>
+      <div class="charge-card">
+        <svg class="ico" viewBox="0 0 48 48"><path d="M24 6v6M24 36v6M6 24h6M36 24h6"/><circle cx="24" cy="24" r="9"/></svg>
+        <h3>Winter range</h3>
+        <div class="stat">-39%</div>
+        <p>average range loss in AAA's 2026 test at 20°F with the heat on<span data-cite="aaa"></span>.</p>
+        <p>Plan for shorter range in cold months, especially if you can't charge at home.</p>
+        <button class="btn btn-outline btn-sm" data-ask="Winter range">Ask about winter</button>
+      </div>
+    </div>
+
+    <div class="calc" id="calc">
+      <div>
+        <h2 class="section-title">Charging calculator</h2>
+        <div class="field"><label for="cMiles">Miles per month <b id="cMilesOut"></b></label><input type="range" id="cMiles" min="200" max="3000" step="100" value="1000" /></div>
+        <div class="field"><label for="cHome">Charged at home <b id="cHomeOut"></b></label><input type="range" id="cHome" min="0" max="100" step="10" value="100" /></div>
+        <p class="disclaim" id="cNote"></p>
+      </div>
+      <div class="out">
+        <b id="cOut"></b><span>a month to charge</span>
+        <p id="cGas" style="margin-top:16px;color:#393c41"></p>
+        <button class="btn btn-primary" data-ask="No home charging" style="margin-top:8px">No home charging?</button>
+      </div>
+    </div>
+  </main>
+  <footer class="foot" id="foot"></footer>
+  <script src="/assets/site.js"></script>
+  <script src="/assets/chat.js"></script>
+  <script>
+    const A = FC.ASSUME; const $ = (id) => document.getElementById(id);
+    document.querySelectorAll('[data-cite]').forEach((el) => { el.outerHTML = FC.cite(el.dataset.cite); });
+    $('homeStat').textContent = `${Math.round(A.homeRate * 100)}¢`;
+    $('superStat').textContent = `${(A.superMin * 100).toFixed(1)}-${(A.superMax * 100).toFixed(1)}¢`;
+    function calc() {
+      const miles = Number($('cMiles').value); const home = Number($('cHome').value) / 100;
+      const kwh = miles / 100 * A.kwhPer100;
+      const lo = kwh * (home * A.homeRate + (1 - home) * A.superMin);
+      const hi = kwh * (home * A.homeRate + (1 - home) * A.superMax);
+      $('cMilesOut').textContent = miles.toLocaleString(); $('cHomeOut').textContent = Math.round(home * 100) + '%';
+      $('cOut').textContent = Math.round(lo) === Math.round(hi) ? FC.money(lo) : `${FC.money(lo)}-${FC.money(hi).slice(1)}`;
+      $('cGas').innerHTML = `A 30-mpg gas car: about <b>${FC.money(miles / A.gasMpg * A.gasPrice)}</b> in gas${FC.cite('gas')}`;
+      $('cNote').innerHTML = `Uses ${A.kwhPer100} kWh per 100 miles${FC.cite('efficiency')}. Real use is higher in winter and at highway speeds.`;
+    }
+    ['cMiles', 'cHome'].forEach((id) => $(id).addEventListener('input', calc)); calc();
+  </script>
+</body>
+</html>

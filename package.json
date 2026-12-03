@@ -2,7 +2,7 @@
   "name": "fit-check",
   "version": "1.0.0",
   "private": true,
-  "description": "Fit Check - a rule-based Dialogflow ES chatbot that helps college students decide if an EV fits, with optional local-LLM polish.",
+  "description": "Fit Check - a Dialogflow ES chatbot whose answers are written by a local AI from a fixed set of checked sources, on a showroom-style site.",
   "type": "module",
   "engines": {
     "node": ">=18"

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Monthly Cost Estimate | Fit Check</title>
+  <meta name="description" content="Estimate the monthly cost of a Model 3 or Model Y: payment, charging and insurance, with checked sources. Student prototype, not Tesla." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171a20'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/chat.css" />
+  <script src="/assets/cars.js"></script>
+  <script src="/assets/data.js"></script>
+</head>
+<body data-solid-nav>
+  <main class="studio">
+    <div class="studio-view">
+      <div class="telemetry" id="tele"></div>
+      <div class="car-wrap" id="carView"></div>
+      <p class="caption">Illustration only. Paint colours are for looks and are not priced.</p>
+    </div>
+    <aside class="rail" aria-label="Estimate options">
+      <h1 id="mName">Model 3</h1>
+      <p class="lead">Monthly cost estimate</p>
+      <div class="seg" role="group" aria-label="Model">
+        <button type="button" data-model="model3">Model 3</button>
+        <button type="button" data-model="modelY">Model Y</button>
+      </div>
+      <h3>Trim</h3>
+      <div id="trims"></div>
+      <h3>Paint</h3>
+      <div class="swatches" id="swatches"></div>
+      <div class="swatch-name" id="swName"></div>
+      <h3>Payment</h3>
+      <div class="seg" role="group" aria-label="Payment">
+        <button type="button" data-pay="finance">Finance</button>
+        <button type="button" data-pay="cash">Cash</button>
+      </div>
+      <div id="financeFields">
+        <div class="field"><label for="down">Down payment <b id="downOut"></b></label><input type="range" id="down" min="0" max="50" step="5" value="10" /></div>
+        <div class="field"><label for="term">Loan term</label><select id="term"><option>36</option><option>48</option><option selected>60</option><option>72</option></select></div>
+        <div class="field"><label for="apr">APR (%) <b id="aprNote"></b></label><input type="number" id="apr" min="0" max="30" step="0.01" /></div>
+      </div>
+      <h3>Driving</h3>
+      <div class="field"><label for="miles">Miles per month <b id="milesOut"></b></label><input type="range" id="miles" min="200" max="3000" step="100" value="1000" /></div>
+      <div class="field"><label for="home">Charged at home <b id="homeOut"></b></label><input type="range" id="home" min="0" max="100" step="10" value="100" /></div>
+      <div class="summary" id="summary"></div>
+      <p class="disclaim" id="disclaim"></p>
+      <button class="btn btn-primary" id="askBtn" type="button">Ask Fit Check about this</button>
+      <a class="btn btn-outline" href="/compare.html">Compare models</a>
+    </aside>
+  </main>
+  <div class="pricebar"><span>Est. monthly</span><b id="barTotal"></b></div>
+  <footer class="foot" id="foot"></footer>
+  <script src="/assets/site.js"></script>
+  <script src="/assets/chat.js"></script>
+  <script>
+    const A = FC.ASSUME;
+    const PAINTS = [
+      { name: 'Silver', hex: '#c9ccd0' }, { name: 'White', hex: '#f2f3f5' }, { name: 'Black', hex: '#1b1d21' },
+      { name: 'Deep blue', hex: '#2f4a8a' }, { name: 'Red', hex: '#a3162a' }, { name: 'Grey', hex: '#6b6e73' },
+    ];
+    const q = new URLSearchParams(location.search);
+    const st = { model: ['model3', 'modelY'].includes(q.get('model')) ? q.get('model') : 'model3', trim: 0, paint: 0, pay: 'finance' };
+    const m0 = FC.MODELS[st.model]; const ti = m0.trims.findIndex((t) => t.id === q.get('trim')); if (ti >= 0) st.trim = ti;
+    const $ = (id) => document.getElementById(id);
+    $('apr').value = A.aprNew;
+    $('aprNote').innerHTML = `avg. new-car rate${FC.cite('loanRates')}`;
+    $('swatches').innerHTML = PAINTS.map((p, i) => `<button type="button" class="swatch" style="background:${p.hex}" data-paint="${i}" aria-label="${p.name}"></button>`).join('');
+
+    function payment(principal, aprPct, n) {
+      const r = aprPct / 100 / 12;
+      return r ? principal * r / (1 - Math.pow(1 + r, -n)) : principal / n;
+    }
+    function draw() {
+      const m = FC.MODELS[st.model]; const t = m.trims[st.trim]; const paint = PAINTS[st.paint];
+      $('mName').textContent = m.name;
+      document.querySelectorAll('[data-model]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.model === st.model)));
+      document.querySelectorAll('[data-pay]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pay === st.pay)));
+      document.querySelectorAll('[data-paint]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.paint) === st.paint)));
+      $('swName').textContent = paint.name;
+      $('carView').innerHTML = FC.car({ type: m.type, paint: paint.hex });
+      $('tele').innerHTML = `
+        <div><b>${t.range ? t.range + ' mi' : 'n/a'}</b><span>Range (EPA est.)</span></div>
+        <div><b>${t.zero60 ? t.zero60 + ' s' : 'n/a'}</b><span>0-60 mph</span></div>
+        <div><b>${t.seats || m.seats}</b><span>Seats</span></div>`;
+      $('trims').innerHTML = m.trims.map((x, i) => `
+        <button type="button" class="trim" data-trim="${i}" aria-pressed="${i === st.trim}">
+          <span class="row"><span>${x.name}</span><span>${FC.money(x.price)}</span></span>
+          <span class="meta"><span>${x.range ? x.range + ' mi' : 'Range n/a'}</span><span>${x.zero60 ? x.zero60 + ' s 0-60' : ''}</span><span>${x.drive}</span></span>
+        </button>`).join('');
+      $('trims').querySelectorAll('[data-trim]').forEach((b) => b.addEventListener('click', () => { st.trim = Number(b.dataset.trim); draw(); }));
+      $('financeFields').hidden = st.pay !== 'finance';
+
+      const price = t.price + FC.FEES;
+      const downPct = Number($('down').value); const n = Number($('term').value); const apr = Math.max(0, Number($('apr').value) || 0);
+      const miles = Number($('miles').value); const homePct = Number($('home').value) / 100;
+      $('downOut').textContent = `${downPct}% · ${FC.money(price * downPct / 100)}`;
+      $('milesOut').textContent = miles.toLocaleString();
+      $('homeOut').textContent = `${Math.round(homePct * 100)}%`;
+      const kwh = miles / 100 * A.kwhPer100;
+      const chargeLo = kwh * (homePct * A.homeRate + (1 - homePct) * A.superMin);
+      const chargeHi = kwh * (homePct * A.homeRate + (1 - homePct) * A.superMax);
+      const pay = st.pay === 'finance' ? payment(price * (1 - downPct / 100), apr, n) : 0;
+      const ins = m.insurance;
+      const lo = pay + chargeLo + ins; const hi = pay + chargeHi + ins;
+      const gas = miles / A.gasMpg * A.gasPrice;
+      const total = Math.round(lo) === Math.round(hi) ? FC.money(lo) : `${FC.money(lo)}-${FC.money(hi).slice(1)}`;
+      const charge = Math.round(chargeLo) === Math.round(chargeHi) ? FC.money(chargeLo) : `${FC.money(chargeLo)}-${FC.money(chargeHi).slice(1)}`;
+      $('summary').innerHTML = `
+        <div class="big"><span>Est. monthly cost</span><b>${total}</b></div>
+        <table>
+          <tr><td>Price with fees${FC.cite(m.src[0])}</td><td>${FC.money(price)}</td></tr>
+          ${st.pay === 'finance' ? `<tr><td>Loan payment (${n} mo)</td><td>${FC.money(pay)}</td></tr>` : '<tr><td>Paid in cash</td><td>$0/mo</td></tr>'}
+          <tr><td>Charging${FC.cite('electricity')}${homePct < 1 ? FC.cite('superchargerPrice') : ''}</td><td>${charge}</td></tr>
+          <tr><td>Insurance (avg. full coverage)${FC.cite('insuranceAvg')}</td><td>${FC.money(ins)}</td></tr>
+        </table>
+        <p class="gas">The same miles in a 30-mpg gas car: about <b>${FC.money(gas)}</b> a month in gas${FC.cite('gas')}.</p>`;
+      $('barTotal').textContent = total;
+      $('disclaim').innerHTML = `Estimate only, not a quote or an offer. Uses ${A.kwhPer100} kWh per 100 miles${FC.cite('efficiency')}, ${Math.round(A.homeRate * 100)}¢ per kWh at home and ${Math.round(A.superMin * 100)}-${Math.round(A.superMax * 100)}¢ at Superchargers. Insurance is a national average; drivers under 25 often pay more. Nothing can be ordered on this site.`;
+      st.summary = `${m.name} ${t.name}: about ${total} a month`;
+    }
+    document.querySelectorAll('[data-model]').forEach((b) => b.addEventListener('click', () => { st.model = b.dataset.model; st.trim = 0; draw(); }));
+    document.querySelectorAll('[data-pay]').forEach((b) => b.addEventListener('click', () => { st.pay = b.dataset.pay; draw(); }));
+    $('swatches').addEventListener('click', (e) => { const b = e.target.closest('[data-paint]'); if (b) { st.paint = Number(b.dataset.paint); draw(); } });
+    ['down', 'term', 'apr', 'miles', 'home'].forEach((id) => $(id).addEventListener('input', draw));
+    $('askBtn').addEventListener('click', () => FitCheckChat.ask('What will it cost each month?'));
+    draw();
+  </script>
+</body>
+</html>

@@ -2,7 +2,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import vm from 'node:vm';
 import { mockDetectIntent, resetMockSessions } from '../lib/mock-dialogflow.js';
 import { INTENTS } from '../agent/fitcheck-agent.mjs';
 
@@ -13,11 +12,23 @@ const say = (s, text) => mockDetectIntent(text, s);
 const QUIZ_CHIPS = new Set(['I can plug in at home', 'No plug where I live', 'Yes, a Supercharger is close', 'No Supercharger nearby',
   'Mostly just me', 'Family, friends or gear', 'Used, lower payment', 'New, higher payment']);
 
-test('every menu, topic and glossary button lands on a real intent from a fresh chat', () => {
-  const sandbox = { window: {} };
-  vm.runInNewContext(fs.readFileSync(new URL('../public/config.js', import.meta.url), 'utf8'), sandbox);
-  const cfg = sandbox.window.FIT_CHECK;
-  const chips = new Set([...cfg.suggestions, ...cfg.nav.map((x) => x.ask), ...INTENTS.flatMap((i) => i.suggestions)]);
+// Every data-ask button and ask('...') link on every page of the site.
+function siteButtons() {
+  const dir = new URL('../public/', import.meta.url);
+  const files = [...fs.readdirSync(dir).filter((f) => f.endsWith('.html')).map((f) => new URL(f, dir)), new URL('assets/site.js', dir)];
+  const out = new Set();
+  for (const f of files) {
+    const text = fs.readFileSync(f, 'utf8');
+    for (const m of text.matchAll(/data-ask="([^"$]+)"/g)) out.add(m[1]);
+    for (const m of text.matchAll(/\bask\('([^']+)'\)/g)) out.add(m[1]);
+  }
+  for (const name of ['Model 3', 'Model Y', 'Cybertruck', 'Model S', 'Model X']) out.add(`Tell me about the ${name}`); // compare page
+  return out;
+}
+
+test('every button on the site and in the bot lands on a real intent from a fresh chat', () => {
+  const chips = new Set([...siteButtons(), ...INTENTS.flatMap((i) => i.suggestions)]);
+  assert.ok(chips.size > 30);
   for (const chip of chips) {
     if (QUIZ_CHIPS.has(chip)) continue;
     const r = say(session(), chip);

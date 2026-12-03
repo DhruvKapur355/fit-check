@@ -13,6 +13,32 @@
     "updated": 0
   },
   {
+    "id": "0c15485a-bcbd-53ac-a276-7dbcbd64bf0e",
+    "data": [
+      {
+        "text": "no home charging",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "a4dbb145-d2e0-542f-a53b-40ad3b42983f",
+    "data": [
+      {
+        "text": "No home charging?",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
     "id": "b94dfcef-89b4-5379-a5aa-acecf1487af7",
     "data": [
       {

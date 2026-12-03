@@ -1,94 +1,127 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { handleChat } from '../lib/pipeline.js';
-import { checkPolished } from '../lib/guard.js';
+import { checkAnswer } from '../lib/guard.js';
 import { normalize } from '../lib/dialogflow.js';
-import { parseLLMJson } from '../lib/llm.js';
+import { cleanAnswer, buildMessages } from '../lib/llm.js';
 import { getSources } from '../lib/sources.js';
+import { sourcesFor, searchSources } from '../lib/knowledge.js';
 import { getConfig } from '../lib/config.js';
 
 const guard = getConfig().guard;
-const SRC = [{ id: 1, title: 'Home charging', url: 'https://example.com/a', excerpt: 'Level 2 charging uses a 240-volt circuit and is faster than Level 1.' }];
+const SRC = [{ title: 'Home charging', url: 'https://example.com/a', excerpt: 'Level 2 charging uses a 240-volt circuit and is faster than Level 1.' }];
 
 const df = (over = {}) => ({
-  engine: 'test', intent: 'charging.home', page: null, confidence: 0.9, isFallback: false,
+  engine: 'test', intent: 'charging.basics', page: null, confidence: 0.9, isFallback: false,
   matchType: 'INTENT', text: 'Most owners charge at home. Do you have a garage?', payload: null, parameters: {}, ...over,
 });
-const llmReturning = (obj) => async () => JSON.stringify(obj);
 const deps = (over = {}) => ({
   detectIntent: async () => df(),
   getSources: () => SRC,
   llmConfigured: () => true,
-  callLLM: llmReturning({ polished: 'Most owners charge at home, and a Level 2 setup on a 240-volt circuit is faster [1]. Do you have a garage?', verdict: 'supported', claims: [], notes: '' }),
+  callLLM: async () => 'Most owners charge at home, and a Level 2 setup on a 240-volt circuit is faster [1].',
   ...over,
 });
 
-test('applies a grounded polish', async () => {
+test('the AI writes the answer from checked sources', async () => {
   const r = await handleChat({ message: 'how do I charge', sessionId: 's' }, deps());
-  assert.equal(r.polish.status, 'applied');
+  assert.equal(r.ai.status, 'applied');
+  assert.equal(r.answeredBy, 'ai-from-checked-sources');
   assert.match(r.answer, /240-volt/);
-  assert.equal(r.ruleBased.text, 'Most owners charge at home. Do you have a garage?');
+  assert.equal(r.sources[0].title, 'Home charging');
+  assert.deepEqual(r.cited, [1]);
+  assert.equal(r.ruleBased.text, df().text);
 });
 
-test('fallback intents never reach the LLM', async () => {
+test('AI off returns the exact Dialogflow text (teacher test mode)', async () => {
   let called = false;
-  const r = await handleChat({ message: 'what is the meaning of life', sessionId: 's' }, deps({
-    detectIntent: async () => df({ isFallback: true, intent: 'Default Fallback Intent', text: "Sorry, I didn't get that." }),
-    callLLM: async () => { called = true; return '{}'; },
-  }));
+  const r = await handleChat({ message: 'x', sessionId: 's', ai: false }, deps({ callLLM: async () => { called = true; return ''; } }));
   assert.equal(called, false);
-  assert.equal(r.polish.status, 'skipped');
-  assert.equal(r.answer, "Sorry, I didn't get that.");
-});
-
-test('polish off returns raw Dialogflow text', async () => {
-  const r = await handleChat({ message: 'x', sessionId: 's', polish: false }, deps());
-  assert.equal(r.polish.status, 'off');
+  assert.equal(r.ai.status, 'off');
   assert.equal(r.answer, df().text);
 });
 
-test('payload polish:false is respected', async () => {
-  const r = await handleChat({ message: 'x', sessionId: 's' }, deps({ detectIntent: async () => df({ payload: { polish: false } }) }));
-  assert.equal(r.polish.status, 'skipped');
+test('Fit Check questions and verdicts are never rewritten', async () => {
+  let called = false;
+  const r = await handleChat({ message: 'A', sessionId: 's' }, deps({
+    detectIntent: async () => df({ intent: 'quiz.q1.home', payload: { polish: false } }),
+    callLLM: async () => { called = true; return ''; },
+  }));
+  assert.equal(called, false);
+  assert.equal(r.ai.status, 'skipped');
+});
+
+test('off-topic questions Dialogflow misses never reach the AI', async () => {
+  let called = false;
+  const r = await handleChat({ message: 'best pizza recipe', sessionId: 's' }, deps({
+    detectIntent: async () => df({ isFallback: true, intent: 'Default Fallback Intent', text: "Sorry, I didn't catch that." }),
+    getSources: () => [],
+    callLLM: async () => { called = true; return ''; },
+  }));
+  assert.equal(called, false);
+  assert.equal(r.answer, "Sorry, I didn't catch that.");
+});
+
+test('a question Dialogflow misses but the sources cover gets an AI answer', async () => {
+  let prompt = '';
+  const r = await handleChat({ message: 'how much is a cybertruck now', sessionId: 's' }, deps({
+    detectIntent: async () => df({ isFallback: true, intent: 'Default Fallback Intent', text: "Sorry, I didn't catch that." }),
+    getSources: () => [],
+    callLLM: async (m) => { prompt = m[1].content; return 'The Cybertruck Dual-Motor AWD rose to $74,990 in August 2026 [1].'; },
+  }));
+  assert.match(prompt, /Cybertruck/);
+  assert.equal(r.ai.status, 'applied');
 });
 
 test('invented numbers are rejected', async () => {
-  const r = await handleChat({ message: 'x', sessionId: 's' }, deps({
-    callLLM: llmReturning({ polished: 'A home charger costs about $1,200. Do you have a garage?', verdict: 'supported', claims: [] }),
-  }));
-  assert.equal(r.polish.status, 'rejected');
+  const r = await handleChat({ message: 'x', sessionId: 's' }, deps({ callLLM: async () => 'A home charger costs about $1,200 [1].' }));
+  assert.equal(r.ai.status, 'rejected');
   assert.equal(r.answer, df().text);
-  assert.match(r.polish.reason, /1200/);
+  assert.match(r.ai.reason, /1200/);
 });
 
 test('invented product names are rejected', async () => {
-  const r = await handleChat({ message: 'x', sessionId: 's' }, deps({
-    callLLM: llmReturning({ polished: 'Most owners charge at home, and Superchargers help on trips. Do you have a garage?', verdict: 'supported', claims: [] }),
-  }));
-  assert.equal(r.polish.status, 'rejected');
+  const r = await handleChat({ message: 'x', sessionId: 's' }, deps({ callLLM: async () => 'Charge at home, and use the Cybertruck for trips [1].' }));
+  assert.equal(r.ai.status, 'rejected');
 });
 
-test('dropping the follow-up question is rejected', async () => {
-  const r = await handleChat({ message: 'x', sessionId: 's' }, deps({
-    callLLM: llmReturning({ polished: 'Most owners charge at home.', verdict: 'supported', claims: [] }),
-  }));
-  assert.equal(r.polish.status, 'rejected');
+test('answers without citations are rejected', async () => {
+  const r = await handleChat({ message: 'x', sessionId: 's' }, deps({ callLLM: async () => 'Most owners charge at home on a 240-volt circuit.' }));
+  assert.equal(r.ai.status, 'rejected');
 });
 
-test('LLM offline falls back to Dialogflow', async () => {
+test('links and fake citations are rejected', () => {
+  const sources = [{ id: 1, title: 'A', excerpt: 'x' }];
+  assert.equal(checkAnswer({ answer: 'See https://tesla.com [1].', sources, guard }).ok, false);
+  assert.equal(checkAnswer({ answer: 'Charging is faster at home [3].', sources, guard }).ok, false);
+  assert.equal(checkAnswer({ answer: "I'm Tesla's assistant [1].", sources, guard }).ok, false);
+});
+
+test('PC offline falls back to Dialogflow', async () => {
   const r = await handleChat({ message: 'x', sessionId: 's' }, deps({ callLLM: async () => { throw new Error('ECONNREFUSED'); } }));
-  assert.equal(r.polish.status, 'unavailable');
+  assert.equal(r.ai.status, 'unavailable');
   assert.equal(r.answer, df().text);
 });
 
-test('bad citation numbers are rejected', () => {
-  const c = checkPolished({ polished: 'Faster at home [3]. Do you have a garage?', ruleText: df().text, userMessage: 'x', sources: SRC, guard });
-  assert.equal(c.ok, false);
+test('cleans thinking blocks and markdown from the model', () => {
+  assert.equal(cleanAnswer('<think>hmm</think>Answer: **Yes**, it fits [1].'), 'Yes, it fits [1].');
+  assert.equal(cleanAnswer('* one\n* two'), '- one\n- two');
 });
 
-test('parses JSON wrapped in prose / think tags', () => {
-  const p = parseLLMJson('<think>hmm</think>Sure! {"polished":"Hi?","verdict":"supported","claims":[]}');
-  assert.equal(p.polished, 'Hi?');
+test('prompt contains only the numbered checked sources', () => {
+  const m = buildMessages({ bot: getConfig().bot, userMessage: 'q', df: df(), sources: [{ id: 1, title: 'T', excerpt: 'E' }] });
+  assert.match(m[0].content, /ONLY the CHECKED SOURCES/);
+  assert.match(m[1].content, /\[1\] T\nE/);
+});
+
+test('library search finds the right sources', () => {
+  assert.equal(searchSources('how much is a cybertruck')[0].source.key.startsWith('cybertruck'), true);
+  assert.equal(searchSources('is the model x still sold')[0].source.key, 'modelSX');
+  assert.equal(searchSources('pizza recipe').length, 0);
+  const { sources } = sourcesFor({ intentSources: SRC, question: 'insurance for students' });
+  assert.equal(sources[0].title, 'Home charging');
+  assert.ok(sources.some((s) => /insurance/i.test(s.title)));
+  assert.deepEqual(sources.map((s) => s.id), sources.map((_, i) => i + 1));
 });
 
 test('normalizes ES and CX responses', () => {

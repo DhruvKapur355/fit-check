@@ -105,6 +105,31 @@ export const SOURCES = {
 
 // New sources added in the November 2026 rebuild (monthly cost cards, glossary, charging away from home)
 Object.assign(SOURCES, {
+  cybertruck: {
+    title: 'Tesla raises Cybertruck prices again in the US (August 2026) - electrive',
+    url: 'https://electrive.com/2026/08/26/tesla-raises-cybertruck-prices-again-in-the-us',
+    excerpt: 'In August 2026 Tesla raised the Cybertruck Dual-Motor AWD from $69,990 to $74,990 and the Premium AWD from $79,990 to $84,990. The range-topping Cyberbeast stayed at $99,990.',
+  },
+  cybertruckSpecs: {
+    title: '2026 Tesla Cybertruck pricing and range - Cars.com',
+    url: 'https://www.cars.com/research/tesla-cybertruck-2026/',
+    excerpt: 'The 2026 Cybertruck comes in three trims: Dual Motor All-Wheel Drive and Premium All-Wheel Drive, each with 325 miles of range, and the Cyberbeast with 320 miles.',
+  },
+  cybertruckEnd: {
+    title: 'Tesla to refund many Cybertruck deposits (November 2026) - Reuters via NST',
+    url: 'https://www.nst.com.my/amp/news-cars-bikes-trucks/2026/11/1574002/tesla-refund-many-cybertruck-deposits-demand-exceeds',
+    excerpt: 'In November 2026 Tesla said it will wind down Cybertruck production at its Texas factory around mid-2027 to make room for Cybercab production, and will refund deposits for many customers whose orders cannot be built before the line closes.',
+  },
+  modelSX: {
+    title: 'Discontinued Tesla Model S and Model X now more expensive - Cars.com',
+    url: 'https://www.cars.com/articles/discontinued-tesla-model-s-model-x-now-significantly-more-expensive-523441/',
+    excerpt: 'The Model S and Model X have been discontinued, and the remaining cars cost $15,000 more. Prices include destination. Model S: $111,380, 410 miles, 0-60 mph in 3.1 seconds; Model S Plaid: $126,380, 368 miles, 1.99 seconds. Model X: $116,380, 352 miles, 3.8 seconds, seats 7; Model X Plaid: $131,380, 335 miles, 2.5 seconds, seats 6.',
+  },
+  modelY: {
+    title: 'Tesla Model Y US lineup, November 2026 - Electrek',
+    url: 'https://electrek.co/2026/11/13/tesla-kills-41990-model-y-awd-configurator/',
+    excerpt: "As of November 13, 2026, Tesla's US Model Y lineup (prices before destination fee): Model Y Rear-Wheel Drive $39,990, 348 miles EPA range, 0-60 mph in 6.8 seconds; Premium Rear-Wheel Drive $45,990, 355 miles, 5.4 seconds; Premium All-Wheel Drive $49,990, 327 miles, 4.3 seconds; Performance $57,990; Model Y L Premium (six seats) $61,990. The $41,990 base all-wheel-drive Model Y was removed.",
+  },
   usedM3: {
     title: 'Used Tesla Model 3 prices, November 2026 - CarWhere',
     url: 'https://www.carwhere.com/used-car-prices/tesla/model-3',
@@ -212,9 +237,9 @@ const general = [
 const GLOSSARY_CHIPS = ['kWh', 'Range (EPA)', 'Level 2 charger', 'Supercharger', 'APR', 'Lease'];
 const basics = [
   faq('ev.basics', ['learn the EV basics first', 'EV basics', 'teach me about electric cars', 'how do electric cars work', "I'm new to EVs", 'explain EVs to me', 'beginner guide', 'what should I know about EVs', 'basics'], [
-    'Three things to know first:\n1. Charging: most owners charge at home overnight. A regular outlet adds about 2-5 miles of range per hour; a 240-volt charger adds about 10-20.\n2. Range: the 2026 Model 3 and Model Y Standard are EPA-rated at up to 321 miles, and cold weather can cut that by over a third.\n3. Cost: think monthly, with payment, charging and insurance together.',
+    'Three things to know first:\n1. Charging: most owners charge at home overnight. A regular outlet adds about 2-5 miles of range per hour; a 240-volt charger adds about 10-20.\n2. Range: the base Model 3 is EPA-rated at up to 321 miles and the base Model Y at up to 348, and cold weather can cut that by over a third.\n3. Cost: think monthly, with payment, charging and insurance together.',
     'If a word sounds like jargon, tap the glossary. When you are ready, start the Fit Check.',
-  ], { suggestions: ['Glossary', START, 'Charging at home', 'Compare models'], sources: ['dot', 'range', 'aaa'] }),
+  ], { suggestions: ['Glossary', START, 'Charging at home', 'Compare models'], sources: ['dot', 'range', 'modelY', 'aaa'] }),
   faq('glossary.menu', ['glossary', 'what does that word mean', 'explain a word', 'jargon', 'I do not understand the terms', 'define a term', 'word list', 'what do these words mean'], [
     'Tap a word and I will explain it in plain English.',
   ], { suggestions: GLOSSARY_CHIPS }),
@@ -222,8 +247,8 @@ const basics = [
     'A kWh (kilowatt-hour) is a unit of energy, like a gallon for electricity. A 2026 Model 3 or Model Y Standard uses about 24 kWh to drive 100 miles. At the 2026 average home price of about 18 cents per kWh, 100 miles costs about $4.30.',
   ], { suggestions: ['Glossary', 'What will it cost each month?'], sources: ['efficiency', 'electricity'] }),
   faq('glossary.range', ['Range (EPA)', 'what is EPA range', 'what does range mean', 'EPA rating', 'what is range', 'is the EPA range real', 'WLTP'], [
-    'Range is how far a full battery goes. The EPA rating is the official U.S. test number: up to 321 miles for the 2026 Model 3 and Model Y Standard. Real range is lower at highway speeds and in the cold.',
-  ], { suggestions: ['Glossary', 'Winter range'], sources: ['range', 'aaa'] }),
+    'Range is how far a full battery goes. The EPA rating is the official U.S. test number: up to 321 miles for the base Model 3 and 348 for the base Model Y. Real range is lower at highway speeds and in the cold.',
+  ], { suggestions: ['Glossary', 'Winter range'], sources: ['range', 'modelY', 'aaa'] }),
   faq('glossary.level2', ['Level 2 charger', 'what is Level 2', 'what is Level 1', 'what is a Level 2 charger', 'difference between Level 1 and Level 2', '240 volt charger', 'wall charger'], [
     'A Level 2 charger runs on 240 volts, like a dryer outlet, and adds about 10-20 miles of range per hour. A regular 120-volt outlet (Level 1) adds about 2-5. A home Level 2 unit usually costs about $400 to $1,000 plus installation.',
   ], { suggestions: ['Glossary', 'Charging at home'], sources: ['dot', 'feg'] }),
@@ -270,7 +295,7 @@ const journey = [
     'A home Level 2 unit usually costs about $400 to $1,000 plus installation. Do you have a place to plug in where you park at night?',
   ], { suggestions: ['No plug where I live', 'Charging away from home', START], sources: ['dot', 'feg'] }),
 
-  faq('charging.no_home', ['no plug where I live', 'I live in an apartment', "I don't have a garage", 'can I own an EV without home charging', 'no place to charge at home', 'apartment charging', 'how do I charge if I rent', 'street parking only', 'my landlord does not have chargers', 'I rent with no parking'], [
+  faq('charging.no_home', ['no plug where I live', 'no home charging', 'No home charging?', 'I live in an apartment', "I don't have a garage", 'can I own an EV without home charging', 'no place to charge at home', 'apartment charging', 'how do I charge if I rent', 'street parking only', 'my landlord does not have chargers', 'I rent with no parking'], [
     "You can own an EV without a garage, but it takes planning:\n1. Ask your landlord if there's an outlet or charger you can use. Even a regular 120V outlet helps.\n2. Look for chargers at work or school.\n3. Use public Level 2 chargers while you shop or work out.\n4. Use Superchargers for quick top-ups, but they cost about as much as gas.",
     'The Fit Check asks about this first, because it decides most of the answer.',
   ], { suggestions: [START, 'Charging away from home'], sources: ['dot', 'superchargerPrice'] }),
@@ -286,9 +311,9 @@ const journey = [
   ], { suggestions: ['How far can I drive?', 'Winter range'], sources: ['dot', 'superchargerPrice'] }),
 
   faq('range.basics', ['range and battery', 'how far can I drive', 'how far can I drive on one charge', 'what is the range', 'range of a Model 3', 'how many miles per charge', 'range of a Model Y', 'will I run out of battery', 'range anxiety', 'miles on a full charge'], [
-    'For the 2026 model year, the Model 3 Standard and Model Y Standard are EPA-rated at up to 321 miles. The Premium versions go further: up to 363 miles for the Model 3 and 357 for the Model Y.',
+    'The base Model 3 is EPA-rated at up to 321 miles and, as of November 2026, the base Model Y at up to 348. Premium versions go further: up to 363 miles for the Model 3 and 355 for the Model Y Premium Rear-Wheel Drive.',
     'Most people drive far less than that in a day, so range mostly matters for road trips and cold weather.',
-  ], { suggestions: ['Winter range', 'Battery warranty', 'Compare models'], sources: ['range'] }),
+  ], { suggestions: ['Winter range', 'Battery warranty', 'Compare models'], sources: ['range', 'modelY'] }),
 
   faq('range.winter', ['winter range', 'does cold weather affect range', 'how do EVs do in winter', 'snow and electric cars', 'range in the cold', 'does the battery drain in winter', 'cold weather', 'EVs in snow', 'winter driving tips'], [
     "Cold weather is the biggest range hit. In AAA's 2026 testing at 20°F with the heat set to 72°F, the EVs tested lost about 39% of their range on average. A car rated for 321 miles might go roughly 200 in a deep freeze.",
@@ -296,9 +321,19 @@ const journey = [
   ], { suggestions: ['Road trips', START], sources: ['aaa', 'range'] }),
 
   faq('models.compare', ['compare models', 'Model 3 vs Model Y', 'which Tesla should I get', 'difference between Model 3 and Model Y', 'Model 3 or Model Y', 'which model is best for me', 'compare Tesla models', 'what is the Standard trim', 'Standard vs Premium', 'tell me about the Model 3', 'tell me about the Model Y'], [
-    'Model 3 vs. Model Y (2026 model year, launch prices before fees):\n- Model 3 Standard: sedan, $36,990, up to 321 miles. The cheapest new Tesla.\n- Model Y Standard: small SUV, $39,990, up to 321 miles. More room for friends, family or gear.\n- Premium trims cost $5,000 to $5,500 more and add range and features.',
+    'Model 3 vs. Model Y (base prices before fees, November 2026):\n- Model 3 Standard: sedan, $36,990, up to 321 miles. The cheapest new Tesla.\n- Model Y: small SUV, $39,990, up to 348 miles. More room for friends, family or gear.\n- Premium trims cost $5,500 to $6,000 more and add range and features.',
     'The Fit Check picks between them by asking who usually rides with you.',
-  ], { suggestions: [START, 'Buying a used Tesla', 'What will it cost each month?'], sources: ['prices', 'range'] }),
+  ], { suggestions: [START, 'Buying a used Tesla', 'What will it cost each month?'], sources: ['prices', 'modelY', 'range'] }),
+
+  faq('models.cybertruck', ['tell me about the Cybertruck', 'is the Cybertruck still being made', 'how much is a Cybertruck', 'Cybertruck price', 'should I get a Cybertruck', 'is the Cybertruck discontinued', 'Cybertruck range', 'what about the Cybertruck', 'Cyberbeast'], [
+    'Cybertruck (prices before fees, August 2026): Dual Motor All-Wheel Drive $74,990, Premium All-Wheel Drive $84,990 and Cyberbeast $99,990, with up to 325 miles of range.',
+    'In November 2026 Tesla said it will wind down Cybertruck production around mid-2027, and many deposits will be refunded. For most first-time buyers a Model 3 or Model Y costs far less.',
+  ], { suggestions: [START, 'Compare models', 'What will it cost each month?'], sources: ['cybertruck', 'cybertruckSpecs', 'cybertruckEnd'] }),
+
+  faq('models.s_x', ['tell me about the Model S', 'tell me about the Model X', 'is the Model S still sold', 'is the Model X still sold', 'Model S price', 'Model X price', 'is the Model S discontinued', 'is the Model X discontinued', 'what about the Model X', 'Model S Plaid', 'Model X Plaid', 'seven seat Tesla'], [
+    'The Model S and Model X have been discontinued, and the remaining cars cost $15,000 more. Prices including destination: Model S from $111,380 (410 miles) and Model X from $116,380 (352 miles, seats 7).',
+    'For a first car, a Model 3 or Model Y costs far less each month. The Fit Check can tell you which one fits.',
+  ], { suggestions: [START, 'Compare models', 'What will it cost each month?'], sources: ['modelSX'] }),
 
   faq('buy.used', ['buying a used Tesla', 'should I buy used', 'used Tesla', 'used Model 3', 'is a used EV a good idea', 'where can I buy a used Tesla', 'certified pre-owned Tesla', 'used electric car', 'used Tesla warranty', 'used Model Y'], [
     'Used is the best value for many first-time buyers. In 2026 the median used listing was $26,495 for a Model 3 (November) and $32,588 for a Model Y (August). Tesla also sells used cars on tesla.com.',

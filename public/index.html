@@ -3,80 +3,156 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Fit Check Guide - your first electric car</title>
-  <meta name="description" content="Fit Check: a rule-based Dialogflow chatbot that tells first-time car buyers honestly whether a Tesla fits their life." />
+  <title>Fit Check | Will a Tesla fit your life?</title>
+  <meta name="description" content="Fit Check is a student prototype chatbot that helps first-time buyers find out, honestly, whether a Tesla fits their life, which one, and what it would cost each month. Not affiliated with Tesla." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171a20'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
-  <script src="/config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/chat.css" />
+  <script src="/assets/cars.js"></script>
+  <script src="/assets/data.js"></script>
 </head>
 <body>
-  <header class="nav">
-    <a class="brand" href="/" aria-label="Home">
-      <span class="brand-main" id="brand">FIT CHECK</span>
-      <span class="brand-div" aria-hidden="true"></span>
-      <span class="brand-sub" id="brandSub">GUIDE</span>
-    </a>
-    <nav class="links" id="navLinks" aria-label="Topics"></nav>
-    <div class="nav-right">
-      <span class="region">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
-        <span id="region">United States</span>
-      </span>
-      <span class="account" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
-      </span>
-    </div>
-  </header>
-
-  <section class="hero" id="hero">
-    <div class="hero-text">
-      <p class="eyebrow" id="eyebrow"></p>
-      <h1 id="heroTitle"></h1>
-      <p class="hero-sub" id="heroSub"></p>
-    </div>
-  </section>
-
-  <main class="panel">
-    <div class="panel-head">
-      <div>
-        <h2 id="sectionTitle"></h2>
-        <p id="sectionSub"></p>
+  <main>
+    <section class="hero scene-studio" id="modelY" data-nav="light">
+      <div class="hero-title">
+        <h1>Model Y</h1>
+        <p class="sub" data-from="modelY"></p>
+        <p class="cap" data-cap="modelY"></p>
       </div>
-      <button type="button" class="icon-btn" id="newChat" title="Start a new chat" aria-label="Start a new chat">
-        <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>
-      </button>
-    </div>
+      <div class="hero-car" data-car="crossover" data-paint="#f2f3f5"></div>
+      <div class="hero-ctas">
+        <button class="btn btn-primary" data-ask="Start the Fit Check">Start Fit Check</button>
+        <a class="btn btn-light" href="/estimate.html?model=modelY">Estimate Monthly Cost</a>
+      </div>
+      <p class="fine">Fit Check is a student prototype, not Tesla. Nothing here can be ordered. <a href="#sources">Sources</a></p>
+    </section>
 
-    <div class="messages" id="messages" aria-live="polite"></div>
-    <div class="chips" id="chips"></div>
+    <section class="hero scene-blue" id="model3" data-nav="light">
+      <div class="hero-title">
+        <h2>Model 3</h2>
+        <p class="sub" data-from="model3"></p>
+        <p class="cap" data-cap="model3"></p>
+      </div>
+      <div class="hero-car" data-car="sedan" data-paint="#2f4a8a"></div>
+      <div class="hero-ctas">
+        <button class="btn btn-primary" data-ask="Start the Fit Check">Start Fit Check</button>
+        <a class="btn btn-light" href="/estimate.html?model=model3">Estimate Monthly Cost</a>
+      </div>
+    </section>
 
-    <form class="composer" id="composer">
-      <textarea id="input" rows="2" maxlength="500" aria-label="Message"></textarea>
-      <div class="composer-bar">
-        <div class="bar-left">
-          <span class="verified" title="Every answer comes from our hard-coded Dialogflow rules">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-            Verified sources
-          </span>
-          <label class="polish" id="polishWrap" title="Off by default: you see the exact Dialogflow responses">
-            <input type="checkbox" id="polishToggle" />
-            <span class="track"><span class="thumb"></span></span>
-            <span>AI polish</span>
-            <span class="ai-dot" id="aiDot" aria-hidden="true"></span>
-          </label>
+    <section class="hero scene-night dark" id="cybertruck" data-nav="dark">
+      <div class="hero-title">
+        <h2>Cybertruck</h2>
+        <p class="sub" data-from="cybertruck"></p>
+        <p class="cap" data-cap="cybertruck"></p>
+      </div>
+      <div class="hero-car" data-car="pickup" data-paint="#a8adb3"></div>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="/compare.html?a=cybertruck&b=modelY&c=model3">Compare</a>
+        <button class="btn btn-ghost" data-ask="Is the Cybertruck still being made?">Ask Fit Check</button>
+      </div>
+    </section>
+
+    <div class="split">
+      <section class="hero scene-sand" id="modelS" data-nav="light">
+        <div class="hero-title">
+          <h2>Model S</h2>
+          <p class="sub" data-from="modelS"></p>
+          <p class="cap" data-cap="modelS"></p>
         </div>
-        <button type="submit" id="send" class="send" aria-label="Send" disabled>
-          <svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
-        </button>
-      </div>
-    </form>
+        <div class="hero-car" data-car="bigsedan" data-paint="#1d2433"></div>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="/compare.html?a=modelS&b=model3&c=modelY">Compare</a>
+          <button class="btn btn-light" data-ask="Is the Model S still sold?">Ask</button>
+        </div>
+      </section>
+      <section class="hero scene-studio" id="modelX" data-nav="light">
+        <div class="hero-title">
+          <h2>Model X</h2>
+          <p class="sub" data-from="modelX"></p>
+          <p class="cap" data-cap="modelX"></p>
+        </div>
+        <div class="hero-car" data-car="suv" data-paint="#6b6e73"></div>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="/compare.html?a=modelX&b=modelY&c=model3">Compare</a>
+          <button class="btn btn-light" data-ask="Is the Model X still sold?">Ask</button>
+        </div>
+      </section>
+    </div>
 
-    <p class="footnote" id="footnote"></p>
+    <section class="band" data-nav="light">
+      <div class="band-inner cards-2">
+        <div class="promo">
+          <div class="txt">
+            <h3>Will a Tesla fit your life?</h3>
+            <p>Answer up to four quick questions: where the car sleeps, a fast charger nearby, who rides along and your budget. Get one honest verdict and a monthly cost.</p>
+            <button class="btn btn-primary" data-ask="Start the Fit Check">Start Fit Check</button>
+          </div>
+          <div class="art"><svg class="ico" viewBox="0 0 48 48"><path d="M8 10h32v22H20l-8 7v-7H8z"/><path d="M17 21l4 4 9-9"/></svg></div>
+        </div>
+        <div class="promo">
+          <div class="txt">
+            <h3>Compare Models</h3>
+            <p>Price, range, acceleration and seats side by side, for every trim in our checked sources.</p>
+            <a class="btn btn-outline" href="/compare.html">Compare</a>
+          </div>
+          <div class="art" data-car="crossover" data-paint="#c9ccd0" data-noshadow></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero scene-dusk dark" id="charging" data-nav="dark">
+      <div class="hero-title">
+        <h2>Charge at Home</h2>
+        <p class="sub" id="chargeSub"></p>
+        <p class="cap">Most owners plug in overnight, like a phone.</p>
+      </div>
+      <div class="hero-car" data-car="crossover" data-paint="#d7d9dc"></div>
+      <div class="hero-ctas">
+        <a class="btn btn-light" href="/charging.html#calc">Charging Calculator</a>
+        <button class="btn btn-ghost" data-ask="No home charging">No Home Charging?</button>
+      </div>
+    </section>
+
+    <section class="band explain" id="how" data-nav="dark">
+      <div class="band-inner">
+        <h2 class="section-title">How the Fit Check chatbot answers</h2>
+        <p class="section-sub">Rules first, then AI that can only use what our team checked.</p>
+        <div class="grid">
+          <div class="step"><b>1. Rule-based Dialogflow</b><p>Google Dialogflow matches your message to one of 61 intents our team wrote, with 529 training phrases. The Fit Check questions and verdicts are a fixed decision tree.</p></div>
+          <div class="step"><b>2. Checked sources only</b><p>The site picks the sources for that intent from our fixed library of checked, dated pages. The AI never browses the web.</p></div>
+          <div class="step"><b>3. AI writes, code checks</b><p>An AI model on a team member's PC writes the answer from those sources, citing each one. Code rejects any number, link or product that isn't in them, and falls back to the rule-based answer.</p></div>
+        </div>
+        <div style="margin-top:36px;display:flex;gap:16px;flex-wrap:wrap">
+          <button class="btn btn-light" data-open-chat>Try the chatbot</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot" id="foot"></footer>
   </main>
 
-  <script src="/app.js"></script>
+  <script src="/assets/site.js"></script>
+  <script src="/assets/chat.js"></script>
+  <script>
+    // Fill prices, captions and car drawings from data.js
+    document.querySelectorAll('[data-car]').forEach((el) => {
+      el.innerHTML = FC.car({ type: el.dataset.car, paint: el.dataset.paint, shadow: !('noshadow' in el.dataset) });
+    });
+    document.querySelectorAll('[data-from]').forEach((el) => {
+      const m = FC.MODELS[el.dataset.from];
+      el.innerHTML = (m.discontinued ? 'Final inventory from ' : 'From ') + FC.money(FC.fromPrice(m)) + m.src.map(FC.cite).slice(0, 1).join('');
+    });
+    document.querySelectorAll('[data-cap]').forEach((el) => {
+      const m = FC.MODELS[el.dataset.cap];
+      el.textContent = `${m.tagline} · Up to ${FC.maxRange(m)} mi range · ${m.feeNote}`;
+    });
+    const A = FC.ASSUME;
+    document.getElementById('chargeSub').innerHTML =
+      `About ${FC.money(1000 / 100 * A.kwhPer100 * A.homeRate)} a month for 1,000 miles${FC.cite('electricity')}`;
+  </script>
 </body>
 </html>

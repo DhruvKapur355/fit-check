@@ -33,7 +33,7 @@ export default async function handler(req, res) {
     const out = await handleChat({
       message: body.message,
       sessionId: body.sessionId,
-      polish: body.polish !== false,
+      ai: body.ai !== false && body.polish !== false,
     });
     res.setHeader('Cache-Control', 'no-store');
     return res.status(200).json(out);

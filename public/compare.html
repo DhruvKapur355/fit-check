@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Compare Models | Fit Check</title>
+  <meta name="description" content="Compare price, range, acceleration and seats for each Tesla model, with checked sources. Student prototype, not Tesla." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171a20'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/chat.css" />
+  <script src="/assets/cars.js"></script>
+  <script src="/assets/data.js"></script>
+</head>
+<body data-solid-nav>
+  <main class="page">
+    <div class="page-head">
+      <h1>Compare Models</h1>
+      <p>Pick any three. Prices are before destination and order fees unless marked. Every figure links to a checked source.</p>
+    </div>
+    <div class="compare" id="compare"></div>
+  </main>
+  <footer class="foot" id="foot"></footer>
+  <script src="/assets/site.js"></script>
+  <script src="/assets/chat.js"></script>
+  <script>
+    const order = ['model3', 'modelY', 'cybertruck', 'modelS', 'modelX'];
+    const q = new URLSearchParams(location.search);
+    const picks = [q.get('a') || 'model3', q.get('b') || 'modelY', q.get('c') || 'cybertruck'].map((k) => (FC.MODELS[k] ? k : 'model3'));
+    const box = document.getElementById('compare');
+    const dash = '<span style="color:#8e9094">Not published</span>';
+    function col(i) {
+      const el = document.createElement('div');
+      el.className = 'cmp-col';
+      box.appendChild(el);
+      let model = picks[i]; let trim = 0;
+      function draw() {
+        const m = FC.MODELS[model]; const t = m.trims[trim];
+        const cites = m.src.map(FC.cite).join('');
+        el.innerHTML = `
+          <select aria-label="Model">${order.map((k) => `<option value="${k}" ${k === model ? 'selected' : ''}>${FC.MODELS[k].name}</option>`).join('')}</select>
+          <select aria-label="Trim">${m.trims.map((x, j) => `<option value="${j}" ${j === trim ? 'selected' : ''}>${x.name}</option>`).join('')}</select>
+          <div class="thumb">${FC.car({ type: m.type, paint: '#d9dbde' })}</div>
+          <dl>
+            <dt>Price</dt><dd>${FC.money(t.price)}${cites}</dd>
+            <dt>Range (EPA est.)</dt><dd>${t.range ? t.range + ' mi' : dash}</dd>
+            <dt>0-60 mph</dt><dd>${t.zero60 ? t.zero60 + ' sec' : dash}</dd>
+            <dt>Seats</dt><dd>${t.seats || m.seats}</dd>
+            <dt>Drive</dt><dd>${t.drive === 'AWD' ? 'All-Wheel Drive' : 'Rear-Wheel Drive'}</dd>
+            <dt>Body</dt><dd>${m.body}</dd>
+          </dl>
+          <p class="note">${t.incl ? 'Price includes destination. ' : ''}${m.discontinued ? 'Discontinued: only remaining cars are sold.' : model === 'cybertruck' ? 'Tesla plans to end Cybertruck production around mid-2027.' : m.feeNote + '.'}</p>
+          <div class="actions">
+            ${m.estimate ? `<a class="btn btn-primary btn-sm" href="/estimate.html?model=${model}&trim=${t.id}">Monthly cost</a>` : ''}
+            <button class="btn btn-outline btn-sm" data-ask="Tell me about the ${m.name}">Ask Fit Check</button>
+          </div>`;
+        const [ms, ts] = el.querySelectorAll('select');
+        ms.addEventListener('change', () => { model = ms.value; trim = 0; draw(); });
+        ts.addEventListener('change', () => { trim = Number(ts.value); draw(); });
+      }
+      draw();
+    }
+    [0, 1, 2].forEach(col);
+  </script>
+</body>
+</html>

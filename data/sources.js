@@ -13,6 +13,11 @@ export default {
       "excerpt": "The Model Y Standard achieves up to 321 miles of range, down from 357 in the Premium. The Model 3 Standard also travels up to 321 miles, down from 363 in the Premium version."
     },
     {
+      "title": "Tesla Model Y US lineup, November 2026 - Electrek",
+      "url": "https://electrek.co/2026/11/13/tesla-kills-41990-model-y-awd-configurator/",
+      "excerpt": "As of November 13, 2026, Tesla's US Model Y lineup (prices before destination fee): Model Y Rear-Wheel Drive $39,990, 348 miles EPA range, 0-60 mph in 6.8 seconds; Premium Rear-Wheel Drive $45,990, 355 miles, 5.4 seconds; Premium All-Wheel Drive $49,990, 327 miles, 4.3 seconds; Performance $57,990; Model Y L Premium (six seats) $61,990. The $41,990 base all-wheel-drive Model Y was removed."
+    },
+    {
       "title": "AAA study: EVs lose range in cold and hot weather (2026) - InsideEVs",
       "url": "https://insideevs.com/news/794917/ev-hybrid-efficiency-range-drop-cold/",
       "excerpt": "In AAA testing at a constant 20°F with climate control at 72°F, the three EVs tested (including a 2025 Tesla Model Y) averaged a 35.6% efficiency drop and a 39% loss in calculated range. Driving an EV 1,000 miles cost about $55.64 at moderate temperatures and $87.75 at 20°F at home charging rates."
@@ -35,6 +40,11 @@ export default {
       "title": "Tesla's new Standard models - Kelley Blue Book",
       "url": "https://www.kbb.com/car-news/teslas-new-standard-models-lower-prices-fewer-features",
       "excerpt": "The Model Y Standard achieves up to 321 miles of range, down from 357 in the Premium. The Model 3 Standard also travels up to 321 miles, down from 363 in the Premium version."
+    },
+    {
+      "title": "Tesla Model Y US lineup, November 2026 - Electrek",
+      "url": "https://electrek.co/2026/11/13/tesla-kills-41990-model-y-awd-configurator/",
+      "excerpt": "As of November 13, 2026, Tesla's US Model Y lineup (prices before destination fee): Model Y Rear-Wheel Drive $39,990, 348 miles EPA range, 0-60 mph in 6.8 seconds; Premium Rear-Wheel Drive $45,990, 355 miles, 5.4 seconds; Premium All-Wheel Drive $49,990, 327 miles, 4.3 seconds; Performance $57,990; Model Y L Premium (six seats) $61,990. The $41,990 base all-wheel-drive Model Y was removed."
     },
     {
       "title": "AAA study: EVs lose range in cold and hot weather (2026) - InsideEVs",
@@ -248,6 +258,11 @@ export default {
       "title": "Tesla's new Standard models - Kelley Blue Book",
       "url": "https://www.kbb.com/car-news/teslas-new-standard-models-lower-prices-fewer-features",
       "excerpt": "The Model Y Standard achieves up to 321 miles of range, down from 357 in the Premium. The Model 3 Standard also travels up to 321 miles, down from 363 in the Premium version."
+    },
+    {
+      "title": "Tesla Model Y US lineup, November 2026 - Electrek",
+      "url": "https://electrek.co/2026/11/13/tesla-kills-41990-model-y-awd-configurator/",
+      "excerpt": "As of November 13, 2026, Tesla's US Model Y lineup (prices before destination fee): Model Y Rear-Wheel Drive $39,990, 348 miles EPA range, 0-60 mph in 6.8 seconds; Premium Rear-Wheel Drive $45,990, 355 miles, 5.4 seconds; Premium All-Wheel Drive $49,990, 327 miles, 4.3 seconds; Performance $57,990; Model Y L Premium (six seats) $61,990. The $41,990 base all-wheel-drive Model Y was removed."
     }
   ],
   "range.winter": [
@@ -269,9 +284,38 @@ export default {
       "excerpt": "Tesla launched the Model Y Standard at $39,990, $5,000 less than the Model Y Premium ($44,990), and the Model 3 Standard at $36,990, $5,500 less than the Model 3 Premium ($42,490)."
     },
     {
+      "title": "Tesla Model Y US lineup, November 2026 - Electrek",
+      "url": "https://electrek.co/2026/11/13/tesla-kills-41990-model-y-awd-configurator/",
+      "excerpt": "As of November 13, 2026, Tesla's US Model Y lineup (prices before destination fee): Model Y Rear-Wheel Drive $39,990, 348 miles EPA range, 0-60 mph in 6.8 seconds; Premium Rear-Wheel Drive $45,990, 355 miles, 5.4 seconds; Premium All-Wheel Drive $49,990, 327 miles, 4.3 seconds; Performance $57,990; Model Y L Premium (six seats) $61,990. The $41,990 base all-wheel-drive Model Y was removed."
+    },
+    {
       "title": "Tesla's new Standard models - Kelley Blue Book",
       "url": "https://www.kbb.com/car-news/teslas-new-standard-models-lower-prices-fewer-features",
       "excerpt": "The Model Y Standard achieves up to 321 miles of range, down from 357 in the Premium. The Model 3 Standard also travels up to 321 miles, down from 363 in the Premium version."
+    }
+  ],
+  "models.cybertruck": [
+    {
+      "title": "Tesla raises Cybertruck prices again in the US (August 2026) - electrive",
+      "url": "https://electrive.com/2026/08/26/tesla-raises-cybertruck-prices-again-in-the-us",
+      "excerpt": "In August 2026 Tesla raised the Cybertruck Dual-Motor AWD from $69,990 to $74,990 and the Premium AWD from $79,990 to $84,990. The range-topping Cyberbeast stayed at $99,990."
+    },
+    {
+      "title": "2026 Tesla Cybertruck pricing and range - Cars.com",
+      "url": "https://www.cars.com/research/tesla-cybertruck-2026/",
+      "excerpt": "The 2026 Cybertruck comes in three trims: Dual Motor All-Wheel Drive and Premium All-Wheel Drive, each with 325 miles of range, and the Cyberbeast with 320 miles."
+    },
+    {
+      "title": "Tesla to refund many Cybertruck deposits (November 2026) - Reuters via NST",
+      "url": "https://www.nst.com.my/amp/news-cars-bikes-trucks/2026/11/1574002/tesla-refund-many-cybertruck-deposits-demand-exceeds",
+      "excerpt": "In November 2026 Tesla said it will wind down Cybertruck production at its Texas factory around mid-2027 to make room for Cybercab production, and will refund deposits for many customers whose orders cannot be built before the line closes."
+    }
+  ],
+  "models.s_x": [
+    {
+      "title": "Discontinued Tesla Model S and Model X now more expensive - Cars.com",
+      "url": "https://www.cars.com/articles/discontinued-tesla-model-s-model-x-now-significantly-more-expensive-523441/",
+      "excerpt": "The Model S and Model X have been discontinued, and the remaining cars cost $15,000 more. Prices include destination. Model S: $111,380, 410 miles, 0-60 mph in 3.1 seconds; Model S Plaid: $126,380, 368 miles, 1.99 seconds. Model X: $116,380, 352 miles, 3.8 seconds, seats 7; Model X Plaid: $131,380, 335 miles, 2.5 seconds, seats 6."
     }
   ],
   "buy.used": [
