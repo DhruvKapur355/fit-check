@@ -210,7 +210,7 @@ test('GenAI mode: when the AI is sure an off-script reply means an option, the F
   }));
   assert.equal(r.ruleBased.intent, 'quiz.q2.home.my');
   assert.equal(r.ai.matchedOption, 'B');
-  assert.match(r.answer, /^Sounds like option B/);
+  assert.match(r.answer, /^Sounds like a full car most days\./);
   assert.ok(r.state['quiz-q3-home-my']);
   const none = await handleChat({ message: 'purple elephant', sessionId: 's', state: { 'quiz-q2-home': 2 } }, deps({
     detectIntent: engine, getSources: () => [],
@@ -220,3 +220,53 @@ test('GenAI mode: when the AI is sure an off-script reply means an option, the F
   assert.match(none.answer, /^Ha, I like/);
   assert.ok(!/CHOICE/.test(none.answer));
 }));
+
+test('GenAI mode: a typed answer that only looks like an option is judged by the AI first', withEngine('genai', async () => {
+  const engine = (t, sid, st) => mockDetectIntent(t, sid, st);
+  // keyword matching alone no longer takes this as an option
+  assert.equal(mockDetectIntent('i have hundreds of people with me', 'k', { 'quiz-q2-home': 2 }).intent, 'quiz.q2.home.fallback');
+  let prompt = '';
+  const r = await handleChat({ message: 'i have hundreds of people with me', sessionId: 's', state: { 'quiz-q2-home': 2 } }, deps({
+    detectIntent: engine, getSources: () => [],
+    callLLM: async (m) => { prompt = m.at(-1).content; return "CHOICE: NONE\nHundreds won't fit in any car! If you often fill every seat with friends or gear, B is the closest, so tap it."; },
+  }));
+  assert.match(prompt, /Option B button: "Family, friends or gear"/);
+  assert.equal(r.ruleBased.intent, 'quiz.q2.home.fallback');
+  assert.match(r.answer, /^Hundreds won't fit/);
+  assert.match(r.answer, /Who usually rides with you\?/);
+  assert.deepEqual(r.state, { 'quiz-q2-home': 2 });
+  assert.deepEqual(r.suggestions, ['Mostly just me', 'Family, friends or gear']);
+  // tapping the button skips the AI entirely
+  let called = false;
+  const tap = await handleChat({ message: 'Family, friends or gear', sessionId: 's', state: { 'quiz-q2-home': 2 } }, deps({
+    detectIntent: engine, callLLM: async () => { called = true; return ''; },
+  }));
+  assert.equal(called, false);
+  assert.equal(tap.ruleBased.intent, 'quiz.q2.home.my');
+  // AI offline: keyword match still works
+  const off = await handleChat({ message: 'i have a lot of people with me', sessionId: 's', state: { 'quiz-q2-home': 2 } }, deps({
+    detectIntent: engine, callLLM: async () => { throw new Error('down'); },
+  }));
+  assert.equal(off.ruleBased.intent, 'quiz.q2.home.my');
+}));
+
+test('GenAI mode: when the AI says "not an option" but its reply fails checks, keywords never override it', withEngine('genai', async () => {
+  const engine = (t, sid, st) => mockDetectIntent(t, sid, st);
+  const r = await handleChat({ message: 'hundreds of people', sessionId: 's', state: { 'quiz-q2-home': 2 } }, deps({
+    detectIntent: engine, getSources: () => [],
+    callLLM: async () => 'CHOICE: NONE\nNo car seats 100 people!',
+  }));
+  assert.equal(r.ruleBased.intent, 'quiz.q2.home.fallback');
+  assert.match(r.answer, /Who usually rides with you\?/);
+  assert.deepEqual(r.state, { 'quiz-q2-home': 2 });
+  assert.equal(r.ai.status, 'rejected');
+}));
+
+test('keyword matching needs a close match for Fit Check answers', () => {
+  for (const t of ['hundreds of people', 'people', 'cars']) {
+    assert.equal(mockDetectIntent(t, 'k', { 'quiz-q2-home': 2 }).intent, 'quiz.q2.home.fallback', t);
+  }
+  for (const [t, want] of [['i have a lot of people with me', 'quiz.q2.home.my'], ['just me', 'quiz.q2.home.m3'], ['B', 'quiz.q2.home.my'], ['my family', 'quiz.q2.home.my']]) {
+    assert.equal(mockDetectIntent(t, 'k', { 'quiz-q2-home': 2 }).intent, want, t);
+  }
+});
