@@ -35,6 +35,36 @@ ${sourceBlock}`;
   return [{ role: 'system', content: system }, ...past, { role: 'user', content: user }];
 }
 
+// Mid-Fit Check: the user typed something that isn't one of the options. The AI writes a
+// short bridge (acknowledge, answer from sources if it's a real question, steer back).
+// The site then shows the current question exactly as written, so the options never change.
+export function buildBridgeMessages({ bot, userMessage, question, sources, history = [] }) {
+  const system = `You are ${bot.name}, a friendly student-built chatbot (not Tesla) ${bot.domain}.
+The user is in the middle of the Fit Check, a short quiz with lettered options. Their last message did not match an option.
+Write 1 to 3 short sentences (under 70 words) that:
+- acknowledge what they said in a warm, natural way (never say "I didn't catch that");
+- if their message sounds like it fits one of the options, say which option seems to fit and ask them to tap it;
+- if it is a question the CHECKED SOURCES answer, answer it briefly from the sources only and cite them like [1];
+- otherwise, gently explain the quiz needs an answer to this question to give an honest recommendation.
+Do NOT repeat the question or list the options; the site shows them right after your text.
+Never invent facts or numbers; use only the sources. No links, no markdown. Reply with your sentences only.`;
+  const sourceBlock = sources.length
+    ? sources.map((s) => `[${s.id}] ${s.title}\n${s.excerpt || '(no excerpt)'}`).join('\n\n')
+    : '(none)';
+  const user = `CURRENT FIT CHECK QUESTION (shown after your text):
+${question}
+
+USER'S MESSAGE: ${userMessage}
+
+CHECKED SOURCES:
+${sourceBlock}`;
+  const past = (Array.isArray(history) ? history : [])
+    .filter((m) => m && ['user', 'assistant'].includes(m.role) && typeof m.content === 'string' && m.content.trim())
+    .slice(-4)
+    .map((m) => ({ role: m.role, content: m.content.slice(0, 600) }));
+  return [{ role: 'system', content: system }, ...past, { role: 'user', content: user }];
+}
+
 // Clean up what the model returned: strip thinking blocks, markdown and stray labels.
 export function cleanAnswer(content) {
   return String(content || '')
