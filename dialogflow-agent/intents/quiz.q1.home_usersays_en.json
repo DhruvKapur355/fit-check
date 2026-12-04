@@ -26,6 +26,19 @@
     "updated": 0
   },
   {
+    "id": "cc119eb1-add2-5a4e-aa7d-17281c6ce145",
+    "data": [
+      {
+        "text": "a)",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
     "id": "92ff92fb-94c7-5c48-ae8a-40dce9a0ed5b",
     "data": [
       {
@@ -160,6 +173,175 @@
     "data": [
       {
         "text": "home charging",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "4b0fa729-1943-5a7c-a9c3-e66562a6cd3c",
+    "data": [
+      {
+        "text": "I park in my garage",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "29dd4254-40d9-532e-accd-0ca835fddb71",
+    "data": [
+      {
+        "text": "I have an outlet",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "d29f7674-f469-54bd-a595-84cfee60d4d0",
+    "data": [
+      {
+        "text": "there is a plug",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "6b4c0db8-f081-5507-afaa-2073667cc73e",
+    "data": [
+      {
+        "text": "I can charge at home",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "2543231e-4a0e-5c29-aa1b-13294815487e",
+    "data": [
+      {
+        "text": "we have a garage",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "fd825334-17cb-5074-a152-798bc19eda07",
+    "data": [
+      {
+        "text": "my parents have a garage",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "85e4193e-aa26-5e56-a273-295d1e11edfa",
+    "data": [
+      {
+        "text": "I have a parking spot with an outlet",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "e39a28ea-f9ad-59a7-ac71-836a47f0fa5f",
+    "data": [
+      {
+        "text": "my building has chargers",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "988a311b-d713-5ec6-acc8-efa55473e4bd",
+    "data": [
+      {
+        "text": "I can install a charger",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "4e09389e-9db1-5a42-ab12-e6e1e3adae73",
+    "data": [
+      {
+        "text": "yes",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "fcc1b56e-ef42-5299-a1ac-0755edc485db",
+    "data": [
+      {
+        "text": "yeah I can plug in",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "c1d0e5bb-aef3-5f11-a202-6e30131ab20f",
+    "data": [
+      {
+        "text": "plug in at home",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "766adc29-8d56-5aa4-abac-307157e6adc2",
+    "data": [
+      {
+        "text": "at home in a garage",
         "userDefined": false
       }
     ],

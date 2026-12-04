@@ -26,6 +26,19 @@
     "updated": 0
   },
   {
+    "id": "00fb7e15-928b-5282-aca7-fba861b795bd",
+    "data": [
+      {
+        "text": "b)",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
     "id": "ef156668-89d8-5f74-a6e0-31470534d4e2",
     "data": [
       {
@@ -108,6 +121,110 @@
     "data": [
       {
         "text": "there are none",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "a4a6dc36-e43c-5012-a40f-0a51591f4d2e",
+    "data": [
+      {
+        "text": "I don't think so",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "8f93c830-1cea-5c7c-a220-3d550e44b83c",
+    "data": [
+      {
+        "text": "not really",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "e8299101-65ef-5730-a11e-54f0fece483a",
+    "data": [
+      {
+        "text": "it is far",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "d1321246-23b8-5e77-acf2-244dad1dc9fb",
+    "data": [
+      {
+        "text": "too far",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "ef620753-cf61-5fab-a63f-46a3c48489d3",
+    "data": [
+      {
+        "text": "the closest is far away",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "f303549f-9688-5d8c-ac56-f2416c820fe0",
+    "data": [
+      {
+        "text": "I don't know of any",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "91e22aaf-a048-5e1c-a6e5-094f2f99a83c",
+    "data": [
+      {
+        "text": "no superchargers around me",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "5e027fe9-d9c7-5030-a7be-eb593151de9e",
+    "data": [
+      {
+        "text": "nah",
         "userDefined": false
       }
     ],

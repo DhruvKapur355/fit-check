@@ -103,7 +103,7 @@
     const isAI = data.answeredBy === 'ai-from-checked-sources';
     const TAGS = {
       'ai-from-checked-sources': '<span class="fc-tag ai">AI · from checked sources</span>',
-      guided: '<span class="fc-tag rule">Fit Check step</span>',
+      guided: data.ai?.matchedOption ? '<span class="fc-tag ai">AI understood your answer · Fit Check step</span>' : '<span class="fc-tag rule">Fit Check step</span>',
       backup: `<span class="fc-tag rule">${data.ai?.status === 'rejected' ? 'Team answer (AI draft blocked)' : 'Team answer (AI offline)'}</span>`,
       'rule-based': '<span class="fc-tag rule">Rule-based</span>',
     };
@@ -167,6 +167,7 @@
         addBot(data); setChips(data.suggestions);
         if (data.state && typeof data.state === 'object') state = data.state;
         if (data.engine) setEngine(data.engine);
+        if (data.answeredBy === 'ai-from-checked-sources') setOnline(true);
         if (!silent) history.push({ role: 'user', content: text });
         history.push({ role: 'assistant', content: String(data.answer || '').slice(0, 600) });
         history = history.slice(-8);
@@ -203,10 +204,13 @@
     try {
       const h = await (await fetch('/api/health')).json();
       if (h?.engine) setEngine(h.engine);
-      const on = h?.llm?.online;
-      $('fcDot').classList.toggle('on', !!on);
-      $('fcStatus').textContent = on ? 'AI online · student prototype, not Tesla' : 'AI offline: team answers · student prototype, not Tesla';
+      setOnline(!!h?.llm?.online);
     } catch { /* ignore */ }
+  }
+
+  function setOnline(on) {
+    $('fcDot').classList.toggle('on', on);
+    $('fcStatus').textContent = on ? 'AI online · student prototype, not Tesla' : 'AI offline: team answers · student prototype, not Tesla';
   }
 
   function setEngine(e) {

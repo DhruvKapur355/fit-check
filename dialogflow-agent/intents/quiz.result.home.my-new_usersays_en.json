@@ -26,6 +26,19 @@
     "updated": 0
   },
   {
+    "id": "f28570b2-ed48-58b4-a348-8f21a7aebc05",
+    "data": [
+      {
+        "text": "b)",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
     "id": "e8c1e173-ecfb-5eb6-ab27-e78ad229fae2",
     "data": [
       {
@@ -134,6 +147,123 @@
     "data": [
       {
         "text": "about $730 a month",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "a69df506-ba7f-53a9-a035-69b091d0d888",
+    "data": [
+      {
+        "text": "higher",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "3b18b996-975e-5463-a5f8-9c2045030947",
+    "data": [
+      {
+        "text": "I want a new car",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "f49f6668-1956-5813-a6b4-cd6912978943",
+    "data": [
+      {
+        "text": "new car",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "0c86457f-8ee0-5cde-a1fa-e65bc5b91d79",
+    "data": [
+      {
+        "text": "I can pay more",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "f1b78c3f-b8f6-5435-a3c0-893f2c4087dd",
+    "data": [
+      {
+        "text": "money is not a problem",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "08be61c8-ac8b-5703-a5e4-77b271be96e4",
+    "data": [
+      {
+        "text": "I want the newest",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "fae76fa0-b025-5ec3-a217-8b0dd262d2f7",
+    "data": [
+      {
+        "text": "with warranty",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "2b22c53f-caed-5e52-aa32-0f13fd128755",
+    "data": [
+      {
+        "text": "a new one",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "4f535e9c-a505-5a42-a334-05121731b6b9",
+    "data": [
+      {
+        "text": "more money is fine",
         "userDefined": false
       }
     ],

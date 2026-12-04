@@ -397,14 +397,22 @@ const CH = {
 };
 
 const P = {
-  home: ['A', 'option A', 'I can plug in at home', 'somewhere I can plug in', 'garage', 'driveway', 'I have a garage', 'I have a driveway', "there's an outlet where I park", 'my spot has a charger', 'yes I can plug in', 'I live in a house', 'home charging'],
-  none: ['B', 'option B', 'no plug where I live', 'no plug', 'no parking', 'I rent with no parking', 'street parking', 'I park on the street', 'no garage', 'apartment with no charger', "I can't charge at home", 'no home charging'],
-  fastYes: ['A', 'option A', 'yes', 'yes, a Supercharger is close', "there's a Supercharger nearby", "yes there's one near work", 'close by', 'yeah', 'yep', 'there is one near me'],
-  fastNo: ['B', 'option B', 'no', 'no Supercharger nearby', 'none nearby', 'nothing close', 'not near me', 'nope', 'there are none'],
-  m3: ['A', 'option A', 'mostly just me', 'just me', 'me alone', 'me and maybe one friend', 'I commute alone', 'solo', 'only me'],
-  my: ['B', 'option B', 'family, friends or gear', 'family', 'my friends', 'lots of gear', 'kids', 'I carry a lot of stuff', 'roommates', 'road trips with friends', 'my dog'],
-  used: ['A', 'option A', 'used', 'used, lower payment', 'used is fine', 'the lower payment', 'cheaper', 'tight budget', 'the first one', 'about $520 a month', 'about $640 a month'],
-  new: ['B', 'option B', 'new', 'new, higher payment', 'brand new', 'I want new', 'the higher payment', 'I can afford new', 'the second one', 'about $680 a month', 'about $730 a month'],
+  home: ['A', 'option A', 'a)', 'I can plug in at home', 'somewhere I can plug in', 'garage', 'driveway', 'I have a garage', 'I have a driveway', "there's an outlet where I park", 'my spot has a charger', 'yes I can plug in', 'I live in a house', 'home charging',
+    'I park in my garage', 'I have an outlet', 'there is a plug', 'I can charge at home', 'we have a garage', 'my parents have a garage', 'I have a parking spot with an outlet', 'my building has chargers', 'I can install a charger', 'yes', 'yeah I can plug in', 'plug in at home', 'at home in a garage'],
+  none: ['B', 'option B', 'b)', 'no plug where I live', 'no plug', 'no parking', 'I rent with no parking', 'street parking', 'I park on the street', 'no garage', 'apartment with no charger', "I can't charge at home", 'no home charging',
+    "I don't have a plug", "I don't have a garage", 'I live in an apartment', 'I live in a dorm', 'dorm', 'apartment', 'parking lot', 'I park outside', 'no outlet', "there's no outlet", 'I cannot plug in', "I can't plug in", 'no', 'nope', 'not at home', 'shared parking lot'],
+  fastYes: ['A', 'option A', 'a)', 'yes', 'yes, a Supercharger is close', "there's a Supercharger nearby", "yes there's one near work", 'close by', 'yeah', 'yep', 'there is one near me',
+    'there is a supercharger near my work', 'one near my school', 'one near campus', 'yes it is close', 'a few minutes away', 'about 5 minutes away', 'near my house', 'sure'],
+  fastNo: ['B', 'option B', 'b)', 'no', 'no Supercharger nearby', 'none nearby', 'nothing close', 'not near me', 'nope', 'there are none',
+    "I don't think so", 'not really', 'it is far', 'too far', 'the closest is far away', "I don't know of any", 'no superchargers around me', 'nah'],
+  m3: ['A', 'option A', 'a)', 'mostly just me', 'just me', 'me alone', 'me and maybe one friend', 'I commute alone', 'solo', 'only me',
+    'mostly me', 'I drive alone', 'just me and my partner', 'me and one other person', 'usually alone', 'nobody', 'no one', 'by myself', 'it is just me', 'one person', 'two people', 'me and my girlfriend', 'me and my boyfriend'],
+  my: ['B', 'option B', 'b)', 'family, friends or gear', 'family', 'my friends', 'lots of gear', 'kids', 'I carry a lot of stuff', 'roommates', 'road trips with friends', 'my dog',
+    'a lot of people', 'lots of people', 'I have a lot of people with me', 'many people', 'a bunch of friends', 'friends', 'my family', 'my kids', 'my dogs', 'pets', 'a lot of stuff', 'sports gear', 'luggage', 'groups', 'carpool', 'I carpool', 'four or five people', 'a full car', 'I drive my friends around', 'teammates'],
+  used: ['A', 'option A', 'a)', 'used', 'used, lower payment', 'used is fine', 'the lower payment', 'cheaper', 'tight budget', 'the first one', 'about $520 a month', 'about $640 a month',
+    'lower', 'the cheaper one', 'I want to spend less', 'I am on a budget', "I'm a student on a budget", 'pre-owned', 'second hand', 'used is ok', 'save money', 'as cheap as possible', 'less money'],
+  new: ['B', 'option B', 'b)', 'new', 'new, higher payment', 'brand new', 'I want new', 'the higher payment', 'I can afford new', 'the second one', 'about $680 a month', 'about $730 a month',
+    'higher', 'I want a new car', 'new car', 'I can pay more', 'money is not a problem', 'I want the newest', 'with warranty', 'a new one', 'more money is fine'],
 };
 
 const quizStart = {

@@ -26,6 +26,19 @@
     "updated": 0
   },
   {
+    "id": "0e5d67e9-ec35-5e92-a989-6dec71594d38",
+    "data": [
+      {
+        "text": "a)",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
     "id": "19fac535-598a-5d8c-a10d-5b2a0f644c79",
     "data": [
       {
@@ -134,6 +147,149 @@
     "data": [
       {
         "text": "about $640 a month",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "1d742248-b041-5550-a5ba-491c9efb1e4e",
+    "data": [
+      {
+        "text": "lower",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "e916c338-8568-5ef0-ad5f-f9c4def5f046",
+    "data": [
+      {
+        "text": "the cheaper one",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "c53d42e4-9bad-529c-a943-af738ab2a439",
+    "data": [
+      {
+        "text": "I want to spend less",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "fd053462-7cf9-5eea-a7cb-4c72f444837e",
+    "data": [
+      {
+        "text": "I am on a budget",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "cf53e4b0-de31-50ad-a494-71183d822dc0",
+    "data": [
+      {
+        "text": "I'm a student on a budget",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "94958bf0-a9b3-5101-ac7b-b2ba1991e89a",
+    "data": [
+      {
+        "text": "pre-owned",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "0d938240-95d7-5b3a-a72e-4fb50f08bc8b",
+    "data": [
+      {
+        "text": "second hand",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "c1a5e1b1-6626-51ea-a236-9a1d5adc8ac3",
+    "data": [
+      {
+        "text": "used is ok",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "c9dbddbf-a96b-55c9-a1cd-2c24748568e7",
+    "data": [
+      {
+        "text": "save money",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "ead47eeb-6448-5d46-af05-c89a77e5f539",
+    "data": [
+      {
+        "text": "as cheap as possible",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "f228f1c6-1f28-52df-a0db-899093102dd2",
+    "data": [
+      {
+        "text": "less money",
         "userDefined": false
       }
     ],

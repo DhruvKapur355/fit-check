@@ -7,6 +7,7 @@ import { cleanAnswer, buildMessages } from '../lib/llm.js';
 import { getSources } from '../lib/sources.js';
 import { sourcesFor, searchSources } from '../lib/knowledge.js';
 import { getConfig } from '../lib/config.js';
+import { mockDetectIntent } from '../lib/mock-dialogflow.js';
 
 const guard = getConfig().guard;
 const SRC = [{ title: 'Home charging', url: 'https://example.com/a', excerpt: 'Level 2 charging uses a 240-volt circuit and is faster than Level 1.' }];
@@ -85,14 +86,38 @@ test('GenAI mode: the AI replies to anything, but adds no facts without sources'
   assert.equal(bad.answeredBy, 'backup');
 }));
 
-test('GenAI mode: a mid-quiz nonsense answer still re-asks the question as written', withEngine('genai', async () => {
-  let called = false;
-  const r = await handleChat({ message: 'purple elephant', sessionId: 's' }, deps({
-    detectIntent: async () => df({ isFallback: true, intent: 'quiz.q1.fallback', text: 'Where does the car sleep?', payload: { polish: false } }),
-    callLLM: async () => { called = true; return ''; },
+test('GenAI mode: an off-script Fit Check answer gets an AI bridge, then the exact question', withEngine('genai', async () => {
+  const Q = 'Where does the car sleep at night?\nA) Somewhere I can plug in\nB) No plug where I live';
+  const reask = df({ isFallback: true, intent: 'quiz.q1.fallback', text: `I didn't catch that answer.\n\n${Q}`, payload: { polish: false } });
+  let prompt = '';
+  const r = await handleChat({ message: "I don't want to plug in at any time", sessionId: 's', state: { 'quiz-q1': 2 } }, deps({
+    detectIntent: async () => reask,
+    callLLM: async (m) => { prompt = m.at(-1).content; return "Got it, plugging in every night isn't for you. If you don't have a plug where you live, B fits best, so tap it."; },
   }));
-  assert.equal(called, false);
-  assert.equal(r.answeredBy, 'guided');
+  assert.match(prompt, /CURRENT FIT CHECK QUESTION/);
+  assert.equal(r.ai.status, 'applied');
+  assert.match(r.answer, /^Got it/);
+  assert.ok(r.answer.includes('Where does the car sleep at night?'));
+  // a bridge that invents a number, or the AI being offline, falls back to the question as written
+  const bad = await handleChat({ message: 'x', sessionId: 's' }, deps({ detectIntent: async () => reask, callLLM: async () => 'Most people pay $90 for that.' }));
+  assert.equal(bad.answeredBy, 'guided');
+  assert.equal(bad.answer, reask.text);
+  const off = await handleChat({ message: 'x', sessionId: 's' }, deps({ detectIntent: async () => reask, callLLM: async () => { throw new Error('down'); } }));
+  assert.equal(off.answer, reask.text);
+}));
+
+test('GenAI mode: a side question mid-quiz keeps the place and offers to resume', withEngine('genai', async () => {
+  const r = await handleChat({ message: 'how do I charge', sessionId: 's', state: { 'quiz-q2-home': 1 } }, deps({
+    detectIntent: async () => df({ contexts: {} }),
+  }));
+  assert.equal(r.state['quiz-q2-home'], 2);
+  assert.equal(r.suggestions[0], 'Resume the Fit Check');
+  assert.match(r.answer, /Resume the Fit Check/);
+  const back = await handleChat({ message: 'Resume the Fit Check', sessionId: 's', state: r.state }, deps());
+  assert.equal(back.answeredBy, 'guided');
+  assert.match(back.answer, /^Picking up where you left off/);
+  assert.match(back.answer, /Who usually rides with you/);
+  assert.equal(back.state['quiz-q2-home'], 2);
 }));
 
 test('follow-up questions send the earlier messages to the AI', async () => {
@@ -176,3 +201,22 @@ test('sources merge payload + map without duplicates', () => {
   const s = getSources('i', { sources: [{ title: 'A', url: 'https://a.com', excerpt: 'x' }] }, { i: [{ title: 'A', url: 'https://a.com' }, { title: 'B', url: 'https://b.com' }] });
   assert.deepEqual(s.map((x) => x.id), [1, 2]);
 });
+
+test('GenAI mode: when the AI is sure an off-script reply means an option, the Fit Check moves on', withEngine('genai', async () => {
+  const engine = (t, sid, st) => mockDetectIntent(t, sid, st);
+  const r = await handleChat({ message: 'honestly the whole soccer team piles in', sessionId: 's', state: { 'quiz-q2-home': 2 } }, deps({
+    detectIntent: engine, getSources: () => [],
+    callLLM: async () => 'CHOICE: B\nSounds like a full car most days.',
+  }));
+  assert.equal(r.ruleBased.intent, 'quiz.q2.home.my');
+  assert.equal(r.ai.matchedOption, 'B');
+  assert.match(r.answer, /^Sounds like option B/);
+  assert.ok(r.state['quiz-q3-home-my']);
+  const none = await handleChat({ message: 'purple elephant', sessionId: 's', state: { 'quiz-q2-home': 2 } }, deps({
+    detectIntent: engine, getSources: () => [],
+    callLLM: async () => "CHOICE: NONE\nHa, I like the creativity! To give you an honest pick, I need to know who usually rides along.",
+  }));
+  assert.equal(none.ruleBased.intent, 'quiz.q2.home.fallback');
+  assert.match(none.answer, /^Ha, I like/);
+  assert.ok(!/CHOICE/.test(none.answer));
+}));

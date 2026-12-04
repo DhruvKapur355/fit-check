@@ -26,6 +26,19 @@
     "updated": 0
   },
   {
+    "id": "3258b278-dfe5-5e6e-a720-d117b9cf7420",
+    "data": [
+      {
+        "text": "a)",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
     "id": "e3c95b75-a81e-52cb-a6a4-e8340b7f0983",
     "data": [
       {
@@ -121,6 +134,110 @@
     "data": [
       {
         "text": "there is one near me",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "020f9655-1d9c-5271-aa7b-c28ecde83cfd",
+    "data": [
+      {
+        "text": "there is a supercharger near my work",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "b059facf-baea-57cc-ad6a-22c0b9e68d0f",
+    "data": [
+      {
+        "text": "one near my school",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "973c236f-cb49-57f8-aa7a-201bf54e478d",
+    "data": [
+      {
+        "text": "one near campus",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "4fb5644c-d5fc-5aac-a2ee-ae3fce8e6abe",
+    "data": [
+      {
+        "text": "yes it is close",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "913d38bd-c301-57a5-a028-dbb59139e069",
+    "data": [
+      {
+        "text": "a few minutes away",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "a476b221-8393-5cf2-a2f1-93eefd524aeb",
+    "data": [
+      {
+        "text": "about 5 minutes away",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "53bbc40f-4bf3-5580-a92e-9f52cb7fb4c9",
+    "data": [
+      {
+        "text": "near my house",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "d4d600db-a735-54c9-abcd-da1270bbf446",
+    "data": [
+      {
+        "text": "sure",
         "userDefined": false
       }
     ],

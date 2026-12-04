@@ -26,6 +26,19 @@
     "updated": 0
   },
   {
+    "id": "62400bde-116d-52aa-a178-916ca3349ddb",
+    "data": [
+      {
+        "text": "b)",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
     "id": "97765450-a83b-5390-a3ee-7c1dc9add8f9",
     "data": [
       {
@@ -134,6 +147,266 @@
     "data": [
       {
         "text": "my dog",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "d8181a4f-bfcb-5300-ab5d-b89c312088fd",
+    "data": [
+      {
+        "text": "a lot of people",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "bb4ea489-b27c-532f-a8ec-65be67ce88f9",
+    "data": [
+      {
+        "text": "lots of people",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "4f79269a-73e8-532e-a656-eefa7b49820e",
+    "data": [
+      {
+        "text": "I have a lot of people with me",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "b787b823-7d4d-54d7-a853-c73fe0b4e8c5",
+    "data": [
+      {
+        "text": "many people",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "1a1c609a-fc91-5ab8-a461-a426da200fc4",
+    "data": [
+      {
+        "text": "a bunch of friends",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "973d3368-dedb-5126-afed-0d3e5f89a38c",
+    "data": [
+      {
+        "text": "friends",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "6f72cf30-e64a-5501-aa99-5c58c5efc164",
+    "data": [
+      {
+        "text": "my family",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "71ee7e3f-17de-5301-a70c-199838fe4ddd",
+    "data": [
+      {
+        "text": "my kids",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "2963c05a-789e-53ca-a381-6ef94c7f5fa6",
+    "data": [
+      {
+        "text": "my dogs",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "574a7e40-80e5-587f-a3c7-f03d65a03334",
+    "data": [
+      {
+        "text": "pets",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "0c85e9ef-3ec3-5a35-abbc-9a58e943abf1",
+    "data": [
+      {
+        "text": "a lot of stuff",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "2c8d69b5-7eb6-5ede-a99e-103e23482a79",
+    "data": [
+      {
+        "text": "sports gear",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "f001cc6d-4495-5e31-a6b6-2a5ba41a7f8e",
+    "data": [
+      {
+        "text": "luggage",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "80e31290-c663-5ac1-a8f0-86a930d2a92d",
+    "data": [
+      {
+        "text": "groups",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "0f5ecaec-c6f3-52f2-a6dc-85851b14bb1a",
+    "data": [
+      {
+        "text": "carpool",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "5e8c3a24-cd82-5429-aa9b-fb7de31e430c",
+    "data": [
+      {
+        "text": "I carpool",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "7176cf08-b3e1-5642-a19d-c5083f8dd640",
+    "data": [
+      {
+        "text": "four or five people",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "082ef13e-0a2a-5e48-a577-83ad9d007b3c",
+    "data": [
+      {
+        "text": "a full car",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "cf2afc14-933f-5d92-aa02-cd597d0012a7",
+    "data": [
+      {
+        "text": "I drive my friends around",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "5312f78a-0b7a-5090-a59d-2d174f7afdb3",
+    "data": [
+      {
+        "text": "teammates",
         "userDefined": false
       }
     ],

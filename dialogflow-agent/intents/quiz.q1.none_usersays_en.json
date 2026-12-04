@@ -26,6 +26,19 @@
     "updated": 0
   },
   {
+    "id": "bc2675d7-690b-5d30-a0f3-6c8f35c53599",
+    "data": [
+      {
+        "text": "b)",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
     "id": "6151ba0e-0e6e-523f-a372-4061ae508fb5",
     "data": [
       {
@@ -147,6 +160,214 @@
     "data": [
       {
         "text": "no home charging",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "ff915f3a-136e-536a-ac37-2fb8842f92c2",
+    "data": [
+      {
+        "text": "I don't have a plug",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "86ad2b07-3139-56d0-ad00-c6105c820adf",
+    "data": [
+      {
+        "text": "I don't have a garage",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "d093b334-b99a-5f06-a4da-701e2f5daad0",
+    "data": [
+      {
+        "text": "I live in an apartment",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "be82866e-2867-5365-aebd-59e4dc29775c",
+    "data": [
+      {
+        "text": "I live in a dorm",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "36e8c52c-25bd-57e8-a0dc-5cfe58ef7b3a",
+    "data": [
+      {
+        "text": "dorm",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "63bf6b0e-934a-578b-a796-415daa8659a7",
+    "data": [
+      {
+        "text": "apartment",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "a3db7d0a-9cb5-5683-a93e-aff6211edc21",
+    "data": [
+      {
+        "text": "parking lot",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "639ceadc-5eab-5660-a244-9ef9d991e7e4",
+    "data": [
+      {
+        "text": "I park outside",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "9e64c02c-d2a4-5f32-a582-9e674b977eb0",
+    "data": [
+      {
+        "text": "no outlet",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "5dee5680-4c9e-5ae3-a7fc-b73256f45ed0",
+    "data": [
+      {
+        "text": "there's no outlet",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "bb1b281d-ee40-5af9-a098-66a1dd7378c7",
+    "data": [
+      {
+        "text": "I cannot plug in",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "6602b198-db89-5f8c-a759-7dd66a70c621",
+    "data": [
+      {
+        "text": "I can't plug in",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "6c535b2c-d123-5932-ae2f-7c205f3674c6",
+    "data": [
+      {
+        "text": "no",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "dbfc830a-a852-5372-a2d9-8f12ef599e1c",
+    "data": [
+      {
+        "text": "nope",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "826744a9-9fbf-56aa-acc6-17fab2c876cd",
+    "data": [
+      {
+        "text": "not at home",
+        "userDefined": false
+      }
+    ],
+    "isTemplate": false,
+    "count": 0,
+    "lang": "en",
+    "updated": 0
+  },
+  {
+    "id": "65dfdede-5ab7-5e7d-a5fd-7ac50f5ca1d1",
+    "data": [
+      {
+        "text": "shared parking lot",
         "userDefined": false
       }
     ],
